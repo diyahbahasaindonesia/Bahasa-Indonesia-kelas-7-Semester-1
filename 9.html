@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 9: Berkreasi dengan Teks Naratif - Bahasa Indonesia Kelas 7</title>
+<style>
+  :root{
+    --primary:#0f766e; --primary-dark:#134e4a; --accent:#f59e0b;
+    --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+    --success:#16a34a; --danger:#dc2626; --info:#0284c7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  nav{position:sticky;top:0;z-index:100;background:var(--primary-dark);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  nav .container{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .logo{color:#fff;font-weight:700}
+  .nav-links{display:flex;gap:20px;flex-wrap:wrap}
+  .nav-links a{color:#d1fae5;font-size:.92rem;font-weight:600}
+  .nav-links a:hover{color:var(--accent);text-decoration:none}
+
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+  .hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 55%,#0d9488);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:6px 18px;border-radius:30px;font-size:.82rem;letter-spacing:1px;margin-bottom:18px}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.25;margin-bottom:12px}
+  .hero .subtitle{font-size:clamp(1rem,2.3vw,1.2rem);color:#a7f3d0;max-width:780px;margin:0 auto 14px}
+  .hero .author-line{font-size:.95rem;color:#fde68a;margin-bottom:26px}
+  .btn{display:inline-block;padding:12px 26px;border-radius:8px;font-weight:700;margin:5px;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-accent{background:var(--accent);color:#1e293b}
+  .btn-accent:hover{background:#fbbf24;transform:translateY(-2px);text-decoration:none}
+  .btn-outline{border:2px solid #fff;color:#fff;background:transparent}
+  .btn-outline:hover{background:#fff;color:var(--primary-dark);text-decoration:none}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);text-decoration:none}
+  .btn-green{background:var(--success);color:#fff}
+  .btn-green:hover{background:#15803d;transform:translateY(-2px);text-decoration:none}
+  .btn-info{background:var(--info);color:#fff}
+  .btn-info:hover{background:#0369a1;transform:translateY(-2px);text-decoration:none}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-danger:hover{background:#b91c1c;transform:translateY(-2px);text-decoration:none}
+
+  section{padding:55px 0}
+  .alt{background:#fff}
+  .section-title{text-align:center;font-size:1.7rem;color:var(--primary-dark);margin-bottom:8px}
+  .section-sub{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 40px}
+
+  .content{background:#fff;border-radius:14px;box-shadow:0 5px 16px rgba(0,0,0,.07);padding:36px;margin-bottom:30px}
+  .content h2{color:var(--primary-dark);font-size:1.5rem;margin:30px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--accent)}
+  .content h2:first-child{margin-top:0}
+  .content h3{color:var(--primary);font-size:1.18rem;margin:22px 0 10px}
+  .content p{margin-bottom:14px;color:#334155;text-align:justify}
+  .content ul, .content ol{margin:10px 0 16px 28px;color:#334155}
+  .content li{margin-bottom:6px}
+
+  .lead{font-size:1.08rem;color:#475569;font-style:italic;border-left:4px solid var(--accent);padding:14px 20px;background:#fffbeb;border-radius:8px;margin:20px 0}
+
+  .concept-box{background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border-left:5px solid var(--primary);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .concept-box h4{color:var(--primary-dark);margin-bottom:10px;font-size:1.1rem}
+  .concept-box ul{margin:8px 0 0 22px}
+
+  .video-box{background:#1e293b;color:#fff;padding:30px;border-radius:12px;text-align:center;margin:26px 0}
+  .video-box .play{font-size:3rem;margin-bottom:10px}
+  .video-box p{color:#cbd5e1;margin-bottom:6px}
+  .video-box small{color:#94a3b8}
+
+  .case-box{background:#fef3c7;border-left:5px solid var(--accent);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .case-box h4{color:#92400e;margin-bottom:10px}
+  .case-box .hasil{background:#fff;border-radius:8px;padding:12px 16px;margin-top:12px;font-weight:600;color:var(--primary-dark)}
+
+  .tip-box{background:#dcfce7;border-left:5px solid var(--success);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .tip-box h4{color:#166534;margin-bottom:10px}
+
+  .warn-box{background:#fee2e2;border-left:5px solid var(--danger);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .warn-box h4{color:#991b1b;margin-bottom:10px}
+
+  .reflect-box{background:#ede9fe;border-left:5px solid #7c3aed;padding:22px 26px;border-radius:10px;margin:22px 0}
+  .reflect-box h4{color:#5b21b6;margin-bottom:10px}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+  table th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left;font-size:.92rem}
+  table td{padding:11px 14px;border-bottom:1px solid #e2e8f0;font-size:.93rem;vertical-align:top}
+  table tr:last-child td{border-bottom:none}
+  table tr:nth-child(even){background:#f8fafc}
+
+  .example-box{background:#f0f9ff;border:2px dashed var(--info);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .example-box h4{color:var(--info);margin-bottom:10px}
+  .example-box .teks{background:#fff;padding:16px 20px;border-radius:8px;font-style:italic;color:#334155;margin:12px 0;border-left:3px solid var(--info)}
+
+  .ref-list{background:#f8fafc;padding:20px 26px;border-radius:10px;margin:20px 0}
+  .ref-list ol{margin:0 0 0 22px}
+  .ref-list li{margin-bottom:8px;color:#475569;font-size:.92rem}
+
+  .nav-bab{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:30px 0}
+  .nav-bab a{flex:1;min-width:200px;text-align:center}
+
+  .ujian{background:linear-gradient(135deg,#f0fdfa,#fff);border:2px solid var(--primary);border-radius:16px;padding:36px;margin-top:40px}
+  .ujian h2{color:var(--primary-dark);text-align:center;margin-bottom:6px}
+  .ujian .sub{text-align:center;color:var(--muted);margin-bottom:26px}
+  .ujian label{display:block;font-weight:600;margin:14px 0 6px;color:var(--primary-dark);font-size:.95rem}
+  .ujian input[type="text"],
+  .ujian input[type="date"],
+  .ujian input[type="email"],
+  .ujian select,
+  .ujian textarea{width:100%;padding:11px 14px;border:2px solid #cbd5e1;border-radius:8px;font-size:.95rem;font-family:inherit;transition:.2s}
+  .ujian input:focus, .ujian select:focus, .ujian textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+  .ujian textarea{resize:vertical;min-height:90px}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+
+  .soal{background:#fff;border-radius:10px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .soal .nomor{font-weight:700;color:var(--primary);margin-bottom:8px}
+  .soal .pertanyaan{margin-bottom:12px;color:#334155}
+  .soal label.opsi{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;transition:.2s;margin-bottom:4px}
+  .soal label.opsi:hover{background:#f0fdfa}
+  .soal input[type="radio"]{margin-top:4px;accent-color:var(--primary)}
+
+  .hasil-box{background:#fff;border:3px solid var(--primary);border-radius:12px;padding:26px;margin:26px 0;display:none}
+  .hasil-box h3{color:var(--primary-dark);margin-bottom:14px;text-align:center}
+  .skor-display{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .skor-item{background:#f0fdfa;padding:18px;border-radius:10px;text-align:center}
+  .skor-item .angka{font-size:2rem;font-weight:700;color:var(--primary)}
+  .skor-item .label{font-size:.88rem;color:var(--muted)}
+  .skor-total{background:var(--primary);color:#fff;padding:18px;border-radius:10px;text-align:center}
+  .skor-total .angka{font-size:2.4rem;font-weight:700}
+  .feedback{margin-top:14px;padding:14px;border-radius:8px;font-size:.93rem}
+  .feedback.lulus{background:#dcfce7;color:#166534;border-left:4px solid var(--success)}
+  .feedback.belum{background:#fee2e2;color:#991b1b;border-left:4px solid var(--danger)}
+
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+
+  footer{background:#0f172a;color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem;margin-top:40px}
+  footer a{color:#5eead4}
+
+  @media(max-width:720px){
+    .content{padding:22px}
+    .ujian{padding:22px}
+    .skor-display{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">📘 Bahasa Indonesia Kelas 7</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang Buku</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="badge">BAB 2 • PUISI RAKYAT & TEKS NARATIF • PERTEMUAN 9</span>
+    <h1>Berkreasi dengan Teks Naratif</h1>
+    <p class="subtitle">Mengubah imajinasi menjadi cerita fiksi yang hidup — dari merancang plot, membangun karakter, hingga menulis cerpen, fabel, atau legenda pertamamu sendiri.</p>
+    <p class="author-line">Oleh: Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <a href="#sub1" class="btn btn-accent">📖 Mulai Membaca</a>
+    <a href="index.html#toc" class="btn btn-outline">📑 Kembali ke Daftar Isi</a>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+
+    <div class="content">
+
+      <h2 id="sub1">Pendahuluan</h2>
+      <p>Selamat! Kamu telah melewati Ujian Tengah Semester dengan baik. Sekarang, saatnya kamu menjadi <strong>pencipta cerita</strong>, bukan sekadar pembaca. Pada Pertemuan 9 ini, kamu akan belajar <strong>berkreasi dengan teks naratif</strong> — mengubah ide di kepalamu menjadi cerita fiksi yang utuh, menarik, dan bermakna.</p>
+      <p>Setiap penulis hebat pernah memulai dari satu kalimat sederhana. J.K. Rowling menulis <em>Harry Potter</em> di kafe kecil dengan bayi yang menangis di sebelahnya. Andrea Hirata menulis <em>Laskar Pelangi</em> berdasarkan pengalaman masa kecilnya di Belitung. Mereka tidak menunggu "inspirasi sempurna" — mereka mulai menulis, lalu menyempurnakannya.</p>
+      <p>Pada Pertemuan 9 ini, kamu akan mempelajari: (1) proses kreatif menulis naratif fiksi, (2) jenis-jenis naratif fiksi (cerpen, fabel, legenda, mite), (3) merancang plot cerita, (4) membangun karakter yang hidup, (5) menciptakan latar yang atmosferik, (6) menulis dialog yang natural, (7) teknik "show, don't tell", (8) contoh cerpen siswa, serta (9) proyek menulis cerpen pertamamu. Di akhir bab, kamu akan mengerjakan Uji Formatif.</p>
+
+      <div class="lead">
+        🎯 <strong>Tujuan Pembelajaran:</strong> Setelah mempelajari materi ini, siswa mampu (1) menjelaskan proses kreatif menulis naratif fiksi, (2) membedakan jenis-jenis naratif fiksi (cerpen, fabel, legenda, mite), (3) merancang plot cerita dengan struktur orientasi-komplikasi-resolusi, (4) membangun karakter tokoh yang multidimensi, (5) menciptakan latar yang mendukung suasana cerita, (6) menulis dialog yang natural dan berkarakter, (7) menerapkan teknik "show, don't tell", serta (8) menulis cerpen sederhana yang utuh dan menarik.
+      </div>
+
+      <div class="video-box">
+        <div class="play">🎬</div>
+        <p><strong>Video Pengantar: Dari Ide Menjadi Cerita</strong></p>
+        <p>Tonton video ini untuk melihat proses seorang penulis muda mengubah ide sederhana menjadi cerpen yang memukau.</p>
+        <small>Sumber: YouTube / Kanal Sastra Indonesia — "Menulis Cerpen untuk Pemula"</small>
+      </div>
+
+      <div class="concept-box">
+        <h4>🔑 Konsep Kunci</h4>
+        <ul>
+          <li><strong>Naratif Fiksi:</strong> Cerita yang dibangun dari imajinasi penulis, bukan berdasarkan fakta nyata (meski bisa terinspirasi dari kenyataan).</li>
+          <li><strong>Plot:</strong> Rangkaian peristiwa yang saling berkaitan secara kausal (sebab-akibat), bukan sekadar urutan waktu.</li>
+          <li><strong>Karakterisasi:</strong> Proses membangun watak tokoh melalui tindakan, dialog, pikiran, dan deskripsi fisik.</li>
+          <li><strong>Show, Don't Tell:</strong> Teknik menulis yang menunjukkan emosi/situasi melalui detail konkret, bukan menyebutkan langsung.</li>
+          <li><strong>Dialog:</strong> Percakapan antar tokoh yang berfungsi menggerakkan plot dan mengungkapkan watak.</li>
+        </ul>
+      </div>
+
+      <h2>9.1 Proses Kreatif Menulis Naratif Fiksi</h2>
+      <p>Menulis cerita fiksi bukan sekadar "menunggu inspirasi". Menurut <strong>Nurgiyantoro (2010)</strong>, proses kreatif menulis melalui empat tahap yang saling berkaitan:</p>
+
+      <table>
+        <thead>
+          <tr><th>Tahap</th><th>Kegiatan Utama</th><th>Output</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Persiapan (Preparation)</strong></td>
+            <td>Mengumpulkan ide, membaca referensi, observasi lingkungan, mencatat gagasan menarik</td>
+            <td>Daftar ide, catatan observasi, kliping</td>
+          </tr>
+          <tr>
+            <td><strong>2. Inkubasi (Incubation)</strong></td>
+            <td>Membiarkan ide "mengendap" di alam bawah sadar, tidak memaksa menulis</td>
+            <td>Gagasan yang matang, koneksi ide baru</td>
+          </tr>
+          <tr>
+            <td><strong>3. Iluminasi (Illumination)</strong></td>
+            <td>Momen "aha!" — ide muncul dengan jelas, mulai menulis draf dengan semangat</td>
+            <td>Draf awal cerita</td>
+          </tr>
+          <tr>
+            <td><strong>4. Verifikasi (Verification)</strong></td>
+            <td>Menyunting, merevisi, meminta umpan balik, memperbaiki hingga siap dipublikasi</td>
+            <td>Cerita final yang siap dibaca</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <h4>💡 Tips Mengatasi "Writer's Block" (Hambatan Menulis)</h4>
+        <ul>
+          <li><strong>Tulis apa saja yang terlintas</strong> — jangan edit dulu, biarkan mengalir (free writing).</li>
+          <li><strong>Ganti lokasi</strong> — pindah dari meja ke taman, kafe, atau perpustakaan.</li>
+          <li><strong>Baca karya orang lain</strong> — inspirasi sering datang saat membaca.</li>
+          <li><strong>Tanya "bagaimana jika..."</strong> — "Bagaimana jika kucingku bisa bicara?" "Bagaimana jika besok kiamat?"</li>
+          <li><strong>Tetapkan target kecil</strong> — "Hari ini aku hanya akan menulis 1 paragraf."</li>
+        </ul>
+      </div>
+
+      <h2>9.2 Jenis-Jenis Naratif Fiksi untuk Siswa SMP</h2>
+      <p>Ada banyak jenis naratif fiksi yang cocok untuk tingkat SMP. Berikut empat jenis yang akan kamu pelajari dan praktikkan:</p>
+
+      <table>
+        <thead>
+          <tr><th>Jenis Fiksi</th><th>Ciri Utama</th><th>Tokoh</th><th>Contoh Tema</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cerpen (Cerita Pendek)</strong></td>
+            <td>1 cerita utuh, 1 konflik utama, 1.000–10.000 kata, fokus pada satu momen penting</td>
+            <td>Manusia (bisa juga hewan yang dipersonifikasi)</td>
+            <td>Persahabatan, keluarga, sekolah, petualangan</td>
+          </tr>
+          <tr>
+            <td><strong>Fabel</strong></td>
+            <td>Hewan sebagai tokoh utama yang berperilaku seperti manusia, mengandung moral</td>
+            <td>Hewan (kancil, kura-kura, serigala, dll)</td>
+            <td>Kejujuran, kerja keras, jangan sombong</td>
+          </tr>
+          <tr>
+            <td><strong>Legenda</strong></td>
+            <td>Cerita rakyat yang menjelaskan asal-usul tempat, benda, atau fenomena alam</td>
+            <td>Manusia + unsur gaib/alam</td>
+            <td>Asal-usul Danau Toba, Tangkuban Perahu</td>
+          </tr>
+          <tr>
+            <td><strong>Mite (Mitos)</strong></td>
+            <td>Cerita tentang dewa, roh, atau kekuatan gaib, dianggap suci oleh masyarakat</td>
+            <td>Dewa, roh, makhluk gaib</td>
+            <td>Nyi Roro Kidul, Dewi Sri</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>9.3 Merancang Plot Cerita</h2>
+      <p>Plot adalah "tulang punggung" cerita. Plot yang baik bukan sekadar "ini terjadi, lalu ini terjadi", tetapi memiliki hubungan <strong>sebab-akibat</strong> yang logis. Gunakan struktur yang sudah kamu pelajari di Pertemuan 7:</p>
+
+      <table>
+        <thead>
+          <tr><th>Struktur</th><th>Fungsi</th><th>Pertanyaan Panduan</th><th>Contoh (Cerpen: "Sepatu Baru")</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Orientasi</strong></td>
+            <td>Memperkenalkan tokoh, latar, situasi awal</td>
+            <td>Siapa? Di mana? Kapan? Apa keadaan awal?</td>
+            <td>Rina, siswi kelas 7, sepatu lusuh, ingin ikut lomba lari</td>
+          </tr>
+          <tr>
+            <td><strong>Komplikasi</strong></td>
+            <td>Memunculkan konflik/permasalahan</td>
+            <td>Apa masalahnya? Mengapa sulit? Apa taruhannya?</td>
+            <td>Sepatu robek, ayah sakit, tidak ada uang beli baru</td>
+          </tr>
+          <tr>
+            <td><strong>Resolusi</strong></td>
+            <td>Penyelesaian konflik</td>
+            <td>Bagaimana masalah diselesaikan? Siapa yang membantu?</td>
+            <td>Teman-teman patungan beli sepatu, Rina ikut lomba</td>
+          </tr>
+          <tr>
+            <td><strong>Koda</strong></td>
+            <td>Penutup, pelajaran moral, keadaan akhir</td>
+            <td>Apa yang dipelajari tokoh? Bagaimana keadaannya sekarang?</td>
+            <td>Rina menang lomba, belajar arti persahabatan sejati</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="case-box">
+        <h4>📖 Contoh Plot Sederhana: "Kucing yang Hilang"</h4>
+        <p><strong>Orientasi:</strong> Budi punya kucing kesayangan bernama Mochi. Setiap pulang sekolah, Mochi selalu menyambut di pagar.</p>
+        <p><strong>Komplikasi:</strong> Suatu hari, Mochi tidak ada di pagar. Budi mencari ke seluruh rumah, tetangga, bahkan pasar — tidak ketemu. Ia sedih dan tidak bisa tidur.</p>
+        <p><strong>Resolusi:</strong> Tiga hari kemudian, Budi mendengar suara meong lemah dari gudang tua di ujung kampung. Mochi terjebak di sana setelah dikejar anjing liar.</p>
+        <p><strong>Koda:</strong> Mochi pulang dengan selamat. Budi belajar untuk selalu menutup pintu gudang dan lebih perhatian pada hewan peliharaannya.</p>
+        <div class="hasil">💡 Plot sederhana ini memiliki konflik yang jelas (kucing hilang), ketegangan (pencarian 3 hari), dan resolusi yang memuaskan (ditemukan).</div>
+      </div>
+
+      <h2>9.4 Membangun Karakter Tokoh yang Hidup</h2>
+      <p>Tokoh yang baik bukan sekadar "nama" — ia harus terasa seperti orang nyata. Menurut <strong>Stanton (2012)</strong>, karakterisasi dapat dilakukan melalui dua cara:</p>
+
+      <table>
+        <thead>
+          <tr><th>Jenis Karakterisasi</th><th>Cara</th><th>Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Langsung (Tell)</strong></td>
+            <td>Pengarang langsung menyebutkan watak tokoh</td>
+            <td>"Rina adalah gadis yang sabar dan penyayang."</td>
+          </tr>
+          <tr>
+            <td><strong>Tidak Langsung (Show)</strong></td>
+            <td>Watak tokoh ditunjukkan melalui: tindakan, dialog, pikiran, reaksi tokoh lain, penampilan fisik</td>
+            <td>"Rina berlutut di samping anak kucing yang terluka, mengusap kepalanya dengan lembut, dan berbisik, 'Sst, tidak apa-apa ya.'"</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>9.4.1 Membuat Profil Tokoh</h3>
+      <p>Sebelum menulis, buat profil tokohmu terlebih dahulu:</p>
+
+      <table>
+        <thead><tr><th>Aspek</th><th>Pertanyaan Panduan</th><th>Contoh (Tokoh: Rina)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Nama</strong></td><td>Apa namanya? Apakah ada makna khusus?</td><td>Rina (singkat, mudah diingat)</td></tr>
+          <tr><td><strong>Usia</strong></td><td>Berapa umurnya?</td><td>13 tahun, kelas 7</td></tr>
+          <tr><td><strong>Penampilan</strong></td><td>Bagaimana fisik, gaya berpakaian?</td><td>Rambut diikat kuda, seragam sedikit kebesaran</td></tr>
+          <tr><td><strong>Kepribadian</strong></td><td>Apa sifat utamanya? Apa kelemahannya?</td><td>Pekerja keras, pemalu, takut gagal</td></tr>
+          <tr><td><strong>Latar Belakang</strong></td><td>Keluarga bagaimana? Pengalaman penting?</td><td>Tinggal dengan ibu tunggal, ayah meninggal saat ia kecil</td></tr>
+          <tr><td><strong>Keinginan</strong></td><td>Apa yang paling ia inginkan dalam cerita ini?</td><td>Memenangkan lomba lari untuk membahagiakan ibu</td></tr>
+          <tr><td><strong>Ketakutan</strong></td><td>Apa yang paling ia takuti?</td><td>Mengecewakan orang yang dicintainya</td></tr>
+        </tbody>
+      </table>
+
+      <h2>9.5 Menciptakan Latar yang Atmosferik</h2>
+      <p>Latar bukan sekadar "tempat kejadian" — latar yang baik dapat <strong>menciptakan suasana</strong> dan <strong>mencerminkan perasaan tokoh</strong>. Gunakan teknik yang kamu pelajari di Bab 1 (teks deskripsi) untuk memperkaya latar ceritamu:</p>
+
+      <table>
+        <thead>
+          <tr><th>Jenis Latar</th><th>Fungsi</th><th>Contoh "Biasa"</th><th>Contoh "Atmosferik"</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Latar Tempat</strong></td>
+            <td>Memberikan konteks fisik cerita</td>
+            <td>"Di sekolah."</td>
+            <td>"Di lorong sekolah yang pengap, dengan cat dinding yang mengelupas dan bau kapur yang menyengat."</td>
+          </tr>
+          <tr>
+            <td><strong>Latar Waktu</strong></td>
+            <td>Memberikan konteks temporal</td>
+            <td>"Pagi hari."</td>
+            <td>"Pagi itu, kabut masih menggantung rendah di atas sawah, dan ayam jantan baru saja berkokok untuk ketiga kalinya."</td>
+          </tr>
+          <tr>
+            <td><strong>Latar Suasana</strong></td>
+            <td>Menciptakan emosi dan mood</td>
+            <td>"Suasananya sedih."</td>
+            <td>"Hujan turun deras, mengetuk-ngetuk jendela seperti jari-jari yang meminta masuk. Rina memeluk lututnya di sudut kamar yang gelap."</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>9.6 Menulis Dialog yang Natural</h2>
+      <p>Dialog yang baik harus terdengar seperti <strong>cara manusia benar-benar berbicara</strong>, bukan seperti teks buku pelajaran. Berikut tips menulis dialog:</p>
+
+      <table>
+        <thead>
+          <tr><th>Tips</th><th>Penjelasan</th><th>Contoh Kurang Baik</th><th>Contoh Lebih Baik</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Gunakan bahasa sesuai karakter</strong></td>
+            <td>Anak desa bicara beda dengan anak kota; orang tua beda dengan remaja</td>
+            <td>"Aku sangat sedih sekali."</td>
+            <td>"Aduh... gimana ya..." (remaja)</td>
+          </tr>
+          <tr>
+            <td><strong>Tambahkan tindakan (action beat)</strong></td>
+            <td>Sisipkan gerakan tokoh di antara dialog untuk menghindari "talking heads"</td>
+            <td>"Aku tidak percaya," kata Rina.</td>
+            <td>Rina menatap lantai, suaranya hampir tak terdengar. "Aku... tidak percaya."</td>
+          </tr>
+          <tr>
+            <td><strong>Hindari dialog terlalu panjang</strong></td>
+            <td>Manusia jarang bermonolog panjang dalam percakapan nyata</td>
+            <td>Satu paragraf dialog 10 baris</td>
+            <td>Pecah jadi 2-3 kalimat, diselingi reaksi tokoh lain</td>
+          </tr>
+          <tr>
+            <td><strong>Gunakan subteks</strong></td>
+            <td>Kadang tokoh tidak mengatakan apa yang sebenarnya ia rasakan</td>
+            <td>"Aku marah padamu!"</td>
+            <td>"Terserah." (padahal sedang sangat marah)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>9.7 Teknik "Show, Don't Tell"</h2>
+      <p>Ini adalah <strong>teknik paling penting</strong> dalam menulis fiksi. Alih-alih <em>menceritakan</em> emosi/situasi kepada pembaca, <em>tunjukkan</em> melalui detail konkret yang memungkinkan pembaca <em>merasakan</em> sendiri.</p>
+
+      <table>
+        <thead>
+          <tr><th>Tell (Kurang Efektif)</th><th>Show (Lebih Efektif)</th><th>Mengapa Lebih Baik?</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>"Rina sangat sedih."</td>
+            <td>"Air mata Rina menetes perlahan, membasahi pipinya yang dingin. Ia menunduk, tidak ingin siapa pun melihatnya."</td>
+            <td>Pembaca <em>merasakan</em> kesedihan melalui detail fisik</td>
+          </tr>
+          <tr>
+            <td>"Hari itu sangat panas."</td>
+            <td>"Keringat mengucur di pelipis Budi. Aspal di depannya berkilauan seperti kaca, dan udara bergetar di atas permukaan jalan."</td>
+            <td>Pembaca <em>merasakan</em> panasnya melalui indra</td>
+          </tr>
+          <tr>
+            <td>"Ayah marah besar."</td>
+            <td>"Ayah membanting pintu kamar. Suaranya menggelegar dari balik pintu, membuat piring di meja dapur bergetar."</td>
+            <td>Pembaca <em>merasakan</em> kemarahan melalui tindakan</td>
+          </tr>
+          <tr>
+            <td>"Mereka berteman baik."</td>
+            <td>"Setiap istirahat, Rina dan Dinda selalu berbagi bekal di bawah pohon mangga. Mereka tertawa terbahak-bahak sampai perut sakit."</td>
+            <td>Pembaca <em>melihat</em> persahabatan melalui tindakan konkret</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <h4>⚠️ Kapan "Tell" Masih Diperbolehkan?</h4>
+        <p>Teknik "show, don't tell" bukan berarti kamu tidak boleh menggunakan "tell" sama sekali. Gunakan "tell" untuk:</p>
+        <ul>
+          <li><strong>Transisi cepat</strong> — "Tiga hari berlalu tanpa kabar."</li>
+          <li><strong>Informasi latar yang tidak krusial</strong> — "Rina tinggal di sebuah desa kecil di kaki gunung."</li>
+          <li><strong>Menjaga ritme cerita</strong> — Tidak semua momen perlu didramatisasi.</li>
+        </ul>
+      </div>
+
+      <h2>9.8 Contoh Cerpen Siswa dan Analisisnya</h2>
+
+      <div class="example-box">
+        <h4>📝 Cerpen: "Sepatu Baru untuk Rina" (Karya Siswa Kelas VII-B)</h4>
+        <div class="teks">
+          <strong>[Orientasi]</strong> Rina menatap sepatunya yang sudah sobek di bagian ujung. Jahitannya lepas, menampilkan kaus kaki berwarna biru yang ia pakai hari itu. "Masih bisa dipakai," gumamnya, meski ia tahu itu tidak benar. Besok adalah hari seleksi tim lari sekolah, dan ia ingin sekali terpilih.<br><br>
+          <strong>[Komplikasi]</strong> Di rumah, Rina menemukan ibunya sedang menghitung uang di meja dapur. Wajah ibunya kerut, alisnya berkerut dalam. "Bu, ada apa?" tanya Rina pelan. Ibu menatapnya, mencoba tersenyum. "Tidak apa-apa, Nak. Ibu hanya... sedang berpikir." Rina tahu itu bohong. Ia tahu ayahnya meninggalkan mereka dengan hutang yang belum lunas. Ia tahu sepatu baru adalah kemewahan yang tidak bisa mereka miliki sekarang.<br><br>
+          <strong>[Resolusi]</strong> Keesokan harinya, Rina datang ke sekolah dengan sepatu yang sudah dijahit sendiri — tidak rapi, tapi kuat. Saat seleksi dimulai, ia berlari dengan sekuat tenaga. Kakinya sakit, tapi ia tidak peduli. Di garis finish, ia terengah-engah. Pelatih mencatat sesuatu di clipboard-nya. "Rina, kamu terpilih," katanya singkat. Rina tidak percaya. "Tapi... sepatuku..." Pelatih tersenyum. "Yang kulihat bukan sepatumu, tapi semangatmu."<br><br>
+          <strong>[Koda]</strong> Minggu itu, Rina menerima sepatu baru — bukan dari ibunya, tapi dari patungan teman-teman satu tim. "Kita satu tim," kata Dinda, ketua tim. "Kita saling jaga." Rina memakai sepatu itu dengan hati-hati. Setiap kali ia berlari, ia ingat: kemenangan bukan tentang apa yang kamu pakai, tapi tentang seberapa keras kamu berusaha.
+        </div>
+      </div>
+
+      <p><strong>Analisis Cerpen:</strong></p>
+      <table>
+        <thead><tr><th>Elemen</th><th>Analisis</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tema</strong></td><td>Persahabatan, semangat pantang menyerah, kemiskinan</td></tr>
+          <tr><td><strong>Tokoh</strong></td><td>Rina (protagonis: pekerja keras, rendah hati), Ibu (penyayang, kuat), Dinda (teman setia)</td></tr>
+          <tr><td><strong>Plot</strong></td><td>Alur maju dengan komplikasi emosional (kemiskinan) dan fisik (sepatu rusak)</td></tr>
+          <tr><td><strong>Latar</strong></td><td>Rumah sederhana, sekolah, lapangan lari — suasana haru dan mengharukan</td></tr>
+          <tr><td><strong>Teknik Show</strong></td><td>"Wajah ibunya kerut" (bukan "ibu sedih"), "sepatu dijahit sendiri — tidak rapi, tapi kuat"</td></tr>
+          <tr><td><strong>Dialog</strong></td><td>Natural, singkat, penuh subteks ("Tidak apa-apa, Nak" padahal sedang susah)</td></tr>
+          <tr><td><strong>Amanat</strong></td><td>Kemenangan bukan tentang fasilitas, tapi tentang semangat dan dukungan teman</td></tr>
+        </tbody>
+      </table>
+
+      <h2>9.9 Proyek Menulis: Cerpen Pertamamu</h2>
+      <p>Kini giliranmu! Ikuti langkah-langkah berikut untuk menulis cerpen pertamamu:</p>
+      <ol>
+        <li><strong>Pilih tema</strong> — Persahabatan, keluarga, petualangan, atau masalah sosial di sekitarmu.</li>
+        <li><strong>Buat profil tokoh utama</strong> — Nama, usia, watak, keinginan, ketakutan.</li>
+        <li><strong>Rancang plot</strong> — Orientasi, Komplikasi (minimal 1 konflik), Resolusi, Koda.</li>
+        <li><strong>Tulis draf pertama</strong> — Target 500–1.000 kata. Jangan edit dulu, biarkan mengalir.</li>
+        <li><strong>Revisi</strong> — Periksa: apakah plot logis? Apakah karakter konsisten? Apakah ada "show, don't tell"?</li>
+        <li><strong>Sunting</strong> — Periksa ejaan, tanda baca, kalimat efektif.</li>
+        <li><strong>Minta umpan balik</strong> — Mintalah 1 teman dan 1 orang tua membaca cerpenmu.</li>
+        <li><strong>Finalisasi</strong> — Perbaiki berdasarkan masukan, lalu kumpulkan ke Bu Halimah.</li>
+      </ol>
+
+      <div class="reflect-box">
+        <h4>💭 Refleksi untuk Siswa</h4>
+        <p>Setelah menulis cerpen pertamamu, tanyakan pada diri sendiri: Apakah ceritamu memiliki pesan yang ingin disampaikan? Bagian mana yang paling sulit ditulis? Apa yang kamu pelajari tentang dirimu sendiri melalui tokoh yang kamu ciptakan? Ingatlah: setiap penulis hebat pernah menulis cerpen pertama yang "tidak sempurna". Yang penting adalah kamu <em>mulai</em>.</p>
+      </div>
+
+      <h2>Kesimpulan</h2>
+      <p>Berkreasi dengan teks naratif adalah proses mengubah imajinasi menjadi cerita yang hidup dan bermakna. Proses kreatif melibatkan empat tahap: persiapan, inkubasi, iluminasi, dan verifikasi. Untuk menulis cerita yang baik, kamu perlu merancang plot yang logis, membangun karakter yang multidimensi, menciptakan latar yang atmosferik, menulis dialog yang natural, dan menerapkan teknik "show, don't tell".</p>
+      <p>Jangan takut menulis "tidak sempurna". Setiap penulis hebat pernah melalui proses yang sama. Yang membedakan mereka dari yang lain adalah <strong>keberanian untuk mulai</strong> dan <strong>kesabaran untuk menyempurnakan</strong>. Tulis cerpen pertamamu hari ini — siapa tahu, itu adalah awal dari perjalananmu menjadi penulis besar!</p>
+
+      <div class="ref-list">
+        <h4>📚 Daftar Pustaka</h4>
+        <ol>
+          <li>Nurgiyantoro, Burhan. (2010). <em>Teori Pengkajian Fiksi</em>. Yogyakarta: Gadjah Mada University Press.</li>
+          <li>Stanton, Robert. (2012). <em>Teori Fiksi</em>. Yogyakarta: Pustaka Pelajar.</li>
+          <li>Kemdikbud. (2017). <em>Buku Siswa Bahasa Indonesia SMP/MTs Kelas VII</em>. Jakarta: Pusat Kurikulum dan Perbukuan.</li>
+          <li>Sumardjo, Jakob. (2012). <em>Menulis Cerita Pendek</em>. Bandung: Mizan.</li>
+          <li>Rahmanto, B. (2014). <em>Metode Pengajaran Bahasa dan Sastra</em>. Yogyakarta: Kanisius.</li>
+          <li>King, Stephen. (2000). <em>On Writing: A Memoir of the Craft</em>. New York: Scribner.</li>
+        </ol>
+      </div>
+
+      <div class="nav-bab">
+        <a href="8.html" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">← Pertemuan 8 (UTS)</a>
+        <a href="index.html#toc" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">📑 Daftar Isi</a>
+        <a href="#ujian" class="btn btn-accent">✍️ Uji Formatif</a>
+        <a href="10.html" class="btn btn-primary">Pertemuan 10: Karakteristik Teks Prosedur →</a>
+      </div>
+
+    </div>
+
+    <!-- ============================================================
+         UJI FORMATIF PERTEMUAN 9
+         Berkreasi dengan Teks Naratif
+    ============================================================ -->
+    <div class="ujian" id="ujian">
+      <h2>📋 Uji Formatif Pertemuan 9</h2>
+      <p class="sub">Berkreasi dengan Teks Naratif • 10 Soal Pilihan Ganda + 5 Essay • Waktu: 60 menit</p>
+
+      <form id="formUjian" onsubmit="return kirimHasil(event)">
+
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px">📋 Data Peserta Ujian</h3>
+
+        <div class="form-grid">
+          <div>
+            <label>Nama Lengkap <span style="color:red">*</span></label>
+            <input type="text" name="Nama_Lengkap" id="nama" required>
+          </div>
+          <div>
+            <label>NIS (Nomor Induk Siswa) <span style="color:red">*</span></label>
+            <input type="text" name="NIS" id="nis" required>
+          </div>
+          <div>
+            <label>Kelas <span style="color:red">*</span></label>
+            <select name="Kelas" id="kelas" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option>VII-A</option><option>VII-B</option><option>VII-C</option>
+              <option>VII-D</option><option>VII-E</option><option>VII-F</option>
+            </select>
+          </div>
+          <div>
+            <label>Tanggal Ujian <span style="color:red">*</span></label>
+            <input type="date" name="Tanggal_Ujian" id="tanggal" required>
+          </div>
+          <div>
+            <label>Nama Sekolah</label>
+            <input type="text" name="Sekolah" value="SMP IT ABI Center">
+          </div>
+          <div>
+            <label>Nama Guru Pengampu</label>
+            <input type="text" name="Guru" value="Halimah Tussa'diyah, S.Pd., Gr.">
+          </div>
+          <div>
+            <label>Email (opsional)</label>
+            <input type="email" name="Email" placeholder="untuk menerima hasil">
+          </div>
+          <div>
+            <label>No. WhatsApp Orang Tua (opsional)</label>
+            <input type="text" name="WhatsApp" placeholder="08xxxxxxxxxx">
+          </div>
+        </div>
+
+        <!-- BAGIAN A: PILIHAN GANDA -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">📝 Bagian A — Pilihan Ganda (10 soal × 10 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Pilih satu jawaban yang paling tepat!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Tahap proses kreatif menulis di mana ide "mengendap" di alam bawah sadar disebut tahap...</div>
+          <label class="opsi"><input type="radio" name="PG1" value="A"> A. Persiapan</label>
+          <label class="opsi"><input type="radio" name="PG1" value="B"> B. Inkubasi</label>
+          <label class="opsi"><input type="radio" name="PG1" value="C"> C. Iluminasi</label>
+          <label class="opsi"><input type="radio" name="PG1" value="D"> D. Verifikasi</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Jenis naratif fiksi yang menggunakan hewan sebagai tokoh utama dan mengandung pesan moral disebut...</div>
+          <label class="opsi"><input type="radio" name="PG2" value="A"> A. Cerpen</label>
+          <label class="opsi"><input type="radio" name="PG2" value="B"> B. Legenda</label>
+          <label class="opsi"><input type="radio" name="PG2" value="C"> C. Fabel</label>
+          <label class="opsi"><input type="radio" name="PG2" value="D"> D. Mite</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Struktur plot cerita yang memunculkan konflik atau permasalahan disebut...</div>
+          <label class="opsi"><input type="radio" name="PG3" value="A"> A. Orientasi</label>
+          <label class="opsi"><input type="radio" name="PG3" value="B"> B. Komplikasi</label>
+          <label class="opsi"><input type="radio" name="PG3" value="C"> C. Resolusi</label>
+          <label class="opsi"><input type="radio" name="PG3" value="D"> D. Koda</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Karakterisasi yang menunjukkan watak tokoh melalui tindakan dan dialog (bukan disebutkan langsung) disebut karakterisasi...</div>
+          <label class="opsi"><input type="radio" name="PG4" value="A"> A. Langsung</label>
+          <label class="opsi"><input type="radio" name="PG4" value="B"> B. Tidak langsung</label>
+          <label class="opsi"><input type="radio" name="PG4" value="C"> C. Fisik</label>
+          <label class="opsi"><input type="radio" name="PG4" value="D"> D. Psikologis</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Teknik "show, don't tell" berarti...</div>
+          <label class="opsi"><input type="radio" name="PG5" value="A"> A. Menceritakan emosi tokoh secara langsung</label>
+          <label class="opsi"><input type="radio" name="PG5" value="B"> B. Menunjukkan emosi/situasi melalui detail konkret agar pembaca merasakan sendiri</label>
+          <label class="opsi"><input type="radio" name="PG5" value="C"> C. Menggunakan banyak dialog</label>
+          <label class="opsi"><input type="radio" name="PG5" value="D"> D. Menulis cerita tanpa narasi</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">6.</div>
+          <div class="pertanyaan">Manakah yang merupakan contoh penerapan "show, don't tell"?</div>
+          <label class="opsi"><input type="radio" name="PG6" value="A"> A. "Rina sangat sedih."</label>
+          <label class="opsi"><input type="radio" name="PG6" value="B"> B. "Air mata Rina menetes perlahan, membasahi pipinya yang dingin."</label>
+          <label class="opsi"><input type="radio" name="PG6" value="C"> C. "Hari itu Rina merasa tidak enak badan."</label>
+          <label class="opsi"><input type="radio" name="PG6" value="D"> D. "Rina adalah gadis yang pemalu."</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">7.</div>
+          <div class="pertanyaan">Legenda adalah jenis naratif fiksi yang...</div>
+          <label class="opsi"><input type="radio" name="PG7" value="A"> A. Menggunakan hewan sebagai tokoh utama</label>
+          <label class="opsi"><input type="radio" name="PG7" value="B"> B. Menceritakan kisah dewa dan roh</label>
+          <label class="opsi"><input type="radio" name="PG7" value="C"> C. Menjelaskan asal-usul tempat, benda, atau fenomena alam</label>
+          <label class="opsi"><input type="radio" name="PG7" value="D"> D. Berisi satu konflik utama dalam 1.000 kata</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">8.</div>
+          <div class="pertanyaan">Dialog yang baik dalam cerita fiksi harus...</div>
+          <label class="opsi"><input type="radio" name="PG8" value="A"> A. Terdengar seperti cara manusia benar-benar berbicara</label>
+          <label class="opsi"><input type="radio" name="PG8" value="B"> B. Selalu panjang dan detail</label>
+          <label class="opsi"><input type="radio" name="PG8" value="C"> C. Menggunakan bahasa baku dan formal</label>
+          <label class="opsi"><input type="radio" name="PG8" value="D"> D. Hanya berisi informasi plot</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">9.</div>
+          <div class="pertanyaan">Tahap proses kreatif di mana momen "aha!" terjadi dan penulis mulai menulis draf dengan semangat disebut tahap...</div>
+          <label class="opsi"><input type="radio" name="PG9" value="A"> A. Persiapan</label>
+          <label class="opsi"><input type="radio" name="PG9" value="B"> B. Inkubasi</label>
+          <label class="opsi"><input type="radio" name="PG9" value="C"> C. Iluminasi</label>
+          <label class="opsi"><input type="radio" name="PG9" value="D"> D. Verifikasi</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">10.</div>
+          <div class="pertanyaan">Unsur latar yang menciptakan emosi dan mood dalam cerita disebut latar...</div>
+          <label class="opsi"><input type="radio" name="PG10" value="A"> A. Tempat</label>
+          <label class="opsi"><input type="radio" name="PG10" value="B"> B. Waktu</label>
+          <label class="opsi"><input type="radio" name="PG10" value="C"> C. Suasana</label>
+          <label class="opsi"><input type="radio" name="PG10" value="D"> D. Sosial</label>
+        </div>
+
+        <!-- BAGIAN B: ESSAY -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">✍️ Bagian B — Essay (5 soal × 20 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Jawab dengan kalimat lengkap dan jelas!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Jelaskan <strong>4 tahap proses kreatif</strong> dalam menulis naratif fiksi (persiapan, inkubasi, iluminasi, verifikasi)! Apa kegiatan utama yang dilakukan pada masing-masing tahap?</div>
+          <textarea name="Essay_1" id="essay1" rows="4" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Bandingkan <strong>cerpen, fabel, legenda, dan mite</strong> minimal dalam 3 aspek (tokoh, ciri utama, contoh tema)! Berikan masing-masing satu contoh judul cerita!</div>
+          <textarea name="Essay_2" id="essay2" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Apa perbedaan antara <strong>karakterisasi langsung</strong> dan <strong>karakterisasi tidak langsung</strong>? Berikan masing-masing satu contoh kalimat dari cerita yang kamu buat sendiri!</div>
+          <textarea name="Essay_3" id="essay3" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Ubahlah kalimat-kalimat "tell" berikut menjadi "show" yang lebih hidup dan atmosferik:<br>a. "Budi sangat marah."<br>b. "Hari itu sangat dingin."<br>c. "Mereka sangat bahagia."</div>
+          <textarea name="Essay_4" id="essay4" rows="6" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Rancanglah <strong>kerangka cerpen</strong> singkat dengan menentukan: Tema, Profil Tokoh Utama (nama, usia, watak, keinginan, ketakutan), Plot (orientasi, komplikasi, resolusi, koda), dan Latar (tempat, waktu, suasana)!</div>
+          <textarea name="Essay_5" id="essay5" rows="7" required></textarea>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="btn-group">
+          <button type="submit" class="btn btn-green">✉️ KIRIM HASIL & LIHAT SKOR</button>
+          <button type="button" class="btn btn-info" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-primary" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-danger" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <!-- HASIL -->
+        <div class="hasil-box" id="hasilBox">
+          <h3>📊 Hasil Uji Formatif</h3>
+          <div class="skor-display">
+            <div class="skor-item">
+              <div class="angka" id="skorPG">0</div>
+              <div class="label">Bagian A (Pilihan Ganda) / 100</div>
+            </div>
+            <div class="skor-item">
+              <div class="angka" id="skorEssay">0</div>
+              <div class="label">Bagian B (Essay) / 100</div>
+            </div>
+          </div>
+          <div class="skor-total">
+            <div class="angka" id="skorTotal">0</div>
+            <div class="label">SKOR RATA-RATA AKHIR</div>
+          </div>
+          <div class="feedback" id="feedback"></div>
+          <p style="margin-top:14px;font-size:.88rem;color:var(--muted)">📧 Hasil telah dikirim ke guru (diyahdydy30@gmail.com). Essay akan dinilai manual oleh guru.</p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <p>📧 <a href="mailto:diyahdydy30@gmail.com">diyahdydy30@gmail.com</a> | <a href="index.html">Kembali ke Beranda</a></p>
+    <p style="font-style:italic;color:#cbd5e1;margin-top:12px">"Setiap cerita adalah dunia baru — dan kamu adalah penciptanya. Mulailah menulis, dan biarkan imajinasimu terbang."</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   KUNCI JAWABAN PILIHAN GANDA
+============================================================ */
+const kunciPG = {
+  PG1:'B', PG2:'C', PG3:'B', PG4:'B', PG5:'B',
+  PG6:'B', PG7:'C', PG8:'A', PG9:'C', PG10:'C'
+};
+
+/* ============================================================
+   FUNGSI KIRIM HASIL
+============================================================ */
+function kirimHasil(e){
+  e.preventDefault();
+
+  const nama = document.getElementById('nama').value.trim();
+  const nis  = document.getElementById('nis').value.trim();
+  const kelas= document.getElementById('kelas').value;
+  const tanggal = document.getElementById('tanggal').value;
+  if(!nama || !nis || !kelas || !tanggal){
+    alert('⚠️ Mohon lengkapi data peserta (Nama, NIS, Kelas, Tanggal)!');
+    return false;
+  }
+
+  let benar = 0;
+  for(let i=1;i<=10;i++){
+    const jawaban = document.querySelector(`input[name="PG${i}"]:checked`);
+    if(jawaban && jawaban.value === kunciPG[`PG${i}`]) benar++;
+  }
+  const skorPG = benar * 10;
+
+  for(let i=1;i<=5;i++){
+    const essay = document.getElementById(`essay${i}`).value.trim();
+    if(essay.length < 20){
+      alert(`⚠️ Essay nomor ${i} terlalu singkat (minimal 20 karakter). Mohon jawab dengan lengkap!`);
+      document.getElementById(`essay${i}`).focus();
+      return false;
+    }
+  }
+
+  document.getElementById('skorPG').textContent = skorPG;
+  document.getElementById('skorEssay').textContent = '— (dinilai guru)';
+  document.getElementById('skorTotal').textContent = skorPG;
+
+  const fb = document.getElementById('feedback');
+  if(skorPG >= 80){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `🌟 <strong>Luar Biasa!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Kamu siap menjadi penulis cerita yang handal!`;
+  } else if(skorPG >= 60){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `👍 <strong>Baik!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Baca kembali materi bagian yang belum dikuasai.`;
+  } else {
+    fb.className = 'feedback belum';
+    fb.innerHTML = `📚 <strong>Perlu Belajar Lagi.</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Silakan baca ulang materi Pertemuan 9 dan coba lagi.`;
+  }
+  document.getElementById('hasilBox').style.display = 'block';
+  document.getElementById('hasilBox').scrollIntoView({behavior:'smooth'});
+
+  const formData = new FormData();
+  formData.append('_subject', `Uji Formatif Pertemuan 9 - ${nama} (${kelas}) - Skor PG: ${skorPG}/100`);
+  formData.append('_template', 'table');
+  formData.append('_captcha', 'false');
+  formData.append('Pertemuan', '9 - Berkreasi dengan Teks Naratif');
+  formData.append('Nama_Lengkap', nama);
+  formData.append('NIS', nis);
+  formData.append('Kelas', kelas);
+  formData.append('Tanggal_Ujian', tanggal);
+  formData.append('Sekolah', document.querySelector('[name="Sekolah"]').value);
+  formData.append('Guru', document.querySelector('[name="Guru"]').value);
+  formData.append('Email_Peserta', document.querySelector('[name="Email"]').value || '-');
+  formData.append('WhatsApp', document.querySelector('[name="WhatsApp"]').value || '-');
+  formData.append('Skor_PG', `${skorPG}/100 (${benar} benar dari 10)`);
+
+  for(let i=1;i<=10;i++){
+    const j = document.querySelector(`input[name="PG${i}"]:checked`);
+    formData.append(`PG_${i}_Jawaban`, j ? j.value : 'Tidak dijawab');
+    formData.append(`PG_${i}_Kunci`, kunciPG[`PG${i}`]);
+    formData.append(`PG_${i}_Status`, (j && j.value === kunciPG[`PG${i}`]) ? '✅ Benar' : '❌ Salah');
+  }
+
+  for(let i=1;i<=5;i++){
+    formData.append(`Essay_${i}`, document.getElementById(`essay${i}`).value);
+  }
+
+  fetch('https://formsubmit.co/ajax/diyahdydy30@gmail.com', {
+    method:'POST',
+    body: formData
+  })
+  .then(r => r.json())
+  .then(data => {
+    if(data.success){
+      alert('✅ Hasil ujian berhasil dikirim ke guru!\n\nSkor PG kamu: ' + skorPG + '/100\n\nEssay akan dinilai manual oleh Bu Halimah.');
+    } else {
+      alert('⚠️ Gagal mengirim otomatis. Hasil tetap tercatat di halaman ini. Screenshot dan kirim ke guru via WhatsApp.');
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    alert('⚠️ Koneksi bermasalah. Screenshot hasil di atas dan kirim ke guru.');
+  });
+
+  return false;
+}
+
+function unduhPDF(){
+  alert('📥 Tips: Tekan Ctrl+P (atau Cmd+P di Mac), lalu pilih "Save as PDF" untuk menyimpan halaman ini sebagai PDF lengkap.');
+  window.print();
+}
+
+function unduhSkor(){
+  const nama = document.getElementById('nama').value || 'Peserta';
+  const kelas= document.getElementById('kelas').value || '-';
+  const skor = document.getElementById('skorTotal').textContent;
+  const konten =
+`HASIL UJI FORMATIF - PERTEMUAN 9
+Bahasa Indonesia Kelas 7
+Berkreasi dengan Teks Naratif
+=====================================
+Nama    : ${nama}
+Kelas   : ${kelas}
+Tanggal : ${new Date().toLocaleDateString('id-ID')}
+-------------------------------------
+Skor Pilihan Ganda : ${document.getElementById('skorPG').textContent}/100
+Skor Essay         : dinilai guru
+SKOR AKHIR         : ${skor}/100
+=====================================
+Dikirim otomatis via formSubmit.co
+Guru: Halimah Tussa'diyah, S.Pd., Gr.`;
+
+  const blob = new Blob([konten], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Skor_Ujian_Pertemuan9_${nama.replace(/\s+/g,'_')}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function mulaiUlang(){
+  if(confirm('🔄 Yakin ingin memulai ulang ujian? Semua jawaban akan dihapus.')){
+    document.getElementById('formUjian').reset();
+    document.getElementById('hasilBox').style.display = 'none';
+    window.scrollTo({top: document.getElementById('ujian').offsetTop - 80, behavior:'smooth'});
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  const tgl = document.getElementById('tanggal');
+  if(tgl) tgl.value = new Date().toISOString().split('T')[0];
+});
+</script>
+
+</body>
+</html>

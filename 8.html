@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ujian Tengah Semester (UTS) - Bahasa Indonesia Kelas 7</title>
+<style>
+  :root{
+    --primary:#0f766e; --primary-dark:#134e4a; --accent:#f59e0b;
+    --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+    --success:#16a34a; --danger:#dc2626; --info:#0284c7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  nav{position:sticky;top:0;z-index:100;background:var(--primary-dark);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  nav .container{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .logo{color:#fff;font-weight:700}
+  .nav-links{display:flex;gap:20px;flex-wrap:wrap}
+  .nav-links a{color:#d1fae5;font-size:.92rem;font-weight:600}
+  .nav-links a:hover{color:var(--accent);text-decoration:none}
+
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+  .hero{background:linear-gradient(135deg,#7f1d1d,#b91c1c 55%,#dc2626);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:6px 18px;border-radius:30px;font-size:.82rem;letter-spacing:1px;margin-bottom:18px;font-weight:700}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.25;margin-bottom:12px}
+  .hero .subtitle{font-size:clamp(1rem,2.3vw,1.2rem);color:#fecaca;max-width:780px;margin:0 auto 14px}
+  .hero .author-line{font-size:.95rem;color:#fde68a;margin-bottom:26px}
+  .btn{display:inline-block;padding:12px 26px;border-radius:8px;font-weight:700;margin:5px;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-accent{background:var(--accent);color:#1e293b}
+  .btn-accent:hover{background:#fbbf24;transform:translateY(-2px);text-decoration:none}
+  .btn-outline{border:2px solid #fff;color:#fff;background:transparent}
+  .btn-outline:hover{background:#fff;color:var(--primary-dark);text-decoration:none}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);text-decoration:none}
+  .btn-green{background:var(--success);color:#fff}
+  .btn-green:hover{background:#15803d;transform:translateY(-2px);text-decoration:none}
+  .btn-info{background:var(--info);color:#fff}
+  .btn-info:hover{background:#0369a1;transform:translateY(-2px);text-decoration:none}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-danger:hover{background:#b91c1c;transform:translateY(-2px);text-decoration:none}
+
+  section{padding:55px 0}
+  .content{background:#fff;border-radius:14px;box-shadow:0 5px 16px rgba(0,0,0,.07);padding:36px;margin-bottom:30px}
+  .content h2{color:var(--primary-dark);font-size:1.5rem;margin:30px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--accent)}
+  .content h2:first-child{margin-top:0}
+  .content h3{color:var(--primary);font-size:1.18rem;margin:22px 0 10px}
+  .content p{margin-bottom:14px;color:#334155;text-align:justify}
+  .content ul, .content ol{margin:10px 0 16px 28px;color:#334155}
+  .content li{margin-bottom:6px}
+
+  .warn-box{background:#fee2e2;border-left:5px solid var(--danger);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .warn-box h4{color:#991b1b;margin-bottom:10px}
+  .tip-box{background:#dcfce7;border-left:5px solid var(--success);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .tip-box h4{color:#166534;margin-bottom:10px}
+  .info-box{background:#dbeafe;border-left:5px solid var(--info);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .info-box h4{color:#1e40af;margin-bottom:10px}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+  table th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left;font-size:.92rem}
+  table td{padding:11px 14px;border-bottom:1px solid #e2e8f0;font-size:.93rem;vertical-align:top}
+  table tr:last-child td{border-bottom:none}
+  table tr:nth-child(even){background:#f8fafc}
+
+  /* TIMER */
+  .timer-box{position:sticky;top:70px;z-index:50;background:linear-gradient(135deg,#7f1d1d,#dc2626);color:#fff;padding:14px 22px;border-radius:10px;text-align:center;margin-bottom:26px;box-shadow:0 4px 14px rgba(220,38,38,.35)}
+  .timer-box .label{font-size:.85rem;letter-spacing:1px;opacity:.9}
+  .timer-box .time{font-size:2rem;font-weight:700;font-family:'Courier New',monospace}
+  .timer-box.warning{background:linear-gradient(135deg,#b45309,#f59e0b);animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.85}}
+
+  /* UJIAN */
+  .ujian{background:linear-gradient(135deg,#fef2f2,#fff);border:2px solid #dc2626;border-radius:16px;padding:36px;margin-top:40px}
+  .ujian h2{color:#7f1d1d;text-align:center;margin-bottom:6px}
+  .ujian .sub{text-align:center;color:var(--muted);margin-bottom:26px}
+  .ujian label{display:block;font-weight:600;margin:14px 0 6px;color:var(--primary-dark);font-size:.95rem}
+  .ujian input[type="text"],
+  .ujian input[type="date"],
+  .ujian input[type="email"],
+  .ujian select,
+  .ujian textarea{width:100%;padding:11px 14px;border:2px solid #cbd5e1;border-radius:8px;font-size:.95rem;font-family:inherit;transition:.2s}
+  .ujian input:focus, .ujian select:focus, .ujian textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+  .ujian textarea{resize:vertical;min-height:90px}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+
+  .soal{background:#fff;border-radius:10px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.05);border-left:4px solid var(--primary)}
+  .soal.pgk{border-left-color:var(--info)}
+  .soal.bs{border-left-color:var(--accent)}
+  .soal.jodoh{border-left-color:var(--success)}
+  .soal .nomor{font-weight:700;color:var(--primary);margin-bottom:8px}
+  .soal.pgk .nomor{color:var(--info)}
+  .soal.bs .nomor{color:#b45309}
+  .soal.jodoh .nomor{color:var(--success)}
+  .soal .pertanyaan{margin-bottom:12px;color:#334155}
+  .soal label.opsi{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;transition:.2s;margin-bottom:4px}
+  .soal label.opsi:hover{background:#f0fdfa}
+  .soal input[type="radio"], .soal input[type="checkbox"]{margin-top:4px;accent-color:var(--primary)}
+  .soal select{margin-top:6px}
+
+  .badge-soal{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.72rem;font-weight:700;margin-left:8px;vertical-align:middle}
+  .badge-pg{background:#dcfce7;color:#166534}
+  .badge-pgk{background:#dbeafe;color:#1e40af}
+  .badge-bs{background:#fef3c7;color:#92400e}
+  .badge-jodoh{background:#ede9fe;color:#5b21b6}
+
+  .hasil-box{background:#fff;border:3px solid var(--primary);border-radius:12px;padding:26px;margin:26px 0;display:none}
+  .hasil-box h3{color:var(--primary-dark);margin-bottom:14px;text-align:center}
+  .skor-display{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+  .skor-item{background:#f0fdfa;padding:14px;border-radius:10px;text-align:center}
+  .skor-item .angka{font-size:1.6rem;font-weight:700;color:var(--primary)}
+  .skor-item .label{font-size:.78rem;color:var(--muted)}
+  .skor-total{background:var(--primary);color:#fff;padding:18px;border-radius:10px;text-align:center;margin-top:10px}
+  .skor-total .angka{font-size:2.4rem;font-weight:700}
+  .feedback{margin-top:14px;padding:14px;border-radius:8px;font-size:.93rem}
+  .feedback.lulus{background:#dcfce7;color:#166534;border-left:4px solid var(--success)}
+  .feedback.belum{background:#fee2e2;color:#991b1b;border-left:4px solid var(--danger)}
+
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+
+  footer{background:#0f172a;color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem;margin-top:40px}
+  footer a{color:#5eead4}
+
+  @media(max-width:720px){
+    .content{padding:22px}
+    .ujian{padding:22px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">📘 Bahasa Indonesia Kelas 7</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang Buku</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="badge">🎯 UJIAN TENGAH SEMESTER (UTS) • PERTEMUAN 8</span>
+    <h1>Ujian Tengah Semester</h1>
+    <p class="subtitle">Bahasa Indonesia Kelas 7 — Cakupan Materi: Bab 1 (Teks Deskripsi) &amp; Bab 2 (Puisi Rakyat &amp; Teks Naratif) | Pertemuan 1–7</p>
+    <p class="author-line">Oleh: Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <a href="#ujian" class="btn btn-accent">✍️ Mulai Ujian</a>
+    <a href="index.html#toc" class="btn btn-outline">📑 Kembali ke Daftar Isi</a>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+
+    <div class="content">
+
+      <h2 id="sub1">📋 Petunjuk Ujian Tengah Semester</h2>
+
+      <div class="warn-box">
+        <h4>⚠️ PERHATIAN — BACA SEBELUM MENGERJAKAN!</h4>
+        <ul>
+          <li>UTS ini mencakup materi <strong>Pertemuan 1–7</strong> (Bab 1: Teks Deskripsi &amp; Bab 2: Puisi Rakyat &amp; Teks Naratif).</li>
+          <li>Waktu pengerjaan: <strong>90 menit</strong>. Timer akan berjalan otomatis setelah halaman dimuat.</li>
+          <li>Kerjakan <strong>secara mandiri</strong> tanpa bantuan buku, catatan, atau orang lain (ujian tertutup).</li>
+          <li>Jangan me-refresh halaman selama ujian berlangsung — jawaban yang belum tersimpan dapat hilang.</li>
+          <li>Klik tombol <strong>"KIRIM JAWABAN &amp; LIHAT HASIL"</strong> sebelum waktu habis untuk mengirim hasil ke guru.</li>
+          <li>Setelah waktu habis, form akan otomatis terkunci dan jawaban terakhir yang akan dikirim.</li>
+        </ul>
+      </div>
+
+      <div class="info-box">
+        <h4>📊 Struktur &amp; Bobot Soal</h4>
+        <table>
+          <thead><tr><th>No</th><th>Jenis Soal</th><th>Jumlah</th><th>Bobot/Soal</th><th>Total Poin</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Pilihan Ganda (PG)</td><td>20</td><td>5 poin</td><td>100</td></tr>
+            <tr><td>2</td><td>Pilihan Ganda Kompleks (PGK)</td><td>10</td><td>10 poin</td><td>100</td></tr>
+            <tr><td>3</td><td>Benar / Salah (B/S)</td><td>5</td><td>10 poin</td><td>50</td></tr>
+            <tr><td>4</td><td>Menjodohkan</td><td>5</td><td>10 poin</td><td>50</td></tr>
+            <tr style="background:#fef3c7;font-weight:700"><td colspan="4">TOTAL POIN MAKSIMAL</td><td>300</td></tr>
+            <tr style="background:#dcfce7;font-weight:700"><td colspan="4">NILAI AKHIR (skala 100)</td><td>Rata-rata dari 4 bagian</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tip-box">
+        <h4>💡 Tips Mengerjakan UTS</h4>
+        <ul>
+          <li><strong>Kerjakan soal yang mudah terlebih dahulu</strong> — jangan terpaku pada satu soal sulit.</li>
+          <li><strong>Untuk PG Kompleks</strong>: pilih SEMUA jawaban yang benar. Jika ada 1 saja yang terlewat atau salah pilih, soal dianggap salah.</li>
+          <li><strong>Untuk Benar/Salah</strong>: baca pernyataan dengan teliti — perhatikan kata "selalu", "tidak pernah", "hanya" yang sering menjadi jebakan.</li>
+          <li><strong>Untuk Menjodohkan</strong>: gunakan proses eliminasi — cocokkan dulu yang paling yakin.</li>
+          <li><strong>Cek kembali jawaban</strong> sebelum mengirim — tidak ada kesempatan revisi setelah dikirim.</li>
+        </ul>
+      </div>
+
+      <h2>📚 Cakupan Materi UTS</h2>
+      <table>
+        <thead><tr><th>Pertemuan</th><th>Topik</th><th>Bab</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Mengidentifikasi Isi Teks Deskripsi</td><td>Bab 1</td></tr>
+          <tr><td>2</td><td>Menganalisis Unsur Kebahasaan Teks Deskripsi</td><td>Bab 1</td></tr>
+          <tr><td>3</td><td>Membandingkan Informasi Lisan dalam Teks Deskripsi</td><td>Bab 1</td></tr>
+          <tr><td>4</td><td>Menyunting Teks Deskripsi</td><td>Bab 1</td></tr>
+          <tr><td>5</td><td>Menyajikan Teks Deskripsi Sederhana</td><td>Bab 1</td></tr>
+          <tr><td>6</td><td>Mengidentifikasi Unsur Puisi Rakyat</td><td>Bab 2</td></tr>
+          <tr><td>7</td><td>Mengidentifikasi Elemen dalam Teks Naratif</td><td>Bab 2</td></tr>
+        </tbody>
+      </table>
+
+      <div class="nav-bab" style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:30px 0">
+        <a href="7.html" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">← Pertemuan 7</a>
+        <a href="#ujian" class="btn btn-accent">✍️ MULAI UJIAN SEKARANG</a>
+        <a href="9.html" class="btn btn-primary">Pertemuan 9: Berkreasi Teks Naratif →</a>
+      </div>
+
+    </div>
+
+    <!-- ============================================================
+         UJIAN TENGAH SEMESTER (UTS)
+         20 PG + 10 PGK + 5 B/S + 5 Menjodohkan
+    ============================================================ -->
+    <div class="ujian" id="ujian">
+      <h2>🎯 UJIAN TENGAH SEMESTER</h2>
+      <p class="sub">Bahasa Indonesia Kelas 7 • Bab 1 &amp; 2 • 40 Soal • 90 Menit</p>
+
+      <div class="timer-box" id="timerBox">
+        <div class="label">⏰ SISA WAKTU</div>
+        <div class="time" id="timerDisplay">90:00</div>
+      </div>
+
+      <form id="formUjian" onsubmit="return kirimHasil(event)">
+
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px">📋 Data Peserta Ujian</h3>
+
+        <div class="form-grid">
+          <div>
+            <label>Nama Lengkap <span style="color:red">*</span></label>
+            <input type="text" name="Nama_Lengkap" id="nama" required>
+          </div>
+          <div>
+            <label>NIS (Nomor Induk Siswa) <span style="color:red">*</span></label>
+            <input type="text" name="NIS" id="nis" required>
+          </div>
+          <div>
+            <label>Kelas <span style="color:red">*</span></label>
+            <select name="Kelas" id="kelas" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option>VII-A</option><option>VII-B</option><option>VII-C</option>
+              <option>VII-D</option><option>VII-E</option><option>VII-F</option>
+            </select>
+          </div>
+          <div>
+            <label>Tanggal Ujian <span style="color:red">*</span></label>
+            <input type="date" name="Tanggal_Ujian" id="tanggal" required>
+          </div>
+          <div>
+            <label>Nama Sekolah</label>
+            <input type="text" name="Sekolah" value="SMP IT ABI Center">
+          </div>
+          <div>
+            <label>Nama Guru Pengampu</label>
+            <input type="text" name="Guru" value="Halimah Tussa'diyah, S.Pd., Gr.">
+          </div>
+          <div>
+            <label>Email (opsional)</label>
+            <input type="email" name="Email" placeholder="untuk menerima hasil">
+          </div>
+          <div>
+            <label>No. WhatsApp Orang Tua (opsional)</label>
+            <input type="text" name="WhatsApp" placeholder="08xxxxxxxxxx">
+          </div>
+        </div>
+
+        <!-- =====================================================
+             BAGIAN A: PILIHAN GANDA (20 soal × 5 poin = 100)
+        ====================================================== -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">
+          📝 Bagian A — Pilihan Ganda <span class="badge-soal badge-pg">20 soal × 5 poin = 100</span>
+        </h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Pilih <strong>satu</strong> jawaban yang paling tepat!</p>
+
+        <div class="soal">
+          <div class="nomor">1. <span class="badge-soal badge-pg">Pertemuan 1</span></div>
+          <div class="pertanyaan">Teks deskripsi adalah teks yang...</div>
+          <label class="opsi"><input type="radio" name="PG1" value="A"> A. Menceritakan rangkaian peristiwa secara kronologis</label>
+          <label class="opsi"><input type="radio" name="PG1" value="B"> B. Menggambarkan objek secara rinci sehingga pembaca seolah-olah mengalaminya</label>
+          <label class="opsi"><input type="radio" name="PG1" value="C"> C. Meyakinkan pembaca dengan argumen logis</label>
+          <label class="opsi"><input type="radio" name="PG1" value="D"> D. Memaparkan langkah-langkah suatu kegiatan</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2. <span class="badge-soal badge-pg">Pertemuan 1</span></div>
+          <div class="pertanyaan">Struktur teks deskripsi yang benar secara berurutan adalah...</div>
+          <label class="opsi"><input type="radio" name="PG2" value="A"> A. Orientasi – Komplikasi – Resolusi</label>
+          <label class="opsi"><input type="radio" name="PG2" value="B"> B. Identifikasi – Deskripsi Bagian – Simpulan/Kesan</label>
+          <label class="opsi"><input type="radio" name="PG2" value="C"> C. Tesis – Argumen – Penegasan</label>
+          <label class="opsi"><input type="radio" name="PG2" value="D"> D. Abstrak – Orientasi – Krisis</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3. <span class="badge-soal badge-pg">Pertemuan 1</span></div>
+          <div class="pertanyaan">Deskripsi yang menggambarkan objek sesuai fakta tanpa opini penulis disebut deskripsi...</div>
+          <label class="opsi"><input type="radio" name="PG3" value="A"> A. Subjektif</label>
+          <label class="opsi"><input type="radio" name="PG3" value="B"> B. Objektif</label>
+          <label class="opsi"><input type="radio" name="PG3" value="C"> C. Impresionistis</label>
+          <label class="opsi"><input type="radio" name="PG3" value="D"> D. Sugestif</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4. <span class="badge-soal badge-pg">Pertemuan 2</span></div>
+          <div class="pertanyaan">Kelas kata yang paling dominan dalam teks deskripsi adalah...</div>
+          <label class="opsi"><input type="radio" name="PG4" value="A"> A. Kata kerja (verba)</label>
+          <label class="opsi"><input type="radio" name="PG4" value="B"> B. Kata sifat (adjektiva)</label>
+          <label class="opsi"><input type="radio" name="PG4" value="C"> C. Kata sambung (konjungsi)</label>
+          <label class="opsi"><input type="radio" name="PG4" value="D"> D. Kata ganti (pronomina)</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5. <span class="badge-soal badge-pg">Pertemuan 2</span></div>
+          <div class="pertanyaan">Majas yang memberikan sifat manusia pada benda mati disebut...</div>
+          <label class="opsi"><input type="radio" name="PG5" value="A"> A. Metafora</label>
+          <label class="opsi"><input type="radio" name="PG5" value="B"> B. Personifikasi</label>
+          <label class="opsi"><input type="radio" name="PG5" value="C"> C. Simile</label>
+          <label class="opsi"><input type="radio" name="PG5" value="D"> D. Hiperbola</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">6. <span class="badge-soal badge-pg">Pertemuan 2</span></div>
+          <div class="pertanyaan">Kalimat "Harum melati menyelinap lewat jendela" termasuk citraan...</div>
+          <label class="opsi"><input type="radio" name="PG6" value="A"> A. Visual</label>
+          <label class="opsi"><input type="radio" name="PG6" value="B"> B. Auditori</label>
+          <label class="opsi"><input type="radio" name="PG6" value="C"> C. Olfaktori</label>
+          <label class="opsi"><input type="radio" name="PG6" value="D"> D. Taktil</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">7. <span class="badge-soal badge-pg">Pertemuan 3</span></div>
+          <div class="pertanyaan">Perbedaan utama teks deskripsi lisan dan tulis adalah...</div>
+          <label class="opsi"><input type="radio" name="PG7" value="A"> A. Teks lisan lebih panjang dari teks tulis</label>
+          <label class="opsi"><input type="radio" name="PG7" value="B"> B. Teks lisan disampaikan melalui suara, teks tulis melalui tulisan</label>
+          <label class="opsi"><input type="radio" name="PG7" value="C"> C. Teks tulis tidak memiliki struktur</label>
+          <label class="opsi"><input type="radio" name="PG7" value="D"> D. Tidak ada perbedaan</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">8. <span class="badge-soal badge-pg">Pertemuan 3</span></div>
+          <div class="pertanyaan">Teknik mencatat yang membagi kertas menjadi 3 bagian (catatan utama, kata kunci, ringkasan) disebut...</div>
+          <label class="opsi"><input type="radio" name="PG8" value="A"> A. Mind Mapping</label>
+          <label class="opsi"><input type="radio" name="PG8" value="B"> B. Cornell Notes</label>
+          <label class="opsi"><input type="radio" name="PG8" value="C"> C. 5W + 1H</label>
+          <label class="opsi"><input type="radio" name="PG8" value="D"> D. Tabel Perbandingan</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">9. <span class="badge-soal badge-pg">Pertemuan 4</span></div>
+          <div class="pertanyaan">Perbedaan utama antara <strong>menyunting</strong> dan <strong>mengoreksi</strong> adalah...</div>
+          <label class="opsi"><input type="radio" name="PG9" value="A"> A. Menyunting memperbaiki semua aspek teks, mengoreksi hanya ejaan & tanda baca</label>
+          <label class="opsi"><input type="radio" name="PG9" value="B"> B. Menyunting hanya memperbaiki ejaan, mengoreksi memperbaiki isi</label>
+          <label class="opsi"><input type="radio" name="PG9" value="C"> C. Tidak ada perbedaan</label>
+          <label class="opsi"><input type="radio" name="PG9" value="D"> D. Mengoreksi dilakukan sebelum menyunting</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">10. <span class="badge-soal badge-pg">Pertemuan 4</span></div>
+          <div class="pertanyaan">Penulisan yang benar menurut EYD adalah...</div>
+          <label class="opsi"><input type="radio" name="PG10" value="A"> A. "di sekolah" dan "dimakan"</label>
+          <label class="opsi"><input type="radio" name="PG10" value="B"> B. "disekolah" dan "di makan"</label>
+          <label class="opsi"><input type="radio" name="PG10" value="C"> C. "di sekolah" dan "di makan"</label>
+          <label class="opsi"><input type="radio" name="PG10" value="D"> D. "disekolah" dan "dimakan"</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">11. <span class="badge-soal badge-pg">Pertemuan 4</span></div>
+          <div class="pertanyaan">Kalimat yang <strong>efektif</strong> adalah...</div>
+          <label class="opsi"><input type="radio" name="PG11" value="A"> A. "Para siswa-siswa semuanya sedang belajar di dalam kelas."</label>
+          <label class="opsi"><input type="radio" name="PG11" value="B"> B. "Para siswa sedang belajar di kelas."</label>
+          <label class="opsi"><input type="radio" name="PG11" value="C"> C. "Siswa-siswa semuanya semua belajar di dalam kelas."</label>
+          <label class="opsi"><input type="radio" name="PG11" value="D"> D. "Semua para siswa-siswa sedang belajar."</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">12. <span class="badge-soal badge-pg">Pertemuan 5</span></div>
+          <div class="pertanyaan">Tahap pertama dalam proses menulis teks deskripsi adalah...</div>
+          <label class="opsi"><input type="radio" name="PG12" value="A"> A. Menulis draf</label>
+          <label class="opsi"><input type="radio" name="PG12" value="B"> B. Pra-menulis (perencanaan dan observasi)</label>
+          <label class="opsi"><input type="radio" name="PG12" value="C"> C. Menyunting ejaan</label>
+          <label class="opsi"><input type="radio" name="PG12" value="D"> D. Mempresentasikan</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">13. <span class="badge-soal badge-pg">Pertemuan 5</span></div>
+          <div class="pertanyaan">Paragraf yang menggambarkan objek berdasarkan urutan ruang (kiri-kanan, atas-bawah) disebut paragraf...</div>
+          <label class="opsi"><input type="radio" name="PG13" value="A"> A. Objektif</label>
+          <label class="opsi"><input type="radio" name="PG13" value="B"> B. Spasial</label>
+          <label class="opsi"><input type="radio" name="PG13" value="C"> C. Subjektif</label>
+          <label class="opsi"><input type="radio" name="PG13" value="D"> D. Argumentatif</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">14. <span class="badge-soal badge-pg">Pertemuan 6</span></div>
+          <div class="pertanyaan">Ciri utama pantun adalah...</div>
+          <label class="opsi"><input type="radio" name="PG14" value="A"> A. 4 baris dengan rima a-a-a-a</label>
+          <label class="opsi"><input type="radio" name="PG14" value="B"> B. 2 baris dengan rima a-a</label>
+          <label class="opsi"><input type="radio" name="PG14" value="C"> C. 4 baris (2 sampiran + 2 isi) dengan rima a-b-a-b</label>
+          <label class="opsi"><input type="radio" name="PG14" value="D"> D. Bebas jumlah baris dan rima</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">15. <span class="badge-soal badge-pg">Pertemuan 6</span></div>
+          <div class="pertanyaan">Perbedaan utama antara syair dan pantun adalah...</div>
+          <label class="opsi"><input type="radio" name="PG15" value="A"> A. Syair memiliki sampiran, pantun tidak</label>
+          <label class="opsi"><input type="radio" name="PG15" value="B"> B. Syair semua baris adalah isi dengan rima a-a-a-a, pantun ada sampiran dengan rima a-b-a-b</label>
+          <label class="opsi"><input type="radio" name="PG15" value="C"> C. Syair hanya 2 baris, pantun 4 baris</label>
+          <label class="opsi"><input type="radio" name="PG15" value="D"> D. Tidak ada perbedaan</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">16. <span class="badge-soal badge-pg">Pertemuan 6</span></div>
+          <div class="pertanyaan">Gurindam terdiri dari...</div>
+          <label class="opsi"><input type="radio" name="PG16" value="A"> A. 4 baris dengan rima a-b-a-b</label>
+          <label class="opsi"><input type="radio" name="PG16" value="B"> B. 2 baris (syarat + akibat) dengan rima a-a</label>
+          <label class="opsi"><input type="radio" name="PG16" value="C"> C. 6 baris dengan rima kompleks</label>
+          <label class="opsi"><input type="radio" name="PG16" value="D"> D. Bebas jumlah baris</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">17. <span class="badge-soal badge-pg">Pertemuan 7</span></div>
+          <div class="pertanyaan">Teks naratif adalah teks yang...</div>
+          <label class="opsi"><input type="radio" name="PG17" value="A"> A. Menggambarkan objek secara rinci</label>
+          <label class="opsi"><input type="radio" name="PG17" value="B"> B. Menceritakan rangkaian peristiwa secara kronologis</label>
+          <label class="opsi"><input type="radio" name="PG17" value="C"> C. Meyakinkan pembaca dengan argumen</label>
+          <label class="opsi"><input type="radio" name="PG17" value="D"> D. Memaparkan langkah-langkah kegiatan</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">18. <span class="badge-soal badge-pg">Pertemuan 7</span></div>
+          <div class="pertanyaan">Struktur teks naratif yang memperkenalkan tokoh, latar, dan situasi awal disebut...</div>
+          <label class="opsi"><input type="radio" name="PG18" value="A"> A. Komplikasi</label>
+          <label class="opsi"><input type="radio" name="PG18" value="B"> B. Resolusi</label>
+          <label class="opsi"><input type="radio" name="PG18" value="C"> C. Orientasi</label>
+          <label class="opsi"><input type="radio" name="PG18" value="D"> D. Koda</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">19. <span class="badge-soal badge-pg">Pertemuan 7</span></div>
+          <div class="pertanyaan">Gagasan pokok atau ide sentral yang mendasari seluruh cerita disebut...</div>
+          <label class="opsi"><input type="radio" name="PG19" value="A"> A. Amanat</label>
+          <label class="opsi"><input type="radio" name="PG19" value="B"> B. Tema</label>
+          <label class="opsi"><input type="radio" name="PG19" value="C"> C. Alur</label>
+          <label class="opsi"><input type="radio" name="PG19" value="D"> D. Latar</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">20. <span class="badge-soal badge-pg">Pertemuan 7</span></div>
+          <div class="pertanyaan">Tokoh yang memiliki watak jahat atau menjadi penyebab konflik dalam cerita disebut tokoh...</div>
+          <label class="opsi"><input type="radio" name="PG20" value="A"> A. Protagonis</label>
+          <label class="opsi"><input type="radio" name="PG20" value="B"> B. Tritagonis</label>
+          <label class="opsi"><input type="radio" name="PG20" value="C"> C. Figuran</label>
+          <label class="opsi"><input type="radio" name="PG20" value="D"> D. Antagonis</label>
+        </div>
+
+        <!-- =====================================================
+             BAGIAN B: PILIHAN GANDA KOMPLEKS (10 soal × 10 poin = 100)
+             Pilih SEMUA jawaban yang benar!
+        ====================================================== -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">
+          🎯 Bagian B — Pilihan Ganda Kompleks <span class="badge-soal badge-pgk">10 soal × 10 poin = 100</span>
+        </h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Pilih <strong>SEMUA</strong> jawaban yang benar! (Bisa lebih dari satu)</p>
+
+        <div class="soal pgk">
+          <div class="nomor">21. <span class="badge-soal badge-pgk">Pertemuan 1</span></div>
+          <div class="pertanyaan">Manakah yang merupakan <strong>ciri-ciri teks deskripsi</strong>? (Pilih 3 jawaban)</div>
+          <label class="opsi"><input type="checkbox" name="PGK21" value="A"> A. Menggambarkan objek secara khusus/spesifik</label>
+          <label class="opsi"><input type="checkbox" name="PGK21" value="B"> B. Melibatkan panjaindra</label>
+          <label class="opsi"><input type="checkbox" name="PGK21" value="C"> C. Memiliki alur cerita kronologis</label>
+          <label class="opsi"><input type="checkbox" name="PGK21" value="D"> D. Banyak menggunakan kata sifat (adjektiva)</label>
+          <label class="opsi"><input type="checkbox" name="PGK21" value="E"> E. Berisi argumen untuk meyakinkan pembaca</label>
+        </div>
+
+        <div class="soal pgk">
+          <div class="nomor">22. <span class="badge-soal badge-pgk">Pertemuan 2</span></div>
+          <div class="pertanyaan">Manakah yang termasuk <strong>jenis-jenis adjektiva</strong>? (Pilih 3 jawaban)</div>
+          <label class="opsi"><input type="checkbox" name="PGK22" value="A"> A. Adjektiva kualitas (indah, wangi)</label>
+          <label class="opsi"><input type="checkbox" name="PGK22" value="B"> B. Adjektiva warna (merah, hijau)</label>
+          <label class="opsi"><input type="checkbox" name="PGK22" value="C"> C. Adjektiva kerja (berlari, menulis)</label>
+          <label class="opsi"><input type="checkbox" name="PGK22" value="D"> D. Adjektiva ukuran (tinggi, luas)</label>
+          <label class="opsi"><input type="checkbox" name="PGK22" value="E"> E. Adjektiva sambung (dan, atau)</label>
+        </div>
+
+        <div class="soal pgk">
+          <div class="nomor">23. <span class="badge-soal badge-pgk">Pertemuan 2</span></div>
+          <div class="pertanyaan">Manakah yang termasuk <strong>majas/gaya bahasa</strong> yang sering digunakan dalam teks deskripsi? (Pilih 3 jawaban)</div>
+          <label class="opsi"><input type="checkbox" name="PGK23" value="A"> A. Personifikasi</label>
+          <label class="opsi"><input type="checkbox" name="PGK23" value="B"> B. Metafora</label>
+          <label class="opsi"><input type="checkbox" name="PGK23" value="C"> C. Konjungsi temporal</label>
+          <label class="opsi"><input type="checkbox" name="PGK23" value="D"> D. Simile (perumpamaan)</label>
+          <label class="opsi"><input type="checkbox" name="PGK23" value="E"> E. Pronomina persona</label>
+        </div>
+
+        <div class="soal pgk">
+          <div class="nomor">24. <span class="badge-soal badge-pgk">Pertemuan 3</span></div>
+          <div class="pertanyaan">Manakah yang merupakan <strong>teknik mencatat informasi</strong> saat menyimak? (Pilih 3 jawaban)</div>
+          <label class="opsi"><input type="checkbox" name="PGK24" value="A"> A. Cornell Notes</label>
+          <label class="opsi"><input type="checkbox" name="PGK24" value="B"> B. Mind Mapping</label>
+          <label class="opsi"><input type="checkbox" name="PGK24" value="C"> C. Menghafal kata per kata</label>
+          <label class="opsi"><input type="checkbox" name="PGK24" value="D"> D. 5W + 1H</label>
+          <label class="opsi"><input type="checkbox" name="PGK24" value="E"> E. Menulis ulang seluruh teks</label>
+        </div>
+
+        <div class="soal pgk">
+          <div class="nomor">25. <span class="badge-soal badge-pgk">Pertemuan 4</span></div>
+          <div class="pertanyaan">Manakah yang merupakan <strong>aspek-aspek yang disunting</strong> dalam teks deskripsi? (Pilih 4 jawaban)</div>
+          <label class="opsi"><input type="checkbox" name="PGK25" value="A"> A. Isi (konten)</label>
+          <label class="opsi"><input type="checkbox" name="PGK25" value="B"> B. Organisasi (struktur)</label>
+          <label class="opsi"><input type="checkbox" name="PGK25" value="C"> C. Warna kertas</label>
+          <label class="opsi"><input type="checkbox" name="PGK25" value="D"> D. Kebahasaan (diksi, kalimat)</label>
+          <label class="opsi"><input type="checkbox" name="PGK25" value="E"> E. Mekanik (ejaan & tanda baca)</label>
+        </div>
+
+        <div class="soal pgk">
+          <div class="nomor">26. <span class="badge-soal badge-pgk">Pertemuan 5</span></div>
+          <div class="pertanyaan">Manakah yang merupakan <strong>tahapan dalam proses menulis</strong> teks deskripsi? (Pilih 3 jawaban)</div>
+          <label class="opsi"><input type="checkbox" name="PGK26" value="A"> A. Pra-menulis (perencanaan)</label>
+          <label class="opsi"><input type="checkbox" name="PGK26" value="B"> B. Menulis (pengembangan draf)</label>
+          <label class="opsi"><input type="checkbox" name="PGK26" value="C"> C. Menghafal teks</label>
+          <label class="opsi"><input type="checkbox" name="PGK26" value="D"> D. Pasca-menulis (revisi & penyuntingan)</label>
+          <label class="opsi"><input type="checkbox" name="PGK26" value="E"> E. Menerjemahkan ke bahasa lain</label>
+        </div>
+
+        <div class="soal pgk">
+          <div class="nomor">27. <span class="badge-soal badge-pgk">Pertemuan 6</span></div>
+          <div class="pertanyaan">Manakah yang merupakan <strong>ciri-ciri pantun</strong>? (Pilih 3 jawaban)</div>
+          <label class="opsi"><input type="checkbox" name="PGK27" value="A"> A. Terdiri dari 4 baris</label>
+          <label class="opsi"><input type="checkbox" name="PGK27" value="B"> B. Memiliki rima a-b-a-b</label>
+          <label class="opsi"><input type="checkbox" name="PGK27" value="C"> C. Semua baris adalah isi</label>
+          <label class="opsi"><input type="checkbox" name="PGK27" value="D"> D. Memiliki sampiran (baris 1-2) dan isi (baris 3-4)</label>
+          <label class="opsi"><input type="checkbox" name="PGK27" value="E"> E. Berasal dari Arab-Persia</label>
+        </div>
+
+        <div class="soal pgk">
+          <div class="nomor">28. <span class="badge-soal badge-pgk">Pertemuan 6</span></div>
+          <div class="pertanyaan">Manakah yang termasuk <strong>unsur intrinsik puisi rakyat</strong>? (Pilih 4 jawaban)</div>
+          <label class="opsi"><input type="checkbox" name="PGK28" value="A"> A. Tema</label>
+          <label class="opsi"><input type="checkbox" name="PGK28" value="B"> B. Amanat</label>
+          <label class="opsi"><input type="checkbox" name="PGK28" value="C"> C. Latar belakang pengarang</label>
+          <label class="opsi"><input type="checkbox" name="PGK28" value="D"> D. Rima</label>
+          <label class="opsi"><input type="checkbox" name="PGK28" value="E"> E. Majas</label>
+        </div>
+
+        <div class="soal pgk">
+          <div class="nomor">29. <span class="badge-soal badge-pgk">Pertemuan 7</span></div>
+          <div class="pertanyaan">Manakah yang termasuk <strong>struktur teks naratif</strong>? (Pilih 4 jawaban)</div>
+          <label class="opsi"><input type="checkbox" name="PGK29" value="A"> A. Orientasi</label>
+          <label class="opsi"><input type="checkbox" name="PGK29" value="B"> B. Komplikasi</label>
+          <label class="opsi"><input type="checkbox" name="PGK29" value="C"> C. Identifikasi</label>
+          <label class="opsi"><input type="checkbox" name="PGK29" value="D"> D. Resolusi</label>
+          <label class="opsi"><input type="checkbox" name="PGK29" value="E"> E. Koda</label>
+        </div>
+
+        <div class="soal pgk">
+          <div class="nomor">30. <span class="badge-soal badge-pgk">Pertemuan 7</span></div>
+          <div class="pertanyaan">Manakah yang termasuk <strong>unsur intrinsik teks naratif</strong>? (Pilih 4 jawaban)</div>
+          <label class="opsi"><input type="checkbox" name="PGK30" value="A"> A. Tema</label>
+          <label class="opsi"><input type="checkbox" name="PGK30" value="B"> B. Tokoh & Penokohan</label>
+          <label class="opsi"><input type="checkbox" name="PGK30" value="C"> C. Latar belakang masyarakat</label>
+          <label class="opsi"><input type="checkbox" name="PGK30" value="D"> D. Alur</label>
+          <label class="opsi"><input type="checkbox" name="PGK30" value="E"> E. Latar (setting)</label>
+        </div>
+
+        <!-- =====================================================
+             BAGIAN C: BENAR / SALAH (5 soal × 10 poin = 50)
+        ====================================================== -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">
+          ✅❌ Bagian C — Benar / Salah <span class="badge-soal badge-bs">5 soal × 10 poin = 50</span>
+        </h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Tentukan apakah pernyataan berikut <strong>BENAR</strong> atau <strong>SALAH</strong>!</p>
+
+        <div class="soal bs">
+          <div class="nomor">31. <span class="badge-soal badge-bs">Pertemuan 3</span></div>
+          <div class="pertanyaan">Teks deskripsi lisan bersifat permanen dan dapat dibaca berulang-ulang tanpa batas seperti teks tulis.</div>
+          <label class="opsi"><input type="radio" name="BS31" value="BENAR"> BENAR</label>
+          <label class="opsi"><input type="radio" name="BS31" value="SALAH"> SALAH</label>
+        </div>
+
+        <div class="soal bs">
+          <div class="nomor">32. <span class="badge-soal badge-bs">Pertemuan 6</span></div>
+          <div class="pertanyaan">Pantun memiliki pola rima a-b-a-b dengan baris 1-2 sebagai sampiran dan baris 3-4 sebagai isi.</div>
+          <label class="opsi"><input type="radio" name="BS32" value="BENAR"> BENAR</label>
+          <label class="opsi"><input type="radio" name="BS32" value="SALAH"> SALAH</label>
+        </div>
+
+        <div class="soal bs">
+          <div class="nomor">33. <span class="badge-soal badge-bs">Pertemuan 4</span></div>
+          <div class="pertanyaan">Menyunting, merevisi, dan mengoreksi adalah tiga istilah yang memiliki makna dan cakupan yang sama persis.</div>
+          <label class="opsi"><input type="radio" name="BS33" value="BENAR"> BENAR</label>
+          <label class="opsi"><input type="radio" name="BS33" value="SALAH"> SALAH</label>
+        </div>
+
+        <div class="soal bs">
+          <div class="nomor">34. <span class="badge-soal badge-bs">Pertemuan 7</span></div>
+          <div class="pertanyaan">Alur mundur (flashback) adalah alur cerita yang peristiwa-peristiwanya diurutkan dari masa kini ke masa lalu.</div>
+          <label class="opsi"><input type="radio" name="BS34" value="BENAR"> BENAR</label>
+          <label class="opsi"><input type="radio" name="BS34" value="SALAH"> SALAH</label>
+        </div>
+
+        <div class="soal bs">
+          <div class="nomor">35. <span class="badge-soal badge-bs">Pertemuan 5</span></div>
+          <div class="pertanyaan">Paragraf spasial adalah paragraf yang menggambarkan objek berdasarkan urutan ruang atau tempat (misal: dari kiri ke kanan, dari luar ke dalam).</div>
+          <label class="opsi"><input type="radio" name="BS35" value="BENAR"> BENAR</label>
+          <label class="opsi"><input type="radio" name="BS35" value="SALAH"> SALAH</label>
+        </div>
+
+        <!-- =====================================================
+             BAGIAN D: MENJODOHKAN (5 soal × 10 poin = 50)
+        ====================================================== -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">
+          🔗 Bagian D — Menjodohkan <span class="badge-soal badge-jodoh">5 soal × 10 poin = 50</span>
+        </h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Jodohkan istilah di sebelah kiri dengan definisi yang tepat di sebelah kanan!</p>
+
+        <div class="soal jodoh">
+          <div class="nomor">36. <span class="badge-soal badge-jodoh">Pertemuan 6 & 7</span></div>
+          <div class="pertanyaan"><strong>Pantun</strong></div>
+          <select name="JODOH36" required>
+            <option value="">-- Pilih Jawaban --</option>
+            <option value="A">Puisi rakyat 4 baris, semua baris isi, rima a-a-a-a, berisi cerita/nasihat</option>
+            <option value="B">Puisi rakyat 4 baris, ada sampiran & isi, rima a-b-a-b</option>
+            <option value="C">Puisi rakyat 2 baris, pola syarat-akibat, rima a-a</option>
+            <option value="D">Puisi rakyat dengan kalimat pendek berulang, dianggap memiliki kekuatan gaib</option>
+            <option value="E">Gagasan pokok atau ide sentral yang mendasari seluruh cerita</option>
+          </select>
+        </div>
+
+        <div class="soal jodoh">
+          <div class="nomor">37. <span class="badge-soal badge-jodoh">Pertemuan 6 & 7</span></div>
+          <div class="pertanyaan"><strong>Syair</strong></div>
+          <select name="JODOH37" required>
+            <option value="">-- Pilih Jawaban --</option>
+            <option value="A">Puisi rakyat 4 baris, semua baris isi, rima a-a-a-a, berisi cerita/nasihat</option>
+            <option value="B">Puisi rakyat 4 baris, ada sampiran & isi, rima a-b-a-b</option>
+            <option value="C">Puisi rakyat 2 baris, pola syarat-akibat, rima a-a</option>
+            <option value="D">Puisi rakyat dengan kalimat pendek berulang, dianggap memiliki kekuatan gaib</option>
+            <option value="E">Gagasan pokok atau ide sentral yang mendasari seluruh cerita</option>
+          </select>
+        </div>
+
+        <div class="soal jodoh">
+          <div class="nomor">38. <span class="badge-soal badge-jodoh">Pertemuan 6 & 7</span></div>
+          <div class="pertanyaan"><strong>Gurindam</strong></div>
+          <select name="JODOH38" required>
+            <option value="">-- Pilih Jawaban --</option>
+            <option value="A">Puisi rakyat 4 baris, semua baris isi, rima a-a-a-a, berisi cerita/nasihat</option>
+            <option value="B">Puisi rakyat 4 baris, ada sampiran & isi, rima a-b-a-b</option>
+            <option value="C">Puisi rakyat 2 baris, pola syarat-akibat, rima a-a</option>
+            <option value="D">Puisi rakyat dengan kalimat pendek berulang, dianggap memiliki kekuatan gaib</option>
+            <option value="E">Gagasan pokok atau ide sentral yang mendasari seluruh cerita</option>
+          </select>
+        </div>
+
+        <div class="soal jodoh">
+          <div class="nomor">39. <span class="badge-soal badge-jodoh">Pertemuan 7</span></div>
+          <div class="pertanyaan"><strong>Tema</strong></div>
+          <select name="JODOH39" required>
+            <option value="">-- Pilih Jawaban --</option>
+            <option value="A">Rangkaian peristiwa yang membentuk jalan cerita</option>
+            <option value="B">Keterangan mengenai ruang, waktu, dan suasana terjadinya peristiwa</option>
+            <option value="C">Pesan moral atau ajaran yang ingin disampaikan pengarang</option>
+            <option value="D">Gagasan pokok atau ide sentral yang mendasari seluruh cerita</option>
+            <option value="E">Posisi pengarang dalam menceritakan kisah</option>
+          </select>
+        </div>
+
+        <div class="soal jodoh">
+          <div class="nomor">40. <span class="badge-soal badge-jodoh">Pertemuan 7</span></div>
+          <div class="pertanyaan"><strong>Amanat</strong></div>
+          <select name="JODOH40" required>
+            <option value="">-- Pilih Jawaban --</option>
+            <option value="A">Rangkaian peristiwa yang membentuk jalan cerita</option>
+            <option value="B">Keterangan mengenai ruang, waktu, dan suasana terjadinya peristiwa</option>
+            <option value="C">Pesan moral atau ajaran yang ingin disampaikan pengarang</option>
+            <option value="D">Gagasan pokok atau ide sentral yang mendasari seluruh cerita</option>
+            <option value="E">Posisi pengarang dalam menceritakan kisah</option>
+          </select>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="btn-group">
+          <button type="submit" class="btn btn-green" id="btnKirim">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+          <button type="button" class="btn btn-info" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-primary" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-danger" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <!-- HASIL -->
+        <div class="hasil-box" id="hasilBox">
+          <h3>📊 Hasil Ujian Tengah Semester</h3>
+          <div class="skor-display">
+            <div class="skor-item">
+              <div class="angka" id="skorPG">0</div>
+              <div class="label">Bagian A (PG) / 100</div>
+            </div>
+            <div class="skor-item">
+              <div class="angka" id="skorPGK">0</div>
+              <div class="label">Bagian B (PGK) / 100</div>
+            </div>
+            <div class="skor-item">
+              <div class="angka" id="skorBS">0</div>
+              <div class="label">Bagian C (B/S) / 50</div>
+            </div>
+            <div class="skor-item">
+              <div class="angka" id="skorJodoh">0</div>
+              <div class="label">Bagian D (Jodoh) / 50</div>
+            </div>
+          </div>
+          <div class="skor-total">
+            <div class="angka" id="skorTotal">0</div>
+            <div class="label">NILAI AKHIR (skala 100)</div>
+          </div>
+          <div class="feedback" id="feedback"></div>
+          <p style="margin-top:14px;font-size:.88rem;color:var(--muted)">📧 Hasil telah dikirim ke guru (diyahdydy30@gmail.com).</p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <p>📧 <a href="mailto:diyahdydy30@gmail.com">diyahdydy30@gmail.com</a> | <a href="index.html">Kembali ke Beranda</a></p>
+    <p style="font-style:italic;color:#cbd5e1;margin-top:12px">"Ujian adalah cermin usaha — kerjakan dengan jujur, hasil akan berbicara dengan sendirinya."</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   KUNCI JAWABAN
+============================================================ */
+// Bagian A: PG (20 soal)
+const kunciPG = {
+  PG1:'B', PG2:'B', PG3:'B', PG4:'B', PG5:'B',
+  PG6:'C', PG7:'B', PG8:'B', PG9:'A', PG10:'A',
+  PG11:'B', PG12:'B', PG13:'B', PG14:'C', PG15:'B',
+  PG16:'B', PG17:'B', PG18:'C', PG19:'B', PG20:'D'
+};
+
+// Bagian B: PG Kompleks (10 soal) - array jawaban benar
+const kunciPGK = {
+  PGK21:['A','B','D'],
+  PGK22:['A','B','D'],
+  PGK23:['A','B','D'],
+  PGK24:['A','B','D'],
+  PGK25:['A','B','D','E'],
+  PGK26:['A','B','D'],
+  PGK27:['A','B','D'],
+  PGK28:['A','B','D','E'],
+  PGK29:['A','B','D','E'],
+  PGK30:['A','B','D','E']
+};
+
+// Bagian C: Benar/Salah (5 soal)
+const kunciBS = {
+  BS31:'SALAH', BS32:'BENAR', BS33:'SALAH', BS34:'BENAR', BS35:'BENAR'
+};
+
+// Bagian D: Menjodohkan (5 soal)
+const kunciJodoh = {
+  JODOH36:'B', JODOH37:'A', JODOH38:'C', JODOH39:'D', JODOH40:'C'
+};
+
+/* ============================================================
+   TIMER 90 MENIT
+============================================================ */
+let waktuSisa = 90 * 60; // 90 menit dalam detik
+let timerInterval;
+
+function updateTimer(){
+  const menit = Math.floor(waktuSisa / 60);
+  const detik = waktuSisa % 60;
+  document.getElementById('timerDisplay').textContent =
+    String(menit).padStart(2,'0') + ':' + String(detik).padStart(2,'0');
+
+  const box = document.getElementById('timerBox');
+  if(waktuSisa <= 300){ // 5 menit terakhir
+    box.classList.add('warning');
+  }
+
+  if(waktuSisa <= 0){
+    clearInterval(timerInterval);
+    alert('⏰ WAKTU HABIS! Jawaban akan otomatis dikirim.');
+    document.getElementById('formUjian').requestSubmit();
+    return;
+  }
+  waktuSisa--;
+}
+
+window.addEventListener('load', function(){
+  timerInterval = setInterval(updateTimer, 1000);
+  const tgl = document.getElementById('tanggal');
+  if(tgl) tgl.value = new Date().toISOString().split('T')[0];
+});
+
+/* ============================================================
+   FUNGSI KIRIM HASIL
+============================================================ */
+function kirimHasil(e){
+  e.preventDefault();
+
+  const nama = document.getElementById('nama').value.trim();
+  const nis  = document.getElementById('nis').value.trim();
+  const kelas= document.getElementById('kelas').value;
+  const tanggal = document.getElementById('tanggal').value;
+  if(!nama || !nis || !kelas || !tanggal){
+    alert('⚠️ Mohon lengkapi data peserta (Nama, NIS, Kelas, Tanggal)!');
+    return false;
+  }
+
+  // === HITUNG SKOR BAGIAN A (PG) ===
+  let benarPG = 0;
+  for(let i=1;i<=20;i++){
+    const j = document.querySelector(`input[name="PG${i}"]:checked`);
+    if(j && j.value === kunciPG[`PG${i}`]) benarPG++;
+  }
+  const skorPG = benarPG * 5; // max 100
+
+  // === HITUNG SKOR BAGIAN B (PGK) ===
+  let benarPGK = 0;
+  for(let i=21;i<=30;i++){
+    const checked = Array.from(document.querySelectorAll(`input[name="PGK${i}"]:checked`)).map(cb=>cb.value).sort();
+    const kunci = kunciPGK[`PGK${i}`].slice().sort();
+    const sama = JSON.stringify(checked) === JSON.stringify(kunci);
+    if(sama) benarPGK++;
+  }
+  const skorPGK = benarPGK * 10; // max 100
+
+  // === HITUNG SKOR BAGIAN C (B/S) ===
+  let benarBS = 0;
+  for(let i=31;i<=35;i++){
+    const j = document.querySelector(`input[name="BS${i}"]:checked`);
+    if(j && j.value === kunciBS[`BS${i}`]) benarBS++;
+  }
+  const skorBS = benarBS * 10; // max 50
+
+  // === HITUNG SKOR BAGIAN D (JODOH) ===
+  let benarJodoh = 0;
+  for(let i=36;i<=40;i++){
+    const j = document.querySelector(`select[name="JODOH${i}"]`);
+    if(j && j.value === kunciJodoh[`JODOH${i}`]) benarJodoh++;
+  }
+  const skorJodoh = benarJodoh * 10; // max 50
+
+  // === NILAI AKHIR (rata-rata skala 100) ===
+  const totalPoin = skorPG + skorPGK + skorBS + skorJodoh; // max 300
+  const nilaiAkhir = Math.round((totalPoin / 300) * 100);
+
+  // === TAMPILKAN HASIL ===
+  document.getElementById('skorPG').textContent = skorPG;
+  document.getElementById('skorPGK').textContent = skorPGK;
+  document.getElementById('skorBS').textContent = skorBS;
+  document.getElementById('skorJodoh').textContent = skorJodoh;
+  document.getElementById('skorTotal').textContent = nilaiAkhir;
+
+  const fb = document.getElementById('feedback');
+  if(nilaiAkhir >= 85){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `🌟 <strong>Luar Biasa!</strong> Nilai UTS kamu: <strong>${nilaiAkhir}/100</strong>. Penguasaan materi Bab 1 & 2 sangat baik! Pertahankan prestasimu di Bab 3.`;
+  } else if(nilaiAkhir >= 70){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `👍 <strong>Baik!</strong> Nilai UTS kamu: <strong>${nilaiAkhir}/100</strong>. Kamu telah menguasai sebagian besar materi. Pelajari kembali bagian yang masih lemah.`;
+  } else if(nilaiAkhir >= 60){
+    fb.className = 'feedback belum';
+    fb.innerHTML = `📚 <strong>Cukup.</strong> Nilai UTS kamu: <strong>${nilaiAkhir}/100</strong>. Masih ada beberapa konsep yang perlu dipelajari ulang. Baca kembali materi Bab 1 & 2.`;
+  } else {
+    fb.className = 'feedback belum';
+    fb.innerHTML = `⚠️ <strong>Perlu Remedial.</strong> Nilai UTS kamu: <strong>${nilaiAkhir}/100</strong>. Disarankan mengulang materi Bab 1 & 2 dan berkonsultasi dengan Bu Halimah.`;
+  }
+
+  document.getElementById('hasilBox').style.display = 'block';
+  document.getElementById('hasilBox').scrollIntoView({behavior:'smooth'});
+  clearInterval(timerInterval);
+
+  // === KIRIM KE FORMSUBMIT ===
+  const formData = new FormData();
+  formData.append('_subject', `UTS Bahasa Indonesia - ${nama} (${kelas}) - Nilai: ${nilaiAkhir}/100`);
+  formData.append('_template', 'table');
+  formData.append('_captcha', 'false');
+  formData.append('Jenis_Ujian', 'Ujian Tengah Semester (UTS) - Pertemuan 8');
+  formData.append('Cakupan_Materi', 'Bab 1 (Pertemuan 1-5) & Bab 2 (Pertemuan 6-7)');
+  formData.append('Nama_Lengkap', nama);
+  formData.append('NIS', nis);
+  formData.append('Kelas', kelas);
+  formData.append('Tanggal_Ujian', tanggal);
+  formData.append('Sekolah', document.querySelector('[name="Sekolah"]').value);
+  formData.append('Guru', document.querySelector('[name="Guru"]').value);
+  formData.append('Email_Peserta', document.querySelector('[name="Email"]').value || '-');
+  formData.append('WhatsApp', document.querySelector('[name="WhatsApp"]').value || '-');
+  formData.append('Sisa_Waktu', document.getElementById('timerDisplay').textContent);
+  formData.append('Skor_PG', `${skorPG}/100 (${benarPG} benar dari 20)`);
+  formData.append('Skor_P GK', `${skorPGK}/100 (${benarPGK} benar dari 10)`);
+  formData.append('Skor_Benar_Salah', `${skorBS}/50 (${benarBS} benar dari 5)`);
+  formData.append('Skor_Menjodohkan', `${skorJodoh}/50 (${benarJodoh} benar dari 5)`);
+  formData.append('NILAI_AKHIR', `${nilaiAkhir}/100`);
+
+  // Detail jawaban PG
+  for(let i=1;i<=20;i++){
+    const j = document.querySelector(`input[name="PG${i}"]:checked`);
+    formData.append(`PG_${i}_Jawaban`, j ? j.value : 'Tidak dijawab');
+    formData.append(`PG_${i}_Kunci`, kunciPG[`PG${i}`]);
+    formData.append(`PG_${i}_Status`, (j && j.value === kunciPG[`PG${i}`]) ? '✅ Benar' : '❌ Salah');
+  }
+
+  // Detail jawaban PGK
+  for(let i=21;i<=30;i++){
+    const checked = Array.from(document.querySelectorAll(`input[name="PGK${i}"]:checked`)).map(cb=>cb.value).join(', ') || 'Tidak ada';
+    const kunci = kunciPGK[`PGK${i}`].join(', ');
+    formData.append(`PGK_${i}_Jawaban`, checked);
+    formData.append(`PGK_${i}_Kunci`, kunci);
+    formData.append(`PGK_${i}_Status`, JSON.stringify(checked.split(', ').filter(x=>x).sort()) === JSON.stringify(kunciPGK[`PGK${i}`].slice().sort()) ? '✅ Benar' : '❌ Salah');
+  }
+
+  // Detail jawaban B/S
+  for(let i=31;i<=35;i++){
+    const j = document.querySelector(`input[name="BS${i}"]:checked`);
+    formData.append(`BS_${i}_Jawaban`, j ? j.value : 'Tidak dijawab');
+    formData.append(`BS_${i}_Kunci`, kunciBS[`BS${i}`]);
+    formData.append(`BS_${i}_Status`, (j && j.value === kunciBS[`BS${i}`]) ? '✅ Benar' : '❌ Salah');
+  }
+
+  // Detail jawaban Menjodohkan
+  for(let i=36;i<=40;i++){
+    const j = document.querySelector(`select[name="JODOH${i}"]`);
+    formData.append(`JODOH_${i}_Jawaban`, j ? j.value : 'Tidak dijawab');
+    formData.append(`JODOH_${i}_Kunci`, kunciJodoh[`JODOH${i}`]);
+    formData.append(`JODOH_${i}_Status`, (j && j.value === kunciJodoh[`JODOH${i}`]) ? '✅ Benar' : '❌ Salah');
+  }
+
+  fetch('https://formsubmit.co/ajax/diyahdydy30@gmail.com', {
+    method:'POST',
+    body: formData
+  })
+  .then(r => r.json())
+  .then(data => {
+    if(data.success){
+      alert('✅ Hasil UTS berhasil dikirim ke guru!\n\nNilai Akhir kamu: ' + nilaiAkhir + '/100\n\nDetail:\n• PG: ' + skorPG + '/100\n• PG Kompleks: ' + skorPGK + '/100\n• Benar/Salah: ' + skorBS + '/50\n• Menjodohkan: ' + skorJodoh + '/50');
+    } else {
+      alert('⚠️ Gagal mengirim otomatis. Hasil tetap tercatat di halaman ini. Screenshot dan kirim ke guru via WhatsApp.');
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    alert('⚠️ Koneksi bermasalah. Screenshot hasil di atas dan kirim ke guru.');
+  });
+
+  // Kunci form setelah submit
+  document.querySelectorAll('#formUjian input, #formUjian select').forEach(el => el.disabled = true);
+  document.getElementById('btnKirim').disabled = true;
+  document.getElementById('btnKirim').textContent = '✅ SUDAH DIKIRIM';
+
+  return false;
+}
+
+function unduhPDF(){
+  alert('📥 Tips: Tekan Ctrl+P (atau Cmd+P di Mac), lalu pilih "Save as PDF" untuk menyimpan halaman ini sebagai PDF lengkap.');
+  window.print();
+}
+
+function unduhSkor(){
+  const nama = document.getElementById('nama').value || 'Peserta';
+  const kelas= document.getElementById('kelas').value || '-';
+  const skor = document.getElementById('skorTotal').textContent;
+  const konten =
+`HASIL UJIAN TENGAH SEMESTER (UTS)
+Bahasa Indonesia Kelas 7
+Bab 1 (Teks Deskripsi) & Bab 2 (Puisi Rakyat & Teks Naratif)
+=====================================
+Nama    : ${nama}
+Kelas   : ${kelas}
+Tanggal : ${new Date().toLocaleDateString('id-ID')}
+-------------------------------------
+Bagian A (Pilihan Ganda)      : ${document.getElementById('skorPG').textContent}/100
+Bagian B (PG Kompleks)        : ${document.getElementById('skorPGK').textContent}/100
+Bagian C (Benar/Salah)        : ${document.getElementById('skorBS').textContent}/50
+Bagian D (Menjodohkan)        : ${document.getElementById('skorJodoh').textContent}/50
+-------------------------------------
+NILAI AKHIR                   : ${skor}/100
+=====================================
+Dikirim otomatis via formSubmit.co
+Guru: Halimah Tussa'diyah, S.Pd., Gr.`;
+
+  const blob = new Blob([konten], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Skor_UTS_${nama.replace(/\s+/g,'_')}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function mulaiUlang(){
+  if(confirm('🔄 Yakin ingin memulai ulang ujian? Semua jawaban akan dihapus dan timer direset.')){
+    document.getElementById('formUjian').reset();
+    document.getElementById('hasilBox').style.display = 'none';
+    document.querySelectorAll('#formUjian input, #formUjian select').forEach(el => el.disabled = false);
+    document.getElementById('btnKirim').disabled = false;
+    document.getElementById('btnKirim').textContent = '✉️ KIRIM JAWABAN & LIHAT HASIL';
+    waktuSisa = 90 * 60;
+    window.scrollTo({top: document.getElementById('ujian').offsetTop - 80, behavior:'smooth'});
+  }
+}
+</script>
+
+</body>
+</html>

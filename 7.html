@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 7: Mengidentifikasi Elemen dalam Teks Naratif - Bahasa Indonesia Kelas 7</title>
+<style>
+  :root{
+    --primary:#0f766e; --primary-dark:#134e4a; --accent:#f59e0b;
+    --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+    --success:#16a34a; --danger:#dc2626; --info:#0284c7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  nav{position:sticky;top:0;z-index:100;background:var(--primary-dark);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  nav .container{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .logo{color:#fff;font-weight:700}
+  .nav-links{display:flex;gap:20px;flex-wrap:wrap}
+  .nav-links a{color:#d1fae5;font-size:.92rem;font-weight:600}
+  .nav-links a:hover{color:var(--accent);text-decoration:none}
+
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+  .hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 55%,#0d9488);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:6px 18px;border-radius:30px;font-size:.82rem;letter-spacing:1px;margin-bottom:18px}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.25;margin-bottom:12px}
+  .hero .subtitle{font-size:clamp(1rem,2.3vw,1.2rem);color:#a7f3d0;max-width:780px;margin:0 auto 14px}
+  .hero .author-line{font-size:.95rem;color:#fde68a;margin-bottom:26px}
+  .btn{display:inline-block;padding:12px 26px;border-radius:8px;font-weight:700;margin:5px;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-accent{background:var(--accent);color:#1e293b}
+  .btn-accent:hover{background:#fbbf24;transform:translateY(-2px);text-decoration:none}
+  .btn-outline{border:2px solid #fff;color:#fff;background:transparent}
+  .btn-outline:hover{background:#fff;color:var(--primary-dark);text-decoration:none}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);text-decoration:none}
+  .btn-green{background:var(--success);color:#fff}
+  .btn-green:hover{background:#15803d;transform:translateY(-2px);text-decoration:none}
+  .btn-info{background:var(--info);color:#fff}
+  .btn-info:hover{background:#0369a1;transform:translateY(-2px);text-decoration:none}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-danger:hover{background:#b91c1c;transform:translateY(-2px);text-decoration:none}
+
+  section{padding:55px 0}
+  .alt{background:#fff}
+  .section-title{text-align:center;font-size:1.7rem;color:var(--primary-dark);margin-bottom:8px}
+  .section-sub{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 40px}
+
+  .content{background:#fff;border-radius:14px;box-shadow:0 5px 16px rgba(0,0,0,.07);padding:36px;margin-bottom:30px}
+  .content h2{color:var(--primary-dark);font-size:1.5rem;margin:30px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--accent)}
+  .content h2:first-child{margin-top:0}
+  .content h3{color:var(--primary);font-size:1.18rem;margin:22px 0 10px}
+  .content p{margin-bottom:14px;color:#334155;text-align:justify}
+  .content ul, .content ol{margin:10px 0 16px 28px;color:#334155}
+  .content li{margin-bottom:6px}
+
+  .lead{font-size:1.08rem;color:#475569;font-style:italic;border-left:4px solid var(--accent);padding:14px 20px;background:#fffbeb;border-radius:8px;margin:20px 0}
+
+  .concept-box{background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border-left:5px solid var(--primary);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .concept-box h4{color:var(--primary-dark);margin-bottom:10px;font-size:1.1rem}
+  .concept-box ul{margin:8px 0 0 22px}
+
+  .video-box{background:#1e293b;color:#fff;padding:30px;border-radius:12px;text-align:center;margin:26px 0}
+  .video-box .play{font-size:3rem;margin-bottom:10px}
+  .video-box p{color:#cbd5e1;margin-bottom:6px}
+  .video-box small{color:#94a3b8}
+
+  .case-box{background:#fef3c7;border-left:5px solid var(--accent);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .case-box h4{color:#92400e;margin-bottom:10px}
+  .case-box .hasil{background:#fff;border-radius:8px;padding:12px 16px;margin-top:12px;font-weight:600;color:var(--primary-dark)}
+
+  .tip-box{background:#dcfce7;border-left:5px solid var(--success);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .tip-box h4{color:#166534;margin-bottom:10px}
+
+  .warn-box{background:#fee2e2;border-left:5px solid var(--danger);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .warn-box h4{color:#991b1b;margin-bottom:10px}
+
+  .reflect-box{background:#ede9fe;border-left:5px solid #7c3aed;padding:22px 26px;border-radius:10px;margin:22px 0}
+  .reflect-box h4{color:#5b21b6;margin-bottom:10px}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+  table th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left;font-size:.92rem}
+  table td{padding:11px 14px;border-bottom:1px solid #e2e8f0;font-size:.93rem;vertical-align:top}
+  table tr:last-child td{border-bottom:none}
+  table tr:nth-child(even){background:#f8fafc}
+
+  .example-box{background:#f0f9ff;border:2px dashed var(--info);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .example-box h4{color:var(--info);margin-bottom:10px}
+  .example-box .teks{background:#fff;padding:16px 20px;border-radius:8px;font-style:italic;color:#334155;margin:12px 0;border-left:3px solid var(--info)}
+
+  .ref-list{background:#f8fafc;padding:20px 26px;border-radius:10px;margin:20px 0}
+  .ref-list ol{margin:0 0 0 22px}
+  .ref-list li{margin-bottom:8px;color:#475569;font-size:.92rem}
+
+  .nav-bab{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:30px 0}
+  .nav-bab a{flex:1;min-width:200px;text-align:center}
+
+  .ujian{background:linear-gradient(135deg,#f0fdfa,#fff);border:2px solid var(--primary);border-radius:16px;padding:36px;margin-top:40px}
+  .ujian h2{color:var(--primary-dark);text-align:center;margin-bottom:6px}
+  .ujian .sub{text-align:center;color:var(--muted);margin-bottom:26px}
+  .ujian label{display:block;font-weight:600;margin:14px 0 6px;color:var(--primary-dark);font-size:.95rem}
+  .ujian input[type="text"],
+  .ujian input[type="date"],
+  .ujian input[type="email"],
+  .ujian select,
+  .ujian textarea{width:100%;padding:11px 14px;border:2px solid #cbd5e1;border-radius:8px;font-size:.95rem;font-family:inherit;transition:.2s}
+  .ujian input:focus, .ujian select:focus, .ujian textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+  .ujian textarea{resize:vertical;min-height:90px}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+
+  .soal{background:#fff;border-radius:10px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .soal .nomor{font-weight:700;color:var(--primary);margin-bottom:8px}
+  .soal .pertanyaan{margin-bottom:12px;color:#334155}
+  .soal label.opsi{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;transition:.2s;margin-bottom:4px}
+  .soal label.opsi:hover{background:#f0fdfa}
+  .soal input[type="radio"]{margin-top:4px;accent-color:var(--primary)}
+
+  .hasil-box{background:#fff;border:3px solid var(--primary);border-radius:12px;padding:26px;margin:26px 0;display:none}
+  .hasil-box h3{color:var(--primary-dark);margin-bottom:14px;text-align:center}
+  .skor-display{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .skor-item{background:#f0fdfa;padding:18px;border-radius:10px;text-align:center}
+  .skor-item .angka{font-size:2rem;font-weight:700;color:var(--primary)}
+  .skor-item .label{font-size:.88rem;color:var(--muted)}
+  .skor-total{background:var(--primary);color:#fff;padding:18px;border-radius:10px;text-align:center}
+  .skor-total .angka{font-size:2.4rem;font-weight:700}
+  .feedback{margin-top:14px;padding:14px;border-radius:8px;font-size:.93rem}
+  .feedback.lulus{background:#dcfce7;color:#166534;border-left:4px solid var(--success)}
+  .feedback.belum{background:#fee2e2;color:#991b1b;border-left:4px solid var(--danger)}
+
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+
+  footer{background:#0f172a;color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem;margin-top:40px}
+  footer a{color:#5eead4}
+
+  @media(max-width:720px){
+    .content{padding:22px}
+    .ujian{padding:22px}
+    .skor-display{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">📘 Bahasa Indonesia Kelas 7</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang Buku</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="badge">BAB 2 • PUISI RAKYAT & TEKS NARATIF • PERTEMUAN 7</span>
+    <h1>Mengidentifikasi Elemen dalam Teks Naratif</h1>
+    <p class="subtitle">Mengupas tuntas unsur intrinsik (tema, tokoh, alur, latar, sudut pandang, amanat) dan struktur teks naratif untuk memahami cerita fiksi maupun non-fiksi secara mendalam.</p>
+    <p class="author-line">Oleh: Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <a href="#sub1" class="btn btn-accent">📖 Mulai Membaca</a>
+    <a href="index.html#toc" class="btn btn-outline">📑 Kembali ke Daftar Isi</a>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+
+    <div class="content">
+
+      <h2 id="sub1">Pendahuluan</h2>
+      <p>Manusia adalah <em>homo narrans</em> — makhluk yang bercerita. Sejak zaman dahulu, nenek moyang kita menyampaikan sejarah, nilai moral, dan hiburan melalui cerita. Dari dongeng sebelum tidur, legenda daerah, hingga novel dan film yang kita konsumsi hari ini, semuanya adalah bentuk <strong>teks naratif</strong>.</p>
+      <p>Namun, menikmati cerita saja tidak cukup. Sebagai pelajar, kamu perlu mampu <strong>mengidentifikasi elemen-elemen pembangun cerita</strong>. Mengapa tokoh bertindak demikian? Di mana dan kapan cerita itu terjadi? Bagaimana alurnya dibangun? Apa pesan tersembunyi di balik cerita tersebut? Memahami elemen-elemen ini akan meningkatkan kemampuan literasi dan apresiasimu terhadap karya sastra.</p>
+      <p>Pada Pertemuan 7 ini, kamu akan mempelajari: (1) pengertian teks naratif, (2) struktur teks naratif, (3) unsur intrinsik (tema, tokoh & penokohan, alur, latar, sudut pandang, amanat), (4) unsur ekstrinsik, (5) jenis-jenis teks naratif, (6) contoh analisis, (7) langkah identifikasi, serta (8) perbedaan teks naratif dengan deskripsi. Di akhir bab, kamu akan mengerjakan Uji Formatif.</p>
+
+      <div class="lead">
+        🎯 <strong>Tujuan Pembelajaran:</strong> Setelah mempelajari materi ini, siswa mampu (1) menjelaskan pengertian dan struktur teks naratif, (2) mengidentifikasi unsur intrinsik teks naratif (tema, tokoh, alur, latar, sudut pandang, amanat), (3) membedakan unsur intrinsik dan ekstrinsik, (4) mengklasifikasikan jenis alur dan sudut pandang, serta (5) menganalisis elemen teks naratif secara sistematis.
+      </div>
+
+      <div class="video-box">
+        <div class="play">🎬</div>
+        <p><strong>Video Pengantar: Bedah Unsur Intrinsik Cerita</strong></p>
+        <p>Tonton video ini untuk memahami bagaimana sebuah cerita dibangun dari berbagai elemen yang saling berkaitan.</p>
+        <small>Sumber: YouTube / Kanal Sastra Indonesia — "Unsur Intrinsik Teks Naratif"</small>
+      </div>
+
+      <div class="concept-box">
+        <h4>🔑 Konsep Kunci</h4>
+        <ul>
+          <li><strong>Teks Naratif:</strong> Teks yang menceritakan rangkaian peristiwa secara kronologis, baik fiksi (khayalan) maupun non-fiksi (nyata).</li>
+          <li><strong>Unsur Intrinsik:</strong> Unsur yang membangun cerita dari dalam (tema, tokoh, alur, latar, sudut pandang, amanat).</li>
+          <li><strong>Unsur Ekstrinsik:</strong> Unsur dari luar yang memengaruhi cerita (latar belakang pengarang, nilai sosial, budaya, agama).</li>
+          <li><strong>Alur (Plot):</strong> Rangkaian peristiwa yang membentuk jalan cerita.</li>
+          <li><strong>Sudut Pandang (Point of View):</strong> Posisi pengarang dalam menceritakan kisah (orang pertama, ketiga, dll).</li>
+        </ul>
+      </div>
+
+      <h2>7.1 Pengertian Teks Naratif</h2>
+      <p>Menurut <strong>Nurgiyantoro (2010)</strong>, naratif adalah cerita yang dipaparkan berdasarkan imajinasi pengarang, bertujuan untuk menghibur pembaca, dan mengandung nilai moral atau pesan tertentu. Sementara itu, <strong>Tarigan (2013)</strong> mendefinisikan naratif sebagai bentuk wacana yang sasaran utamanya adalah tindak-tanduk yang dijalin dan dirangkaikan menjadi sebuah peristiwa yang terjadi dalam suatu kesatuan waktu.</p>
+      <p>Ciri utama teks naratif:</p>
+      <ul>
+        <li><strong>Bercerita tentang peristiwa atau pengalaman</strong> (nyata atau khayalan)</li>
+        <li><strong>Memiliki kronologi waktu</strong> (urutan kejadian yang jelas)</li>
+        <li><strong>Ada konflik atau permasalahan</strong> yang dihadapi tokoh</li>
+        <li><strong>Bertujuan menghibur</strong> dan/atau memberikan pelajaran moral</li>
+        <li><strong>Bersifat fiktif</strong> (cerpen, novel, dongeng) atau <strong>non-fiktif</strong> (biografi, autobiografi, catatan perjalanan)</li>
+      </ul>
+
+      <h2>7.2 Struktur Teks Naratif</h2>
+      <p>Teks naratif yang utuh umumnya memiliki empat bagian struktur utama:</p>
+
+      <table>
+        <thead>
+          <tr><th>Struktur</th><th>Fungsi</th><th>Isi</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Orientasi (Pengenalan)</strong></td>
+            <td>Memperkenalkan tokoh, latar, dan situasi awal cerita</td>
+            <td>Nama tokoh, waktu, tempat, suasana awal. Biasanya di paragraf pertama.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Komplikasi (Puncak Masalah)</strong></td>
+            <td>Memunculkan konflik atau permasalahan yang dihadapi tokoh</td>
+            <td>Rangkaian peristiwa yang memicu ketegangan, masalah mulai memuncak.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Resolusi (Penyelesaian)</strong></td>
+            <td>Menyelesaikan konflik atau permasalahan</td>
+            <td>Titik balik cerita, masalah mulai找到 solusi, ketegangan mereda.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Koda (Opsional)</strong></td>
+            <td>Memberikan penutup, pelajaran moral, atau keadaan akhir tokoh</td>
+            <td>Pesan moral, keadaan tokoh setelah masalah selesai, epilog.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>7.3 Unsur Intrinsik Teks Naratif</h2>
+      <p>Unsur intrinsik adalah unsur-unsur yang membangun karya sastra dari dalam. Dalam teks naratif, terdapat 6 unsur intrinsik utama:</p>
+
+      <table>
+        <thead>
+          <tr><th>Unsur</th><th>Pengertian</th><th>Contoh / Jenis</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Tema</strong></td>
+            <td>Gagasan pokok atau ide sentral yang mendasari seluruh cerita</td>
+            <td>Persahabatan, pengorbanan, keberanian, cinta tanah air, kejujuran</td>
+          </tr>
+          <tr>
+            <td><strong>2. Tokoh & Penokohan</strong></td>
+            <td>Pelaku cerita (tokoh) dan watak/sifat yang melekat pada tokoh (penokohan)</td>
+            <td>Protagonis (baik), Antagonis (jahat), Tritagonis (penengah). Sifat: sabar, pemarah, cerdas.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Alur (Plot)</strong></td>
+            <td>Rangkaian peristiwa yang membentuk jalan cerita</td>
+            <td>Alur Maju (kronologis), Alur Mundur (flashback), Alur Campuran</td>
+          </tr>
+          <tr>
+            <td><strong>4. Latar (Setting)</strong></td>
+            <td>Keterangan mengenai ruang, waktu, dan suasana terjadinya peristiwa</td>
+            <td>Latar Tempat (di sekolah), Latar Waktu (pagi hari), Latar Suasana (tegang, sedih)</td>
+          </tr>
+          <tr>
+            <td><strong>5. Sudut Pandang (Point of View)</strong></td>
+            <td>Posisi pengarang dalam menceritakan kisah</td>
+            <td>Orang pertama ("aku"), Orang ketiga ("dia", "mereka"), Orang pertama pelaku sampingan</td>
+          </tr>
+          <tr>
+            <td><strong>6. Amanat</strong></td>
+            <td>Pesan moral atau ajaran yang ingin disampaikan pengarang kepada pembaca</td>
+            <td>"Kejujuran akan membawa kebahagiaan", "Jangan sombong karena kekayaan"</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>7.4 Unsur Ekstrinsik Teks Naratif</h2>
+      <p>Selain unsur intrinsik, cerita juga dipengaruhi oleh faktor dari luar (unsur ekstrinsik):</p>
+      <ul>
+        <li><strong>Latar Belakang Pengarang:</strong> Riwayat hidup, pendidikan, dan pengalaman pribadi pengarang yang memengaruhi gaya bercerita.</li>
+        <li><strong>Latar Belakang Masyarakat:</strong> Kondisi sosial, politik, ekonomi, dan budaya saat cerita ditulis.</li>
+        <li><strong>Nilai-nilai dalam Cerita:</strong> Nilai moral, agama, sosial, budaya, dan estetika yang terkandung dan relevan dengan masyarakat.</li>
+      </ul>
+
+      <h2>7.5 Jenis-Jenis Teks Naratif</h2>
+      <p>Berdasarkan sifat dan tujuannya, teks naratif dibedakan menjadi:</p>
+
+      <table>
+        <thead>
+          <tr><th>Jenis Naratif</th><th>Ciri Utama</th><th>Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Naratif Ekspositorik</strong></td>
+            <td>Berdasarkan fakta/nyata, bertujuan menginformasikan peristiwa secara kronologis</td>
+            <td>Biografi, autobiografi, catatan sejarah, laporan perjalanan</td>
+          </tr>
+          <tr>
+            <td><strong>Naratif Sugestif (Fiksi)</strong></td>
+            <td>Berdasarkan khayalan/imajinasi, bertujuan menghibur dan memberikan kesan estetis</td>
+            <td>Cerpen, novel, dongeng, legenda, mite, fabel</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>7.6 Contoh Analisis Teks Naratif</h2>
+
+      <div class="example-box">
+        <h4>📝 Teks: "Semut dan Merpati" (Fabel)</h4>
+        <div class="teks">
+          <strong>[Orientasi]</strong> Pada suatu hari yang panas, seekor semut berjalan di tepi sungai untuk mencari air. Tiba-tiba, ia terpeleset dan jatuh ke dalam air yang deras. "Tolong! Tolong!" teriak semut ketakutan.<br><br>
+          <strong>[Komplikasi]</strong> Seekor merpati yang sedang bertengger di pohon melihat semut yang hampir tenggelam. Dengan cepat, merpati memetik sehelai daun dan menjatuhkannya ke dekat semut. Semut berhasil naik ke atas daun dan selamat. Beberapa hari kemudian, seorang pemburu datang dan mengarahkan senapannya ke arah merpati. Semut yang melihat itu segera menggigit kaki pemburu dengan keras. "Aduh!" teriak pemburu, dan senapannya meleset.<br><br>
+          <strong>[Resolusi]</strong> Merpati terbang ketakutan dan selamat dari incaran pemburu. Ia berterima kasih kepada semut yang telah menyelamatkannya.<br><br>
+          <strong>[Koda]</strong> Kebaikan hati akan selalu dibalas dengan kebaikan pula.
+        </div>
+      </div>
+
+      <p><strong>Hasil Analisis Elemen:</strong></p>
+      <table>
+        <thead><tr><th>Elemen</th><th>Analisis</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tema</strong></td><td>Gotong royong dan balasan kebaikan</td></tr>
+          <tr><td><strong>Tokoh</strong></td><td>Semut (protagonis, kecil tapi berani), Merpati (protagonis, penolong), Pemburu (antagonis)</td></tr>
+          <tr><td><strong>Alur</strong></td><td>Alur Maju (kronologis dari awal hingga akhir)</td></tr>
+          <tr><td><strong>Latar</strong></td><td>Tempat: Tepi sungai & pohon. Waktu: Siang hari yang panas. Suasana: Tegang, lalu lega.</td></tr>
+          <tr><td><strong>Sudut Pandang</strong></td><td>Orang ketiga serba tahu (pengarang tahu semua perasaan tokoh)</td></tr>
+          <tr><td><strong>Amanat</strong></td><td>Perbuatan baik akan dibalas dengan kebaikan; jangan meremehkan makhluk yang kecil.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>7.7 Langkah-Langkah Mengidentifikasi Elemen Teks Naratif</h2>
+      <p>Untuk mengidentifikasi elemen teks naratif secara sistematis, ikuti langkah-langkah berikut:</p>
+      <ol>
+        <li><strong>Baca cerita secara utuh</strong> — Pahami jalan cerita dari awal hingga akhir tanpa terputus.</li>
+        <li><strong>Tentukan tema</strong> — Tanyakan pada diri sendiri: "Apa gagasan pokok cerita ini?"</li>
+        <li><strong>Identifikasi tokoh dan wataknya</strong> — Siapa saja pelakunya? Apa sifat mereka? (Bukti dari dialog atau tindakan).</li>
+        <li><strong>Analisis alur</strong> — Apakah cerita berjalan maju, mundur, atau campuran? Di mana letak klimaksnya?</li>
+        <li><strong>Tentukan latar</strong> — Di mana, kapan, dan dalam suasana apa cerita terjadi?</li>
+        <li><strong>Tentukan sudut pandang</strong> — Apakah pengarang menggunakan "aku" atau "dia"?</li>
+        <li><strong>Rumuskan amanat</strong> — Apa pelajaran moral yang bisa diambil?</li>
+      </ol>
+
+      <div class="tip-box">
+        <h4>💡 Tips Menganalisis Teks Naratif</h4>
+        <ul>
+          <li><strong>Buat catatan pinggir</strong> — Tandai bagian penting saat membaca (tokoh muncul, konflik dimulai, dll).</li>
+          <li><strong>Gunakan tabel analisis</strong> — Buat kolom untuk setiap unsur intrinsik agar lebih terorganisir.</li>
+          <li><strong>Cari bukti dalam teks</strong> — Jangan hanya menebak watak tokoh, tapi cari kalimat yang mendukung (dialog, tindakan, pikiran).</li>
+          <li><strong>Diskusikan dengan teman</strong> — Interpretasi tema dan amanat bisa berbeda, diskusi akan memperkaya pemahaman.</li>
+        </ul>
+      </div>
+
+      <h2>7.8 Perbedaan Teks Naratif dengan Teks Deskripsi</h2>
+      <p>Seringkali siswa bingung membedakan teks naratif dan deskripsi. Berikut perbandingannya:</p>
+
+      <table>
+        <thead>
+          <tr><th>Aspek</th><th>Teks Naratif</th><th>Teks Deskripsi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Tujuan</strong></td><td>Menceritakan rangkaian peristiwa (ada alur)</td><td>Menggambarkan objek secara rinci (tanpa alur)</td></tr>
+          <tr><td><strong>Fokus</strong></td><td>Aksi, konflik, dan perkembangan tokoh</td><td>Ciri fisik, sifat, dan suasana objek</td></tr>
+          <tr><td><strong>Struktur</strong></td><td>Orientasi – Komplikasi – Resolusi – Koda</td><td>Identifikasi – Deskripsi Bagian – Simpulan</td></tr>
+          <tr><td><strong>Unsur Waktu</strong></td><td>Sangat penting (kronologi peristiwa)</td><td>Tidak terlalu menonjol</td></tr>
+          <tr><td><strong>Contoh</strong></td><td>Cerpen, novel, dongeng, biografi</td><td>Deskripsi tempat, benda, atau suasana</td></tr>
+        </tbody>
+      </table>
+
+      <div class="reflect-box">
+        <h4>💭 Refleksi untuk Siswa</h4>
+        <p>Pikirkan cerita favoritmu (bisa dari film, novel, atau dongeng). Coba identifikasi siapa tokoh utamanya, apa konflik yang dihadapinya, dan apa pesan moralnya. Apakah kamu bisa menemukan unsur-unsur yang telah dipelajari hari ini? Tuliskan analisis singkatmu di buku catatan!</p>
+      </div>
+
+      <h2>Kesimpulan</h2>
+      <p>Teks naratif adalah teks yang menceritakan rangkaian peristiwa secara kronologis, baik fiksi maupun non-fiksi. Teks ini dibangun oleh struktur (orientasi, komplikasi, resolusi, koda) dan unsur intrinsik (tema, tokoh, alur, latar, sudut pandang, amanat). Memahami elemen-elemen ini tidak hanya membantu kita menikmati cerita lebih dalam, tetapi juga melatih kemampuan berpikir kritis, empati, dan apresiasi sastra.</p>
+      <p>Dengan menguasai keterampilan mengidentifikasi elemen teks naratif, kamu siap untuk melangkah ke Pertemuan 9, di mana kamu akan belajar <em>berkreasi</em> menulis teks naratifmu sendiri. Teruslah membaca, karena setiap cerita adalah jendela baru untuk memahami dunia!</p>
+
+      <div class="ref-list">
+        <h4>📚 Daftar Pustaka</h4>
+        <ol>
+          <li>Abrams, M. H. (1999). <em>A Glossary of Literary Terms</em> (7th ed.). Boston: Heinle & Heinle.</li>
+          <li>Kemdikbud. (2017). <em>Buku Siswa Bahasa Indonesia SMP/MTs Kelas VII</em>. Jakarta: Pusat Kurikulum dan Perbukuan.</li>
+          <li>Nurgiyantoro, Burhan. (2010). <em>Teori Pengkajian Fiksi</em>. Yogyakarta: Gadjah Mada University Press.</li>
+          <li>Rahmanto, B. (2014). <em>Metode Pengajaran Bahasa dan Sastra</em>. Yogyakarta: Kanisius.</li>
+          <li>Tarigan, Henry Guntur. (2013). <em>Menulis sebagai Suatu Keterampilan Berbahasa</em>. Bandung: Angkasa.</li>
+          <li>Stanton, Robert. (2012). <em>Teori Fiksi</em>. Yogyakarta: Pustaka Pelajar.</li>
+        </ol>
+      </div>
+
+      <div class="nav-bab">
+        <a href="6.html" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">← Pertemuan 6</a>
+        <a href="index.html#toc" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">📑 Daftar Isi</a>
+        <a href="#ujian" class="btn btn-accent">✍️ Uji Formatif</a>
+        <a href="8.html" class="btn btn-primary">Pertemuan 8: UTS →</a>
+      </div>
+
+    </div>
+
+    <!-- ============================================================
+         UJI FORMATIF PERTEMUAN 7
+         Mengidentifikasi Elemen dalam Teks Naratif
+    ============================================================ -->
+    <div class="ujian" id="ujian">
+      <h2>📋 Uji Formatif Pertemuan 7</h2>
+      <p class="sub">Mengidentifikasi Elemen dalam Teks Naratif • 10 Soal Pilihan Ganda + 5 Essay • Waktu: 60 menit</p>
+
+      <form id="formUjian" onsubmit="return kirimHasil(event)">
+
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px">📋 Data Peserta Ujian</h3>
+
+        <div class="form-grid">
+          <div>
+            <label>Nama Lengkap <span style="color:red">*</span></label>
+            <input type="text" name="Nama_Lengkap" id="nama" required>
+          </div>
+          <div>
+            <label>NIS (Nomor Induk Siswa) <span style="color:red">*</span></label>
+            <input type="text" name="NIS" id="nis" required>
+          </div>
+          <div>
+            <label>Kelas <span style="color:red">*</span></label>
+            <select name="Kelas" id="kelas" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option>VII-A</option><option>VII-B</option><option>VII-C</option>
+              <option>VII-D</option><option>VII-E</option><option>VII-F</option>
+            </select>
+          </div>
+          <div>
+            <label>Tanggal Ujian <span style="color:red">*</span></label>
+            <input type="date" name="Tanggal_Ujian" id="tanggal" required>
+          </div>
+          <div>
+            <label>Nama Sekolah</label>
+            <input type="text" name="Sekolah" value="SMP IT ABI Center">
+          </div>
+          <div>
+            <label>Nama Guru Pengampu</label>
+            <input type="text" name="Guru" value="Halimah Tussa'diyah, S.Pd., Gr.">
+          </div>
+          <div>
+            <label>Email (opsional)</label>
+            <input type="email" name="Email" placeholder="untuk menerima hasil">
+          </div>
+          <div>
+            <label>No. WhatsApp Orang Tua (opsional)</label>
+            <input type="text" name="WhatsApp" placeholder="08xxxxxxxxxx">
+          </div>
+        </div>
+
+        <!-- BAGIAN A: PILIHAN GANDA -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">📝 Bagian A — Pilihan Ganda (10 soal × 10 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Pilih satu jawaban yang paling tepat!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Teks naratif adalah teks yang...</div>
+          <label class="opsi"><input type="radio" name="PG1" value="A"> A. Menggambarkan objek secara rinci</label>
+          <label class="opsi"><input type="radio" name="PG1" value="B"> B. Menceritakan rangkaian peristiwa secara kronologis</label>
+          <label class="opsi"><input type="radio" name="PG1" value="C"> C. Meyakinkan pembaca dengan argumen</label>
+          <label class="opsi"><input type="radio" name="PG1" value="D"> D. Memaparkan langkah-langkah kegiatan</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Struktur teks naratif yang memperkenalkan tokoh, latar, dan situasi awal disebut...</div>
+          <label class="opsi"><input type="radio" name="PG2" value="A"> A. Komplikasi</label>
+          <label class="opsi"><input type="radio" name="PG2" value="B"> B. Resolusi</label>
+          <label class="opsi"><input type="radio" name="PG2" value="C"> C. Orientasi</label>
+          <label class="opsi"><input type="radio" name="PG2" value="D"> D. Koda</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Gagasan pokok atau ide sentral yang mendasari seluruh cerita disebut...</div>
+          <label class="opsi"><input type="radio" name="PG3" value="A"> A. Amanat</label>
+          <label class="opsi"><input type="radio" name="PG3" value="B"> B. Tema</label>
+          <label class="opsi"><input type="radio" name="PG3" value="C"> C. Alur</label>
+          <label class="opsi"><input type="radio" name="PG3" value="D"> D. Latar</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Tokoh yang memiliki watak jahat atau menjadi penyebab konflik dalam cerita disebut tokoh...</div>
+          <label class="opsi"><input type="radio" name="PG4" value="A"> A. Protagonis</label>
+          <label class="opsi"><input type="radio" name="PG4" value="B"> B. Tritagonis</label>
+          <label class="opsi"><input type="radio" name="PG4" value="C"> C. Figuran</label>
+          <label class="opsi"><input type="radio" name="PG4" value="D"> D. Antagonis</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Alur cerita yang peristiwa-peristiwanya diurutkan dari masa kini ke masa lalu (flashback) disebut alur...</div>
+          <label class="opsi"><input type="radio" name="PG5" value="A"> A. Maju</label>
+          <label class="opsi"><input type="radio" name="PG5" value="B"> B. Mundur</label>
+          <label class="opsi"><input type="radio" name="PG5" value="C"> C. Campuran</label>
+          <label class="opsi"><input type="radio" name="PG5" value="D"> D. Datar</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">6.</div>
+          <div class="pertanyaan">"Aku berjalan menyusuri pantai itu sendirian." Kalimat tersebut menggunakan sudut pandang...</div>
+          <label class="opsi"><input type="radio" name="PG6" value="A"> A. Orang pertama pelaku utama</label>
+          <label class="opsi"><input type="radio" name="PG6" value="B"> B. Orang pertama pelaku sampingan</label>
+          <label class="opsi"><input type="radio" name="PG6" value="C"> C. Orang ketiga serba tahu</label>
+          <label class="opsi"><input type="radio" name="PG6" value="D"> D. Orang ketiga terbatas</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">7.</div>
+          <div class="pertanyaan">Bagian struktur naratif di mana konflik mulai menemukan penyelesaian disebut...</div>
+          <label class="opsi"><input type="radio" name="PG7" value="A"> A. Orientasi</label>
+          <label class="opsi"><input type="radio" name="PG7" value="B"> B. Komplikasi</label>
+          <label class="opsi"><input type="radio" name="PG7" value="C"> C. Resolusi</label>
+          <label class="opsi"><input type="radio" name="PG7" value="D"> D. Klimaks</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">8.</div>
+          <div class="pertanyaan">Faktor dari luar karya sastra yang memengaruhi cerita (seperti latar belakang pengarang dan kondisi sosial) disebut unsur...</div>
+          <label class="opsi"><input type="radio" name="PG8" value="A"> A. Intrinsik</label>
+          <label class="opsi"><input type="radio" name="PG8" value="B"> B. Ekstrinsik</label>
+          <label class="opsi"><input type="radio" name="PG8" value="C"> C. Fisik</label>
+          <label class="opsi"><input type="radio" name="PG8" value="D"> D. Batin</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">9.</div>
+          <div class="pertanyaan">Perbedaan utama teks naratif dengan teks deskripsi adalah...</div>
+          <label class="opsi"><input type="radio" name="PG9" value="A"> A. Naratif menggambarkan objek, deskripsi menceritakan peristiwa</label>
+          <label class="opsi"><input type="radio" name="PG9" value="B"> B. Naratif memiliki alur dan konflik, deskripsi fokus pada ciri fisik objek</label>
+          <label class="opsi"><input type="radio" name="PG9" value="C"> C. Naratif hanya berisi fakta, deskripsi hanya berisi khayalan</label>
+          <label class="opsi"><input type="radio" name="PG9" value="D"> D. Tidak ada perbedaan</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">10.</div>
+          <div class="pertanyaan">Pesan moral atau ajaran yang ingin disampaikan pengarang kepada pembaca melalui cerita disebut...</div>
+          <label class="opsi"><input type="radio" name="PG10" value="A"> A. Tema</label>
+          <label class="opsi"><input type="radio" name="PG10" value="B"> B. Latar</label>
+          <label class="opsi"><input type="radio" name="PG10" value="C"> C. Amanat</label>
+          <label class="opsi"><input type="radio" name="PG10" value="D"> D. Sudut pandang</label>
+        </div>
+
+        <!-- BAGIAN B: ESSAY -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">✍️ Bagian B — Essay (5 soal × 20 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Jawab dengan kalimat lengkap dan jelas!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Jelaskan perbedaan antara <strong>unsur intrinsik</strong> dan <strong>unsur ekstrinsik</strong> dalam teks naratif! Sebutkan masing-masing 3 contoh unsurnya!</div>
+          <textarea name="Essay_1" id="essay1" rows="4" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Sebutkan dan jelaskan <strong>4 struktur teks naratif</strong>! Berikan contoh singkat isi dari masing-masing struktur berdasarkan cerita "Semut dan Merpati"!</div>
+          <textarea name="Essay_2" id="essay2" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Apa perbedaan antara <strong>tokoh</strong> dan <strong>penokohan</strong>? Jelaskan 3 cara pengarang mengungkapkan watak tokoh (langsung/tidak langsung) dan berikan contohnya!</div>
+          <textarea name="Essay_3" id="essay3" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Bacalah kutipan berikut:<br><em>"Rina menatap langit sore yang berwarna jingga. Hatinya terasa berat memikirkan ujian matematika besok. Ia menghela napas panjang dan membuka kembali buku catatannya."</em><br>Identifikasi <strong>latar tempat, waktu, dan suasana</strong> dari kutipan tersebut! Jelaskan buktinya!</div>
+          <textarea name="Essay_4" id="essay4" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Buatlah <strong>kerangka cerita naratif singkat</strong> (fabel atau cerita rakyat) dengan menentukan: Tema, 2 Tokoh beserta wataknya, Jenis Alur, dan Amanat yang ingin disampaikan!</div>
+          <textarea name="Essay_5" id="essay5" rows="6" required></textarea>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="btn-group">
+          <button type="submit" class="btn btn-green">✉️ KIRIM HASIL & LIHAT SKOR</button>
+          <button type="button" class="btn btn-info" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-primary" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-danger" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <!-- HASIL -->
+        <div class="hasil-box" id="hasilBox">
+          <h3>📊 Hasil Uji Formatif</h3>
+          <div class="skor-display">
+            <div class="skor-item">
+              <div class="angka" id="skorPG">0</div>
+              <div class="label">Bagian A (Pilihan Ganda) / 100</div>
+            </div>
+            <div class="skor-item">
+              <div class="angka" id="skorEssay">0</div>
+              <div class="label">Bagian B (Essay) / 100</div>
+            </div>
+          </div>
+          <div class="skor-total">
+            <div class="angka" id="skorTotal">0</div>
+            <div class="label">SKOR RATA-RATA AKHIR</div>
+          </div>
+          <div class="feedback" id="feedback"></div>
+          <p style="margin-top:14px;font-size:.88rem;color:var(--muted)">📧 Hasil telah dikirim ke guru (diyahdydy30@gmail.com). Essay akan dinilai manual oleh guru.</p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <p>📧 <a href="mailto:diyahdydy30@gmail.com">diyahdydy30@gmail.com</a> | <a href="index.html">Kembali ke Beranda</a></p>
+    <p style="font-style:italic;color:#cbd5e1;margin-top:12px">"Setiap cerita adalah perjalanan — dengan memahami elemennya, kita menjadi penjelajah yang lebih bijak."</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   KUNCI JAWABAN PILIHAN GANDA
+============================================================ */
+const kunciPG = {
+  PG1:'B', PG2:'C', PG3:'B', PG4:'D', PG5:'B',
+  PG6:'A', PG7:'C', PG8:'B', PG9:'B', PG10:'C'
+};
+
+/* ============================================================
+   FUNGSI KIRIM HASIL
+============================================================ */
+function kirimHasil(e){
+  e.preventDefault();
+
+  const nama = document.getElementById('nama').value.trim();
+  const nis  = document.getElementById('nis').value.trim();
+  const kelas= document.getElementById('kelas').value;
+  const tanggal = document.getElementById('tanggal').value;
+  if(!nama || !nis || !kelas || !tanggal){
+    alert('⚠️ Mohon lengkapi data peserta (Nama, NIS, Kelas, Tanggal)!');
+    return false;
+  }
+
+  let benar = 0;
+  for(let i=1;i<=10;i++){
+    const jawaban = document.querySelector(`input[name="PG${i}"]:checked`);
+    if(jawaban && jawaban.value === kunciPG[`PG${i}`]) benar++;
+  }
+  const skorPG = benar * 10;
+
+  for(let i=1;i<=5;i++){
+    const essay = document.getElementById(`essay${i}`).value.trim();
+    if(essay.length < 20){
+      alert(`⚠️ Essay nomor ${i} terlalu singkat (minimal 20 karakter). Mohon jawab dengan lengkap!`);
+      document.getElementById(`essay${i}`).focus();
+      return false;
+    }
+  }
+
+  document.getElementById('skorPG').textContent = skorPG;
+  document.getElementById('skorEssay').textContent = '— (dinilai guru)';
+  document.getElementById('skorTotal').textContent = skorPG;
+
+  const fb = document.getElementById('feedback');
+  if(skorPG >= 80){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `🌟 <strong>Luar Biasa!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Pemahamanmu tentang elemen teks naratif sangat baik!`;
+  } else if(skorPG >= 60){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `👍 <strong>Baik!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Baca kembali materi bagian yang belum dikuasai.`;
+  } else {
+    fb.className = 'feedback belum';
+    fb.innerHTML = `📚 <strong>Perlu Belajar Lagi.</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Silakan baca ulang materi Pertemuan 7 dan coba lagi.`;
+  }
+  document.getElementById('hasilBox').style.display = 'block';
+  document.getElementById('hasilBox').scrollIntoView({behavior:'smooth'});
+
+  const formData = new FormData();
+  formData.append('_subject', `Uji Formatif Pertemuan 7 - ${nama} (${kelas}) - Skor PG: ${skorPG}/100`);
+  formData.append('_template', 'table');
+  formData.append('_captcha', 'false');
+  formData.append('Pertemuan', '7 - Mengidentifikasi Elemen dalam Teks Naratif');
+  formData.append('Nama_Lengkap', nama);
+  formData.append('NIS', nis);
+  formData.append('Kelas', kelas);
+  formData.append('Tanggal_Ujian', tanggal);
+  formData.append('Sekolah', document.querySelector('[name="Sekolah"]').value);
+  formData.append('Guru', document.querySelector('[name="Guru"]').value);
+  formData.append('Email_Peserta', document.querySelector('[name="Email"]').value || '-');
+  formData.append('WhatsApp', document.querySelector('[name="WhatsApp"]').value || '-');
+  formData.append('Skor_PG', `${skorPG}/100 (${benar} benar dari 10)`);
+
+  for(let i=1;i<=10;i++){
+    const j = document.querySelector(`input[name="PG${i}"]:checked`);
+    formData.append(`PG_${i}_Jawaban`, j ? j.value : 'Tidak dijawab');
+    formData.append(`PG_${i}_Kunci`, kunciPG[`PG${i}`]);
+    formData.append(`PG_${i}_Status`, (j && j.value === kunciPG[`PG${i}`]) ? '✅ Benar' : '❌ Salah');
+  }
+
+  for(let i=1;i<=5;i++){
+    formData.append(`Essay_${i}`, document.getElementById(`essay${i}`).value);
+  }
+
+  fetch('https://formsubmit.co/ajax/diyahdydy30@gmail.com', {
+    method:'POST',
+    body: formData
+  })
+  .then(r => r.json())
+  .then(data => {
+    if(data.success){
+      alert('✅ Hasil ujian berhasil dikirim ke guru!\n\nSkor PG kamu: ' + skorPG + '/100\n\nEssay akan dinilai manual oleh Bu Halimah.');
+    } else {
+      alert('⚠️ Gagal mengirim otomatis. Hasil tetap tercatat di halaman ini. Screenshot dan kirim ke guru via WhatsApp.');
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    alert('⚠️ Koneksi bermasalah. Screenshot hasil di atas dan kirim ke guru.');
+  });
+
+  return false;
+}
+
+function unduhPDF(){
+  alert('📥 Tips: Tekan Ctrl+P (atau Cmd+P di Mac), lalu pilih "Save as PDF" untuk menyimpan halaman ini sebagai PDF lengkap.');
+  window.print();
+}
+
+function unduhSkor(){
+  const nama = document.getElementById('nama').value || 'Peserta';
+  const kelas= document.getElementById('kelas').value || '-';
+  const skor = document.getElementById('skorTotal').textContent;
+  const konten =
+`HASIL UJI FORMATIF - PERTEMUAN 7
+Bahasa Indonesia Kelas 7
+Mengidentifikasi Elemen dalam Teks Naratif
+=====================================
+Nama    : ${nama}
+Kelas   : ${kelas}
+Tanggal : ${new Date().toLocaleDateString('id-ID')}
+-------------------------------------
+Skor Pilihan Ganda : ${document.getElementById('skorPG').textContent}/100
+Skor Essay         : dinilai guru
+SKOR AKHIR         : ${skor}/100
+=====================================
+Dikirim otomatis via formSubmit.co
+Guru: Halimah Tussa'diyah, S.Pd., Gr.`;
+
+  const blob = new Blob([konten], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Skor_Ujian_Pertemuan7_${nama.replace(/\s+/g,'_')}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function mulaiUlang(){
+  if(confirm('🔄 Yakin ingin memulai ulang ujian? Semua jawaban akan dihapus.')){
+    document.getElementById('formUjian').reset();
+    document.getElementById('hasilBox').style.display = 'none';
+    window.scrollTo({top: document.getElementById('ujian').offsetTop - 80, behavior:'smooth'});
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  const tgl = document.getElementById('tanggal');
+  if(tgl) tgl.value = new Date().toISOString().split('T')[0];
+});
+</script>
+
+</body>
+</html>

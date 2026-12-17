@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 4: Menyunting Teks Deskripsi - Bahasa Indonesia Kelas 7</title>
+<style>
+  :root{
+    --primary:#0f766e; --primary-dark:#134e4a; --accent:#f59e0b;
+    --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+    --success:#16a34a; --danger:#dc2626; --info:#0284c7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  nav{position:sticky;top:0;z-index:100;background:var(--primary-dark);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  nav .container{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .logo{color:#fff;font-weight:700}
+  .nav-links{display:flex;gap:20px;flex-wrap:wrap}
+  .nav-links a{color:#d1fae5;font-size:.92rem;font-weight:600}
+  .nav-links a:hover{color:var(--accent);text-decoration:none}
+
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+  .hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 55%,#0d9488);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:6px 18px;border-radius:30px;font-size:.82rem;letter-spacing:1px;margin-bottom:18px}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.25;margin-bottom:12px}
+  .hero .subtitle{font-size:clamp(1rem,2.3vw,1.2rem);color:#a7f3d0;max-width:780px;margin:0 auto 14px}
+  .hero .author-line{font-size:.95rem;color:#fde68a;margin-bottom:26px}
+  .btn{display:inline-block;padding:12px 26px;border-radius:8px;font-weight:700;margin:5px;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-accent{background:var(--accent);color:#1e293b}
+  .btn-accent:hover{background:#fbbf24;transform:translateY(-2px);text-decoration:none}
+  .btn-outline{border:2px solid #fff;color:#fff;background:transparent}
+  .btn-outline:hover{background:#fff;color:var(--primary-dark);text-decoration:none}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);text-decoration:none}
+  .btn-green{background:var(--success);color:#fff}
+  .btn-green:hover{background:#15803d;transform:translateY(-2px);text-decoration:none}
+  .btn-info{background:var(--info);color:#fff}
+  .btn-info:hover{background:#0369a1;transform:translateY(-2px);text-decoration:none}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-danger:hover{background:#b91c1c;transform:translateY(-2px);text-decoration:none}
+
+  section{padding:55px 0}
+  .alt{background:#fff}
+  .section-title{text-align:center;font-size:1.7rem;color:var(--primary-dark);margin-bottom:8px}
+  .section-sub{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 40px}
+
+  .content{background:#fff;border-radius:14px;box-shadow:0 5px 16px rgba(0,0,0,.07);padding:36px;margin-bottom:30px}
+  .content h2{color:var(--primary-dark);font-size:1.5rem;margin:30px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--accent)}
+  .content h2:first-child{margin-top:0}
+  .content h3{color:var(--primary);font-size:1.18rem;margin:22px 0 10px}
+  .content p{margin-bottom:14px;color:#334155;text-align:justify}
+  .content ul, .content ol{margin:10px 0 16px 28px;color:#334155}
+  .content li{margin-bottom:6px}
+
+  .lead{font-size:1.08rem;color:#475569;font-style:italic;border-left:4px solid var(--accent);padding:14px 20px;background:#fffbeb;border-radius:8px;margin:20px 0}
+
+  .concept-box{background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border-left:5px solid var(--primary);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .concept-box h4{color:var(--primary-dark);margin-bottom:10px;font-size:1.1rem}
+  .concept-box ul{margin:8px 0 0 22px}
+
+  .video-box{background:#1e293b;color:#fff;padding:30px;border-radius:12px;text-align:center;margin:26px 0}
+  .video-box .play{font-size:3rem;margin-bottom:10px}
+  .video-box p{color:#cbd5e1;margin-bottom:6px}
+  .video-box small{color:#94a3b8}
+
+  .case-box{background:#fef3c7;border-left:5px solid var(--accent);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .case-box h4{color:#92400e;margin-bottom:10px}
+  .case-box .hasil{background:#fff;border-radius:8px;padding:12px 16px;margin-top:12px;font-weight:600;color:var(--primary-dark)}
+
+  .tip-box{background:#dcfce7;border-left:5px solid var(--success);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .tip-box h4{color:#166534;margin-bottom:10px}
+
+  .warn-box{background:#fee2e2;border-left:5px solid var(--danger);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .warn-box h4{color:#991b1b;margin-bottom:10px}
+
+  .reflect-box{background:#ede9fe;border-left:5px solid #7c3aed;padding:22px 26px;border-radius:10px;margin:22px 0}
+  .reflect-box h4{color:#5b21b6;margin-bottom:10px}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+  table th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left;font-size:.92rem}
+  table td{padding:11px 14px;border-bottom:1px solid #e2e8f0;font-size:.93rem;vertical-align:top}
+  table tr:last-child td{border-bottom:none}
+  table tr:nth-child(even){background:#f8fafc}
+
+  .example-box{background:#f0f9ff;border:2px dashed var(--info);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .example-box h4{color:var(--info);margin-bottom:10px}
+  .example-box .teks{background:#fff;padding:16px 20px;border-radius:8px;font-style:italic;color:#334155;margin:12px 0;border-left:3px solid var(--info)}
+
+  .ref-list{background:#f8fafc;padding:20px 26px;border-radius:10px;margin:20px 0}
+  .ref-list ol{margin:0 0 0 22px}
+  .ref-list li{margin-bottom:8px;color:#475569;font-size:.92rem}
+
+  .nav-bab{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:30px 0}
+  .nav-bab a{flex:1;min-width:200px;text-align:center}
+
+  .ujian{background:linear-gradient(135deg,#f0fdfa,#fff);border:2px solid var(--primary);border-radius:16px;padding:36px;margin-top:40px}
+  .ujian h2{color:var(--primary-dark);text-align:center;margin-bottom:6px}
+  .ujian .sub{text-align:center;color:var(--muted);margin-bottom:26px}
+  .ujian label{display:block;font-weight:600;margin:14px 0 6px;color:var(--primary-dark);font-size:.95rem}
+  .ujian input[type="text"],
+  .ujian input[type="date"],
+  .ujian input[type="email"],
+  .ujian select,
+  .ujian textarea{width:100%;padding:11px 14px;border:2px solid #cbd5e1;border-radius:8px;font-size:.95rem;font-family:inherit;transition:.2s}
+  .ujian input:focus, .ujian select:focus, .ujian textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+  .ujian textarea{resize:vertical;min-height:90px}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+
+  .soal{background:#fff;border-radius:10px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .soal .nomor{font-weight:700;color:var(--primary);margin-bottom:8px}
+  .soal .pertanyaan{margin-bottom:12px;color:#334155}
+  .soal label.opsi{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;transition:.2s;margin-bottom:4px}
+  .soal label.opsi:hover{background:#f0fdfa}
+  .soal input[type="radio"]{margin-top:4px;accent-color:var(--primary)}
+
+  .hasil-box{background:#fff;border:3px solid var(--primary);border-radius:12px;padding:26px;margin:26px 0;display:none}
+  .hasil-box h3{color:var(--primary-dark);margin-bottom:14px;text-align:center}
+  .skor-display{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .skor-item{background:#f0fdfa;padding:18px;border-radius:10px;text-align:center}
+  .skor-item .angka{font-size:2rem;font-weight:700;color:var(--primary)}
+  .skor-item .label{font-size:.88rem;color:var(--muted)}
+  .skor-total{background:var(--primary);color:#fff;padding:18px;border-radius:10px;text-align:center}
+  .skor-total .angka{font-size:2.4rem;font-weight:700}
+  .feedback{margin-top:14px;padding:14px;border-radius:8px;font-size:.93rem}
+  .feedback.lulus{background:#dcfce7;color:#166534;border-left:4px solid var(--success)}
+  .feedback.belum{background:#fee2e2;color:#991b1b;border-left:4px solid var(--danger)}
+
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+
+  footer{background:#0f172a;color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem;margin-top:40px}
+  footer a{color:#5eead4}
+
+  @media(max-width:720px){
+    .content{padding:22px}
+    .ujian{padding:22px}
+    .skor-display{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">📘 Bahasa Indonesia Kelas 7</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang Buku</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="badge">BAB 1 • TEKS DESKRIPSI • PERTEMUAN 4</span>
+    <h1>Menyunting Teks Deskripsi</h1>
+    <p class="subtitle">Mempelajari teknik menyunting teks deskripsi dari aspek isi, organisasi, kebahasaan, dan ejaan — serta memahami perbedaan antara menyunting, merevisi, dan mengoreksi.</p>
+    <p class="author-line">Oleh: Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <a href="#sub1" class="btn btn-accent">📖 Mulai Membaca</a>
+    <a href="index.html#toc" class="btn btn-outline">📑 Kembali ke Daftar Isi</a>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+
+    <div class="content">
+
+      <h2 id="sub1">Pendahuluan</h2>
+      <p>Setelah mempelajari cara mengidentifikasi isi, menganalisis unsur kebahasaan, dan membandingkan informasi teks deskripsi, kini saatnya kamu mempelajari keterampilan yang tidak kalah penting: <strong>menyunting teks deskripsi</strong>. Mengapa menyunting penting? Karena hampir tidak ada tulisan bagus yang lahir sempurna dari draf pertama. Tulisan yang baik adalah hasil dari proses menulis <em>dan</em> menyunting yang berulang-ulang.</p>
+      <p>Menyunting bukan sekadar mencari kesalahan ejaan atau tanda baca. Menyunting adalah proses <strong>menilai, memperbaiki, dan menyempurnakan</strong> teks dari berbagai aspek: isi, organisasi, kebahasaan, dan mekanik (ejaan & tanda baca). Seorang penyunting yang baik harus memiliki kepekaan bahasa, pengetahuan kaidah, dan kemampuan melihat teks dari sudut pandang pembaca.</p>
+      <p>Pada Pertemuan 4 ini, kamu akan mempelajari: (1) pengertian dan tujuan menyunting, (2) perbedaan menyunting, merevisi, dan mengoreksi, (3) aspek-aspek yang disunting, (4) kaidah ejaan dan tanda baca dalam teks deskripsi, (5) kalimat efektif dalam deskripsi, (6) langkah-langkah menyunting, serta (7) contoh praktik menyunting teks deskripsi. Di akhir bab, kamu akan mengerjakan Uji Formatif.</p>
+
+      <div class="lead">
+        🎯 <strong>Tujuan Pembelajaran:</strong> Setelah mempelajari materi ini, siswa mampu (1) menjelaskan pengertian dan tujuan menyunting teks, (2) membedakan menyunting, merevisi, dan mengoreksi, (3) mengidentifikasi aspek-aspek yang disunting dalam teks deskripsi, (4) menerapkan kaidah EYD dan tanda baca yang tepat, (5) menyusun kalimat efektif dalam deskripsi, serta (6) menyunting teks deskripsi secara sistematis dari aspek isi, organisasi, kebahasaan, dan mekanik.
+      </div>
+
+      <div class="video-box">
+        <div class="play">🎬</div>
+        <p><strong>Video Pengantar: Seni Menyunting Teks</strong></p>
+        <p>Tonton video ini untuk memahami mengapa menyunting adalah "jantung" dari proses menulis yang baik.</p>
+        <small>Sumber: YouTube / Kanal Bahasa Indonesia — "Menyunting Teks Deskripsi"</small>
+      </div>
+
+      <div class="concept-box">
+        <h4>🔑 Konsep Kunci</h4>
+        <ul>
+          <li><strong>Menyunting (Editing):</strong> Kegiatan menilai dan memperbaiki teks dari aspek isi, organisasi, kebahasaan, dan mekanik agar teks menjadi lebih baik, jelas, dan sesuai kaidah.</li>
+          <li><strong>Merevisi (Revising):</strong> Kegiatan mengubah isi atau struktur teks secara mendasar (menambah, mengurangi, atau mengubah gagasan).</li>
+          <li><strong>Mengoreksi (Proofreading):</strong> Kegiatan mencari dan memperbaiki kesalahan kecil seperti ejaan, tanda baca, dan typo.</li>
+          <li><strong>EYD (Ejaan Yang Disempurnakan):</strong> Kaidah resmi penulisan bahasa Indonesia yang diatur dalam Peraturan Menteri Pendidikan.</li>
+          <li><strong>Kalimat Efektif:</strong> Kalimat yang sesuai kaidah bahasa, jelas maknanya, dan tidak ambigu.</li>
+        </ul>
+      </div>
+
+      <h2>4.1 Pengertian dan Tujuan Menyunting</h2>
+      <p>Menurut <strong>Keraf (2007)</strong>, menyunting adalah kegiatan memperbaiki karangan dari segi isi, organisasi, bahasa, dan mekanik agar karangan menjadi lebih baik, lebih jelas, dan lebih mudah dipahami pembaca. Sementara itu, <strong>Akhadiah, dkk. (1992)</strong> menyatakan bahwa menyunting merupakan tahap akhir dalam proses menulis yang bertujuan menyempurnakan draf menjadi karya tulis yang siap dibaca.</p>
+      <p><strong>Tujuan menyunting teks deskripsi</strong> antara lain:</p>
+      <ul>
+        <li><strong>Memperjelas makna</strong> — memastikan deskripsi mudah dipahami pembaca</li>
+        <li><strong>Menyempurnakan struktur</strong> — memastikan teks memiliki identifikasi, deskripsi bagian, dan simpulan yang runtut</li>
+        <li><strong>Memperbaiki kebahasaan</strong> — memilih kata, kalimat, dan gaya bahasa yang tepat</li>
+        <li><strong>Menyesuaikan dengan kaidah</strong> — memastikan ejaan, tanda baca, dan huruf kapital sesuai EYD</li>
+        <li><strong>Meningkatkan daya tarik</strong> — membuat deskripsi lebih hidup dan memikat pembaca</li>
+      </ul>
+
+      <h2>4.2 Perbedaan Menyunting, Merevisi, dan Mengoreksi</h2>
+      <p>Banyak siswa (bahkan guru) yang menyamakan ketiga istilah ini. Padahal, ketiganya memiliki makna dan cakupan yang berbeda. Memahami perbedaannya penting agar proses perbaikan teks menjadi lebih terarah.</p>
+
+      <table>
+        <thead>
+          <tr><th>Aspek</th><th>Menyunting (Editing)</th><th>Merevisi (Revising)</th><th>Mengoreksi (Proofreading)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pengertian</strong></td><td>Menilai & memperbaiki teks secara menyeluruh (isi, organisasi, bahasa, mekanik)</td><td>Mengubah isi/struktur teks secara mendasar</td><td>Mencari & memperbaiki kesalahan kecil (ejaan, tanda baca, typo)</td></tr>
+          <tr><td><strong>Cakupan</strong></td><td>Luas — semua aspek teks</td><td>Isi & struktur (makro)</td><td>Permukaan (mikro)</td></tr>
+          <tr><td><strong>Kapan Dilakukan</strong></td><td>Setelah draf selesai, sebelum finalisasi</td><td>Pada tahap awal/middle proses menulis</td><td>Tahap paling akhir, sebelum dipublikasi</td></tr>
+          <tr><td><strong>Contoh Tindakan</strong></td><td>Mengubah diksi, memperbaiki paragraf, menyesuaikan EYD</td><td>Menambah/menghapus paragraf, mengubah alur, mengganti objek deskripsi</td><td>Memperbaiki "di mana" → "dimana", "pun" yang salah</td></tr>
+          <tr><td><strong>Fokus</strong></td><td>Kualitas keseluruhan teks</td><td>Kualitas gagasan & struktur</td><td>Ketepatan teknis penulisan</td></tr>
+          <tr><td><strong>Analogi</strong></td><td>Seperti editor buku yang memperbaiki naskah</td><td>Seperti arsitek yang mengubah denah rumah</td><td>Seperti tukang cat yang merapikan finishing</td></tr>
+        </tbody>
+      </table>
+
+      <div class="case-box">
+        <h4>📖 Contoh Perbedaan dalam Praktik</h4>
+        <p><strong>Teks Asli:</strong> "Pantai itu bagus. Ada pasir dan air. Saya suka."</p>
+        <p><strong>Setelah Revisi:</strong> (menambah isi) "Pantai Parangtritis di Yogyakarta adalah pantai yang sangat indah dengan pasir hitam khas dan ombak besar. Saya suka mengunjungi pantai ini setiap liburan."</p>
+        <p><strong>Setelah Penyuntingan:</strong> (memperbaiki bahasa) "Pantai Parangtritis di Yogyakarta merupakan pantai yang sangat indah dengan hamparan pasir hitam khas dan deburan ombak yang besar. Saya selalu menantikan kunjungan ke pantai ini setiap liburan."</p>
+        <p><strong>Setelah Koreksi:</strong> (memperbaiki ejaan) "Pantai Parangtritis di Yogyakarta merupakan pantai yang sangat indah dengan hamparan pasir hitam khas dan deburan ombak yang besar. Saya selalu menantikan kunjungan ke pantai ini setiap liburan." (sudah benar, tidak ada yang dikoreksi)</p>
+        <div class="hasil">💡 Revisi = mengubah isi; Penyuntingan = memperbaiki kualitas bahasa & struktur; Koreksi = memperbaiki ejaan & tanda baca.</div>
+      </div>
+
+      <h2>4.3 Aspek-Aspek yang Disunting dalam Teks Deskripsi</h2>
+      <p>Menyunting teks deskripsi dilakukan dengan memeriksa empat aspek utama. Keempat aspek ini saling berkaitan dan harus diperiksa secara berurutan untuk hasil optimal.</p>
+
+      <table>
+        <thead>
+          <tr><th>Aspek</th><th>Fokus Penyuntingan</th><th>Pertanyaan Kunci</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Isi (Konten)</strong></td>
+            <td>Kelengkapan, keakuratan, dan kedalaman informasi</td>
+            <td>Apakah objek dideskripsikan dengan lengkap? Apakah informasinya akurat? Apakah detailnya cukup untuk membayangkan objek?</td>
+          </tr>
+          <tr>
+            <td><strong>2. Organisasi (Struktur)</strong></td>
+            <td>Keruntutan, kepaduan paragraf, dan struktur teks</td>
+            <td>Apakah ada identifikasi, deskripsi bagian, dan simpulan? Apakah paragraf-padanya padu dan runtut? Apakah ada transisi yang jelas?</td>
+          </tr>
+          <tr>
+            <td><strong>3. Kebahasaan</strong></td>
+            <td>Pilihan kata, kalimat, gaya bahasa, dan diksi</td>
+            <td>Apakah kata sifat yang digunakan tepat dan variatif? Apakah ada majas yang memperindah? Apakah kalimatnya efektif?</td>
+          </tr>
+          <tr>
+            <td><strong>4. Mekanik (Ejaan & Tanda Baca)</strong></td>
+            <td>Huruf kapital, ejaan, tanda baca, dan penulisan kata</td>
+            <td>Apakah huruf kapital digunakan dengan benar? Apakah ejaan sesuai EYD? Apakah tanda baca tepat?</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4.4 Kaidah Ejaan dan Tanda Baca dalam Teks Deskripsi</h2>
+      <p>Penulisan teks deskripsi yang baik harus mengikuti <strong>Ejaan Bahasa Indonesia yang Disempurnakan (EYD)</strong> edisi terbaru (2022). Berikut kaidah-kaidah penting yang sering dilanggar dalam teks deskripsi:</p>
+
+      <h3>4.4.1 Huruf Kapital</h3>
+      <table>
+        <thead><tr><th>Kaidah</th><th>Contoh Benar</th><th>Contoh Salah</th></tr></thead>
+        <tbody>
+          <tr><td>Awal kalimat</td><td>"<strong>P</strong>antai itu sangat indah."</td><td>"<strong>p</strong>antai itu sangat indah."</td></tr>
+          <tr><td>Nama orang, tempat, geografis</td><td>"<strong>P</strong>antai <strong>P</strong>arangtritis", "<strong>G</strong>unung <strong>M</strong>erapi"</td><td>"pantai parangtritis", "gunung merapi"</td></tr>
+          <tr><td>Nama bangsa, suku, bahasa</td><td>"suku <strong>J</strong>awa", "bahasa <strong>I</strong>ndonesia"</td><td>"suku jawa", "bahasa indonesia"</td></tr>
+          <tr><td>Judul buku, artikel, karangan</td><td>"buku <strong>L</strong>askar <strong>P</strong>elangi"</td><td>"buku laskar pelangi"</td></tr>
+          <tr><td>Sapaan dan gelar (jika diikuti nama)</td><td>"<strong>B</strong>u <strong>H</strong>alimah", "<strong>P</strong>ak <strong>B</strong>udi"</td><td>"bu Halimah", "pak Budi"</td></tr>
+        </tbody>
+      </table>
+
+      <h3>4.4.2 Tanda Baca Penting</h3>
+      <table>
+        <thead><tr><th>Tanda Baca</th><th>Fungsi</th><th>Contoh</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Titik (.)</strong></td><td>Mengakhiri kalimat berita</td><td>"Pantai itu sangat indah."</td></tr>
+          <tr><td><strong>Koma (,)</strong></td><td>Memisahkan unsur dalam rincian, sebelum kata sambung, mengapit keterangan sisipan</td><td>"Pasirnya putih, halus, dan lembut."</td></tr>
+          <tr><td><strong>Titik Koma (;)</strong></td><td>Memisahkan dua kalimat setara yang panjang</td><td>"Ombak bergulung-gulung; angin laut bertiup sepoi-sepoi."</td></tr>
+          <tr><td><strong>Titik Dua (:)</strong></td><td>Menyatakan rincian atau penjelasan</td><td>"Pantai itu memiliki tiga daya tarik: pasir putih, air jernih, dan sunset yang indah."</td></tr>
+          <tr><td><strong>Tanda Hubung (-)</strong></td><td>Merangkaikan kata ulang atau kata majemuk</td><td>"pohon-pohon", "dua belas"</td></tr>
+          <tr><td><strong>Tanda Petik ("...")</strong></td><td>Mengapit kutipan langsung atau istilah khusus</td><td>"Ia berkata, 'Pantai ini surgawi.'"</td></tr>
+        </tbody>
+      </table>
+
+      <h3>4.4.3 Penulisan Kata yang Sering Salah</h3>
+      <table>
+        <thead><tr><th>Salah</th><th>Benar</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td>di mana</td><td>dimana (salah) → <strong>di mana</strong> (benar jika sebagai kata depan)</td><td>"di" sebagai kata depan ditulis terpisah</td></tr>
+          <tr><td>dimana</td><td><strong>di mana</strong></td><td>"di" sebagai kata depan ditulis terpisah</td></tr>
+          <tr><td>ke sekolah</td><td><strong>ke sekolah</strong></td><td>"ke" sebagai kata depan ditulis terpisah</td></tr>
+          <tr><td>kesekolah</td><td><strong>ke sekolah</strong></td><td>Bukan kata gabungan</td></tr>
+          <tr><td>ber main</td><td><strong>bermain</strong></td><td>Imbuhan ditulis serangkai</td></tr>
+          <tr><td>di makan</td><td><strong>dimakan</strong></td><td>Imbuhan ditulis serangkai</td></tr>
+          <tr><td>analisa</td><td><strong>analisis</strong></td><td>Bentuk baku dalam KBBI</td></tr>
+          <tr><td>praktek</td><td><strong>praktik</strong></td><td>Bentuk baku dalam KBBI</td></tr>
+          <tr><td>aktifitas</td><td><strong>aktivitas</strong></td><td>Bentuk baku dalam KBBI</td></tr>
+          <tr><td>resiko</td><td><strong>risiko</strong></td><td>Bentuk baku dalam KBBI</td></tr>
+        </tbody>
+      </table>
+
+      <h2>4.5 Kalimat Efektif dalam Teks Deskripsi</h2>
+      <p><strong>Kalimat efektif</strong> adalah kalimat yang sesuai dengan kaidah bahasa, jelas maknanya, tidak ambigu, dan hemat kata. Dalam teks deskripsi, kalimat efektif membantu pembaca memahami gambaran objek dengan cepat dan tepat.</p>
+
+      <table>
+        <thead>
+          <tr><th>Syarat Kalimat Efektif</th><th>Penjelasan</th><th>Contoh Tidak Efektif</th><th>Contoh Efektif</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kesepadanan Struktur</strong></td>
+            <td>Memiliki subjek dan predikat yang jelas</td>
+            <td>"Bagi semua siswa diharapkan hadir tepat waktu."</td>
+            <td>"Semua siswa diharapkan hadir tepat waktu."</td>
+          </tr>
+          <tr>
+            <td><strong>Keparalelan Bentuk</strong></td>
+            <td>Bentuk kata dalam rincian harus paralel</td>
+            <td>"Kegiatannya adalah membaca, menulis, dan berenang."</td>
+            <td>"Kegiatannya adalah membaca, menulis, dan berenang." (sudah paralel)</td>
+          </tr>
+          <tr>
+            <td><strong>Ketegasan Makna</strong></td>
+            <td>Tidak ambigu, makna jelas</td>
+            <td>"Istri lurah yang ramah itu menyapa kami." (siapa yang ramah?)</td>
+            <td>"Istri lurah yang ramah itu menyapa kami." → "Istri lurah yang ramah itu menyapa kami." (perlu konteks)</td>
+          </tr>
+          <tr>
+            <td><strong>Kehematan Kata</strong></td>
+            <td>Tidak boros kata, tidak redundan</td>
+            <td>"Para siswa-siswa sedang belajar di dalam kelas."</td>
+            <td>"Para siswa sedang belajar di kelas."</td>
+          </tr>
+          <tr>
+            <td><strong>Kecermatan</strong></td>
+            <td>Tidak menimbulkan tafsir ganda</td>
+            <td>"Guru yang baru itu mengajar matematika." (guru baru atau yang baru mengajar?)</td>
+            <td>"Guru baru itu mengajar matematika."</td>
+          </tr>
+          <tr>
+            <td><strong>Kelogisan</strong></td>
+            <td>Masuk akal secara nalar</td>
+            <td>"Waktu dan tempat kami persilakan." (waktu tidak bisa dipersilakan)</td>
+            <td>"Kepada Bapak kami persilakan."</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="example-box">
+        <h4>📝 Contoh Kalimat Tidak Efektif vs. Efektif dalam Deskripsi</h4>
+        <div class="teks">
+          <strong>Tidak Efektif:</strong> "Pantai yang sangat indah dan sangat memukau itu terletak di daerah yang sangat jauh dari kota yang sangat ramai."<br>
+          <strong>Efektif:</strong> "Pantai yang indah dan memukau itu terletak jauh dari kota yang ramai."
+        </div>
+        <p><strong>Analisis:</strong> Kalimat pertama boros kata (pengulangan "sangat"), sedangkan kalimat kedua lebih hemat dan maknanya tetap jelas.</p>
+      </div>
+
+      <h2>4.6 Langkah-Langkah Menyunting Teks Deskripsi</h2>
+      <p>Menyunting yang baik dilakukan secara sistematis. Berikut langkah-langkah yang direkomendasikan oleh <strong>Tarigan (2013)</strong> dan <strong>Akhadiah, dkk. (1992)</strong>:</p>
+
+      <ol>
+        <li><strong>Baca teks secara keseluruhan</strong> — Pahami maksud penulis sebelum mulai menyunting. Jangan langsung memperbaiki detail.</li>
+        <li><strong>Sunting aspek isi</strong> — Periksa kelengkapan, keakuratan, dan kedalaman informasi. Tambahkan detail jika kurang, hapus jika berlebihan.</li>
+        <li><strong>Sunting aspek organisasi</strong> — Periksa struktur (identifikasi → deskripsi bagian → simpulan), keruntutan paragraf, dan kepaduan antarkalimat.</li>
+        <li><strong>Sunting aspek kebahasaan</strong> — Periksa pilihan kata (diksi), kalimat efektif, penggunaan majas, dan variasi bahasa.</li>
+        <li><strong>Sunting aspek mekanik</strong> — Periksa ejaan (EYD), huruf kapital, tanda baca, dan penulisan kata.</li>
+        <li><strong>Baca ulang hasil suntingan</strong> — Pastikan teks sudah mengalir dengan baik dan bebas kesalahan.</li>
+        <li><strong>Minta orang lain membaca</strong> — Umpan balik dari pembaca lain sangat berharga untuk menemukan kelemahan yang tidak kita sadari.</li>
+      </ol>
+
+      <div class="tip-box">
+        <h4>💡 Tips Menyunting yang Efektif</h4>
+        <ul>
+          <li><strong>Jangan menyunting saat menulis draf pertama</strong> — Tulis dulu semua gagasan, baru disunting setelah selesai.</li>
+          <li><strong>Beri jarak waktu</strong> — Istirahat beberapa jam/hari sebelum menyunting agar lebih objektif.</li>
+          <li><strong>Baca dengan suara keras</strong> — Kalimat yang janggal akan terdengar saat diucapkan.</li>
+          <li><strong>Gunakan kamus (KBBI)</strong> — Pastikan ejaan dan pilihan kata sesuai bentuk baku.</li>
+          <li><strong>Cek EYD edisi terbaru</strong> — Kaidah ejaan terus diperbarui, pastikan mengikuti versi terkini (2022).</li>
+          <li><strong>Gunakan checklist</strong> — Buat daftar periksa untuk setiap aspek penyuntingan.</li>
+        </ul>
+      </div>
+
+      <h2>4.7 Contoh Praktik Menyunting Teks Deskripsi</h2>
+
+      <div class="example-box">
+        <h4>📝 Teks Asli (Sebelum Disunting)</h4>
+        <div class="teks">
+          "pasar bringharjo adalah pasar tradisional yang terletak di jogjakarta. pasar ini sangat ramai dan banyak sekali barang-barang yang di jual di sana. para pedagang sangat ramah-ramah dan baik-baik. saya sangat suka sekali berkunjung ke pasar ini karena suasananya sangat hidup dan berwarna-warni. di pasar ini kita bisa membeli batik, bunga, rempah-rempah, dan lain-lain. pasar bringharjo merupakan pasar yang paling bagus di jogjakarta menurut saya."
+        </div>
+      </div>
+
+      <p><strong>Proses Penyuntingan:</strong></p>
+
+      <table>
+        <thead><tr><th>Aspek</th><th>Kesalahan/Kekurangan</th><th>Perbaikan</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Huruf Kapital</strong></td><td>"pasar bringharjo", "jogjakarta" ditulis huruf kecil</td><td>"Pasar Bringharjo", "Yogyakarta"</td></tr>
+          <tr><td><strong>Ejaan</strong></td><td>"di jual" (seharusnya serangkai), "jogjakarta" (bentuk tidak baku)</td><td>"dijual", "Yogyakarta"</td></tr>
+          <tr><td><strong>Kata Berulang</strong></td><td>"sangat suka sekali" (redundan), "ramah-ramah dan baik-baik"</td><td>"sangat suka" atau "suka sekali", "ramah dan baik"</td></tr>
+          <tr><td><strong>Kalimat Efektif</strong></td><td>"dan lain-lain" tidak informatif</td><td>Sebutkan contoh konkret atau hapus</td></tr>
+          <tr><td><strong>Isi</strong></td><td>Deskripsi terlalu umum, kurang detail panjaindra</td><td>Tambahkan detail spesifik (warna, aroma, suara)</td></tr>
+          <tr><td><strong>Struktur</strong></td><td>Tidak ada simpulan yang kuat</td><td>Perkuat paragraf penutup dengan kesan yang lebih mendalam</td></tr>
+        </tbody>
+      </table>
+
+      <div class="example-box">
+        <h4>📝 Teks Hasil Suntingan</h4>
+        <div class="teks">
+          "Pasar Bringharjo adalah pasar tradisional tertua yang terletak di Kota Yogyakarta. Pasar ini selalu ramai pengunjung dan menawarkan berbagai barang, mulai dari kain batik, bunga segar, hingga rempah-rempah. Para pedagangnya ramah dan suka membantu pembeli. Saya suka berkunjung ke pasar ini karena suasananya hidup dan penuh warna. Deretan kios batik memamerkan motif parang dan kawung yang memukau, sementara aroma melati dan kenanga menyapa setiap pengunjung. Bagi saya, Pasar Bringharjo bukan sekadar tempat berbelanja, melainkan juga jantung kebudayaan Yogyakarta yang terus berdenyut."
+        </div>
+      </div>
+
+      <div class="case-box">
+        <h4>💡 Analisis Perbaikan</h4>
+        <div class="hasil">
+          Teks hasil suntingan lebih baik karena: (1) huruf kapital dan ejaan sudah sesuai EYD, (2) kalimat lebih efektif dan hemat kata, (3) deskripsi lebih konkret dengan detail panjaindra (visual: "motif parang dan kawung", olfaktori: "aroma melati dan kenanga"), (4) struktur lebih padu dengan simpulan yang bermakna ("jantung kebudayaan Yogyakarta yang terus berdenyut").
+        </div>
+      </div>
+
+      <h2>4.8 Checklist Penyuntingan Teks Deskripsi</h2>
+      <p>Untuk memudahkan siswa dalam menyunting, berikut <strong>checklist</strong> yang dapat digunakan sebagai panduan:</p>
+
+      <table>
+        <thead><tr><th>Aspek</th><th>Pertanyaan Periksa</th><th>✓</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="4"><strong>Isi</strong></td><td>Apakah objek dideskripsikan dengan jelas?</td><td></td></tr>
+          <tr><td>Apakah detailnya cukup untuk membayangkan objek?</td><td></td></tr>
+          <tr><td>Apakah informasinya akurat?</td><td></td></tr>
+          <tr><td>Apakah ada detail panjaindra?</td><td></td></tr>
+          <tr><td rowspan="3"><strong>Organisasi</strong></td><td>Apakah ada identifikasi, deskripsi bagian, dan simpulan?</td><td></td></tr>
+          <tr><td>Apakah paragraf-padanya padu dan runtut?</td><td></td></tr>
+          <tr><td>Apakah ada transisi yang jelas antarkalimat?</td><td></td></tr>
+          <tr><td rowspan="4"><strong>Kebahasaan</strong></td><td>Apakah kata sifat yang digunakan variatif dan tepat?</td><td></td></tr>
+          <tr><td>Apakah ada majas yang memperindah?</td><td></td></tr>
+          <tr><td>Apakah kalimatnya efektif (tidak boros, tidak ambigu)?</td><td></td></tr>
+          <tr><td>Apakah diksinya sesuai dengan konteks?</td><td></td></tr>
+          <tr><td rowspan="4"><strong>Mekanik</strong></td><td>Apakah huruf kapital digunakan dengan benar?</td><td></td></tr>
+          <tr><td>Apakah ejaan sesuai EYD?</td><td></td></tr>
+          <tr><td>Apakah tanda baca tepat?</td><td></td></tr>
+          <tr><td>Apakah penulisan kata (di/ke, imbuhan) benar?</td><td></td></tr>
+        </tbody>
+      </table>
+
+      <h2>4.9 Kesalahan Umum dalam Teks Deskripsi Siswa</h2>
+      <p>Berdasarkan pengalaman mengajar, berikut kesalahan umum yang sering ditemukan dalam teks deskripsi siswa SMP:</p>
+
+      <table>
+        <thead><tr><th>Jenis Kesalahan</th><th>Contoh</th><th>Perbaikan</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Deskripsi terlalu umum</strong></td><td>"Sekolahku bagus dan besar."</td><td>"Sekolahku memiliki gedung tiga lantai berwarna putih dengan halaman luas ditumbuhi pohon trembesi yang rindang."</td></tr>
+          <tr><td><strong>Pengulangan kata</strong></td><td>"Pantai itu indah. Pantai itu juga bersih. Pantai itu sangat ramai."</td><td>"Pantai itu indah, bersih, dan ramai."</td></tr>
+          <tr><td><strong>Kurang panjaindra</strong></td><td>"Bunganya berwarna merah."</td><td>"Bunganya berwarna merah menyala dengan aroma harum yang semerbak."</td></tr>
+          <tr><td><strong>Kalimat tidak efektif</strong></td><td>"Para siswa-siswa semuanya sedang belajar."</td><td>"Para siswa sedang belajar."</td></tr>
+          <tr><td><strong>Ejaan salah</strong></td><td>"di sekolah, kepasar, aktifitas"</td><td>"di sekolah, ke pasar, aktivitas"</td></tr>
+          <tr><td><strong>Tanda baca salah</strong></td><td>"Saya suka makan nasi goreng sate dan bakso"</td><td>"Saya suka makan nasi goreng, sate, dan bakso."</td></tr>
+          <tr><td><strong>Tidak ada simpulan</strong></td><td>Teks berhenti tiba-tiba tanpa kesan</td><td>Tambahkan paragraf penutup berisi kesan pribadi</td></tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <h4>⚠️ Hati-hati dengan Kesalahan Ini!</h4>
+        <ul>
+          <li><strong>"di" sebagai kata depan</strong> ditulis terpisah: <em>di sekolah, di rumah, di pasar</em></li>
+          <li><strong>"di-" sebagai imbuhan</strong> ditulis serangkai: <em>dimakan, ditulis, dijual</em></li>
+          <li><strong>"ke" sebagai kata depan</strong> ditulis terpisah: <em>ke sekolah, ke pasar</em></li>
+          <li><strong>"ke-" sebagai imbuhan</strong> ditulis serangkai: <em>kecil, kedua, keluar</em></li>
+          <li><strong>"pun" sebagai partikel</strong> ditulis terpisah: <em>apa pun, siapa pun, meskipun</em> (kecuali: adapun, bagaimanapun, biarpun, dll.)</li>
+        </ul>
+      </div>
+
+      <h2>4.10 Manfaat Keterampilan Menyunting</h2>
+      <p>Keterampilan menyunting tidak hanya berguna untuk pelajaran Bahasa Indonesia, tetapi juga untuk kehidupan sehari-hari dan masa depan:</p>
+
+      <table>
+        <thead><tr><th>Konteks</th><th>Manfaat</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Di Sekolah</strong></td><td>Meningkatkan kualitas tugas, esai, dan karya tulis; mendapat nilai lebih baik</td></tr>
+          <tr><td><strong>Di Media Sosial</strong></td><td>Menulis caption, status, atau konten yang rapi dan profesional</td></tr>
+          <tr><td><strong>Di Pekerjaan</strong></td><td>Menyusun email, laporan, proposal, dan dokumen resmi dengan baik</td></tr>
+          <tr><td><strong>Di Dunia Digital</strong></td><td>Membuat konten blog, artikel, atau naskah video yang berkualitas</td></tr>
+          <tr><td><strong>Dalam Kehidupan</strong></td><td>Berkomunikasi lebih jelas, menghindari kesalahpahaman</td></tr>
+        </tbody>
+      </table>
+
+      <div class="reflect-box">
+        <h4>💭 Refleksi untuk Siswa</h4>
+        <p>Coba buka kembali tulisan atau esai yang pernah kamu buat. Baca ulang dengan "mata penyunting" — temukan minimal 3 kesalahan ejaan, 2 kalimat tidak efektif, dan 1 bagian yang bisa diperbaiki isinya. Tuliskan hasil temuanmu di buku catatan. Latihan ini akan melatih kepekaanmu terhadap kualitas tulisan!</p>
+      </div>
+
+      <h2>Kesimpulan</h2>
+      <p>Menyunting teks deskripsi adalah keterampilan penting yang harus dikuasai setiap penulis. Menyunting berbeda dengan merevisi dan mengoreksi — menyunting mencakup perbaikan menyeluruh dari aspek isi, organisasi, kebahasaan, dan mekanik. Proses menyunting yang baik dilakukan secara sistematis: mulai dari isi, organisasi, kebahasaan, hingga ejaan dan tanda baca.</p>
+      <p>Dengan menguasai keterampilan menyunting, siswa tidak hanya mampu memperbaiki tulisan sendiri, tetapi juga mampu menilai kualitas tulisan orang lain. Keterampilan ini akan terus berguna sepanjang hayat, baik di sekolah, di dunia kerja, maupun dalam kehidupan sehari-hari di era digital. Ingatlah: <em>tidak ada tulisan bagus yang lahir sempurna — tulisan yang baik adalah hasil dari proses menulis dan menyunting yang berulang-ulang.</em></p>
+
+      <div class="ref-list">
+        <h4>📚 Daftar Pustaka</h4>
+        <ol>
+          <li>Akhadiah, S., Maidar G. Arsjad, & Sakura H. Ridwan. (1992). <em>Pembinaan Kemampuan Menulis Bahasa Indonesia</em>. Jakarta: Erlangga.</li>
+          <li>Alwi, Hasan, dkk. (2010). <em>Tata Bahasa Baku Bahasa Indonesia</em> (Edisi 3). Jakarta: Balai Pustaka.</li>
+          <li>Keraf, Gorys. (2007). <em>Diksi dan Gaya Bahasa</em>. Jakarta: Gramedia Pustaka Utama.</li>
+          <li>Kemdikbud. (2022). <em>Ejaan Bahasa Indonesia yang Disempurnakan (EYD Edisi V)</em>. Jakarta: Badan Pengembangan dan Pembinaan Bahasa.</li>
+          <li>Kemdikbud. (2017). <em>Buku Siswa Bahasa Indonesia SMP/MTs Kelas VII</em>. Jakarta: Pusat Kurikulum dan Perbukuan.</li>
+          <li>Tarigan, Henry Guntur. (2013). <em>Menulis sebagai Suatu Keterampilan Berbahasa</em>. Bandung: Angkasa.</li>
+          <li>Rahmanto, B. (2014). <em>Metode Pengajaran Bahasa dan Sastra</em>. Yogyakarta: Kanisius.</li>
+        </ol>
+      </div>
+
+      <div class="nav-bab">
+        <a href="3.html" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">← Pertemuan 3</a>
+        <a href="index.html#toc" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">📑 Daftar Isi</a>
+        <a href="#ujian" class="btn btn-accent">✍️ Uji Formatif</a>
+        <a href="5.html" class="btn btn-primary">Pertemuan 5: Menyajikan Teks Deskripsi →</a>
+      </div>
+
+    </div>
+
+    <!-- ============================================================
+         UJI FORMATIF PERTEMUAN 4
+         Menyunting Teks Deskripsi
+    ============================================================ -->
+    <div class="ujian" id="ujian">
+      <h2>📋 Uji Formatif Pertemuan 4</h2>
+      <p class="sub">Menyunting Teks Deskripsi • 10 Soal Pilihan Ganda + 5 Essay • Waktu: 60 menit</p>
+
+      <form id="formUjian" onsubmit="return kirimHasil(event)">
+
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px">📋 Data Peserta Ujian</h3>
+
+        <div class="form-grid">
+          <div>
+            <label>Nama Lengkap <span style="color:red">*</span></label>
+            <input type="text" name="Nama_Lengkap" id="nama" required>
+          </div>
+          <div>
+            <label>NIS (Nomor Induk Siswa) <span style="color:red">*</span></label>
+            <input type="text" name="NIS" id="nis" required>
+          </div>
+          <div>
+            <label>Kelas <span style="color:red">*</span></label>
+            <select name="Kelas" id="kelas" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option>VII-A</option><option>VII-B</option><option>VII-C</option>
+              <option>VII-D</option><option>VII-E</option><option>VII-F</option>
+            </select>
+          </div>
+          <div>
+            <label>Tanggal Ujian <span style="color:red">*</span></label>
+            <input type="date" name="Tanggal_Ujian" id="tanggal" required>
+          </div>
+          <div>
+            <label>Nama Sekolah</label>
+            <input type="text" name="Sekolah" value="SMP IT ABI Center">
+          </div>
+          <div>
+            <label>Nama Guru Pengampu</label>
+            <input type="text" name="Guru" value="Halimah Tussa'diyah, S.Pd., Gr.">
+          </div>
+          <div>
+            <label>Email (opsional)</label>
+            <input type="email" name="Email" placeholder="untuk menerima hasil">
+          </div>
+          <div>
+            <label>No. WhatsApp Orang Tua (opsional)</label>
+            <input type="text" name="WhatsApp" placeholder="08xxxxxxxxxx">
+          </div>
+        </div>
+
+        <!-- BAGIAN A: PILIHAN GANDA -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">📝 Bagian A — Pilihan Ganda (10 soal × 10 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Pilih satu jawaban yang paling tepat!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Menyunting teks adalah kegiatan...</div>
+          <label class="opsi"><input type="radio" name="PG1" value="A"> A. Menilai dan memperbaiki teks dari aspek isi, organisasi, kebahasaan, dan mekanik</label>
+          <label class="opsi"><input type="radio" name="PG1" value="B"> B. Menulis teks baru dari awal</label>
+          <label class="opsi"><input type="radio" name="PG1" value="C"> C. Menghafal teks yang sudah ada</label>
+          <label class="opsi"><input type="radio" name="PG1" value="D"> D. Menerjemahkan teks ke bahasa lain</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Perbedaan utama antara <strong>menyunting</strong> dan <strong>merevisi</strong> adalah...</div>
+          <label class="opsi"><input type="radio" name="PG2" value="A"> A. Menyunting hanya memperbaiki ejaan, merevisi memperbaiki isi</label>
+          <label class="opsi"><input type="radio" name="PG2" value="B"> B. Menyunting memperbaiki semua aspek teks, merevisi mengubah isi/struktur secara mendasar</label>
+          <label class="opsi"><input type="radio" name="PG2" value="C"> C. Tidak ada perbedaan</label>
+          <label class="opsi"><input type="radio" name="PG2" value="D"> D. Merevisi dilakukan setelah menyunting</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Penulisan yang benar menurut EYD adalah...</div>
+          <label class="opsi"><input type="radio" name="PG3" value="A"> A. "di sekolah" dan "dimakan"</label>
+          <label class="opsi"><input type="radio" name="PG3" value="B"> B. "disekolah" dan "di makan"</label>
+          <label class="opsi"><input type="radio" name="PG3" value="C"> C. "di sekolah" dan "di makan"</label>
+          <label class="opsi"><input type="radio" name="PG3" value="D"> D. "disekolah" dan "dimakan"</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Huruf kapital yang benar terdapat pada kalimat...</div>
+          <label class="opsi"><input type="radio" name="PG4" value="A"> A. "pasar bringharjo terletak di yogyakarta."</label>
+          <label class="opsi"><input type="radio" name="PG4" value="B"> B. "Pasar Bringharjo terletak di Yogyakarta."</label>
+          <label class="opsi"><input type="radio" name="PG4" value="C"> C. "Pasar bringharjo terletak di yogyakarta."</label>
+          <label class="opsi"><input type="radio" name="PG4" value="D"> D. "pasar Bringharjo terletak di Yogyakarta."</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Kalimat yang <strong>efektif</strong> adalah...</div>
+          <label class="opsi"><input type="radio" name="PG5" value="A"> A. "Para siswa-siswa semuanya sedang belajar di dalam kelas."</label>
+          <label class="opsi"><input type="radio" name="PG5" value="B"> B. "Para siswa sedang belajar di kelas."</label>
+          <label class="opsi"><input type="radio" name="PG5" value="C"> C. "Siswa-siswa semuanya semua belajar di dalam kelas."</label>
+          <label class="opsi"><input type="radio" name="PG5" value="D"> D. "Semua para siswa-siswa sedang belajar."</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">6.</div>
+          <div class="pertanyaan">Langkah <strong>pertama</strong> dalam menyunting teks deskripsi adalah...</div>
+          <label class="opsi"><input type="radio" name="PG6" value="A"> A. Memperbaiki ejaan dan tanda baca</label>
+          <label class="opsi"><input type="radio" name="PG6" value="B"> B. Mengganti kata-kata sulit</label>
+          <label class="opsi"><input type="radio" name="PG6" value="C"> C. Membaca teks secara keseluruhan untuk memahami maksud penulis</label>
+          <label class="opsi"><input type="radio" name="PG6" value="D"> D. Langsung memperbaiki paragraf pertama</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">7.</div>
+          <div class="pertanyaan">Bentuk kata yang <strong>baku</strong> menurut KBBI adalah...</div>
+          <label class="opsi"><input type="radio" name="PG7" value="A"> A. analisa, praktek, aktifitas</label>
+          <label class="opsi"><input type="radio" name="PG7" value="B"> B. analisis, praktik, aktivitas</label>
+          <label class="opsi"><input type="radio" name="PG7" value="C"> C. analisa, praktik, aktifitas</label>
+          <label class="opsi"><input type="radio" name="PG7" value="D"> D. analisis, praktek, aktivitas</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">8.</div>
+          <div class="pertanyaan">Tanda baca yang tepat untuk kalimat "Pantai itu memiliki tiga daya tarik ___ pasir putih, air jernih, dan sunset yang indah" adalah...</div>
+          <label class="opsi"><input type="radio" name="PG8" value="A"> A. koma (,)</label>
+          <label class="opsi"><input type="radio" name="PG8" value="B"> B. titik koma (;)</label>
+          <label class="opsi"><input type="radio" name="PG8" value="C"> C. tanda hubung (-)</label>
+          <label class="opsi"><input type="radio" name="PG8" value="D"> D. titik dua (:)</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">9.</div>
+          <div class="pertanyaan">Aspek penyuntingan yang berfokus pada pilihan kata, kalimat, dan gaya bahasa disebut aspek...</div>
+          <label class="opsi"><input type="radio" name="PG9" value="A"> A. Isi</label>
+          <label class="opsi"><input type="radio" name="PG9" value="B"> B. Organisasi</label>
+          <label class="opsi"><input type="radio" name="PG9" value="C"> C. Mekanik</label>
+          <label class="opsi"><input type="radio" name="PG9" value="D"> D. Kebahasaan</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">10.</div>
+          <div class="pertanyaan">Tujuan utama menyunting teks deskripsi adalah...</div>
+          <label class="opsi"><input type="radio" name="PG10" value="A"> A. Membuat teks menjadi lebih panjang</label>
+          <label class="opsi"><input type="radio" name="PG10" value="B"> B. Menyempurnakan teks agar lebih jelas, tepat, dan sesuai kaidah</label>
+          <label class="opsi"><input type="radio" name="PG10" value="C"> C. Mengubah isi teks secara total</label>
+          <label class="opsi"><input type="radio" name="PG10" value="D"> D. Menghapus semua kata sifat</label>
+        </div>
+
+        <!-- BAGIAN B: ESSAY -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">✍️ Bagian B — Essay (5 soal × 20 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Jawab dengan kalimat lengkap dan jelas!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Jelaskan perbedaan antara <strong>menyunting</strong>, <strong>merevisi</strong>, dan <strong>mengoreksi</strong>! Berikan masing-masing satu contoh konkret dalam konteks teks deskripsi!</div>
+          <textarea name="Essay_1" id="essay1" rows="4" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Sebutkan dan jelaskan <strong>4 aspek</strong> yang disunting dalam teks deskripsi! Mengapa keempat aspek tersebut penting?</div>
+          <textarea name="Essay_2" id="essay2" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Tuliskan <strong>5 kaidah huruf kapital</strong> yang sering dilanggar dalam teks deskripsi, dan berikan masing-masing contoh kalimat yang benar dan salah!</div>
+          <textarea name="Essay_3" id="essay3" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Suntinglah teks berikut dari semua aspek (isi, organisasi, kebahasaan, mekanik)! Tuliskan <strong>teks asli</strong>, <strong>daftar kesalahan</strong>, dan <strong>teks hasil suntingan</strong>!<br><em>"gunung merapi adalah gunung yang sangat indah dan sangat tinggi. gunung ini terletak di jawa tengah. banyak sekali wisatawan-wisatawan yang berkunjung ke gunung ini setiap hari. saya sangat suka sekali dengan gunung merapi karena pemandangannya sangat luar biasa."</em></div>
+          <textarea name="Essay_4" id="essay4" rows="7" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Buatlah <strong>checklist penyuntingan</strong> versi kamu sendiri untuk teks deskripsi! Minimal 10 poin yang mencakup keempat aspek (isi, organisasi, kebahasaan, mekanik). Jelaskan mengapa setiap poin penting!</div>
+          <textarea name="Essay_5" id="essay5" rows="6" required></textarea>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="btn-group">
+          <button type="submit" class="btn btn-green">✉️ KIRIM HASIL & LIHAT SKOR</button>
+          <button type="button" class="btn btn-info" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-primary" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-danger" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <!-- HASIL -->
+        <div class="hasil-box" id="hasilBox">
+          <h3>📊 Hasil Uji Formatif</h3>
+          <div class="skor-display">
+            <div class="skor-item">
+              <div class="angka" id="skorPG">0</div>
+              <div class="label">Bagian A (Pilihan Ganda) / 100</div>
+            </div>
+            <div class="skor-item">
+              <div class="angka" id="skorEssay">0</div>
+              <div class="label">Bagian B (Essay) / 100</div>
+            </div>
+          </div>
+          <div class="skor-total">
+            <div class="angka" id="skorTotal">0</div>
+            <div class="label">SKOR RATA-RATA AKHIR</div>
+          </div>
+          <div class="feedback" id="feedback"></div>
+          <p style="margin-top:14px;font-size:.88rem;color:var(--muted)">📧 Hasil telah dikirim ke guru (diyahdydy30@gmail.com). Essay akan dinilai manual oleh guru.</p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <p>📧 <a href="mailto:diyahdydy30@gmail.com">diyahdydy30@gmail.com</a> | <a href="index.html">Kembali ke Beranda</a></p>
+    <p style="font-style:italic;color:#cbd5e1;margin-top:12px">"Tulisan yang baik bukan lahir dari bakat, tetapi dari keberanian untuk menulis dan kesabaran untuk menyunting."</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   KUNCI JAWABAN PILIHAN GANDA
+============================================================ */
+const kunciPG = {
+  PG1:'A', PG2:'B', PG3:'A', PG4:'B', PG5:'B',
+  PG6:'C', PG7:'B', PG8:'D', PG9:'D', PG10:'B'
+};
+
+/* ============================================================
+   FUNGSI KIRIM HASIL
+============================================================ */
+function kirimHasil(e){
+  e.preventDefault();
+
+  const nama = document.getElementById('nama').value.trim();
+  const nis  = document.getElementById('nis').value.trim();
+  const kelas= document.getElementById('kelas').value;
+  const tanggal = document.getElementById('tanggal').value;
+  if(!nama || !nis || !kelas || !tanggal){
+    alert('⚠️ Mohon lengkapi data peserta (Nama, NIS, Kelas, Tanggal)!');
+    return false;
+  }
+
+  let benar = 0;
+  for(let i=1;i<=10;i++){
+    const jawaban = document.querySelector(`input[name="PG${i}"]:checked`);
+    if(jawaban && jawaban.value === kunciPG[`PG${i}`]) benar++;
+  }
+  const skorPG = benar * 10;
+
+  for(let i=1;i<=5;i++){
+    const essay = document.getElementById(`essay${i}`).value.trim();
+    if(essay.length < 20){
+      alert(`⚠️ Essay nomor ${i} terlalu singkat (minimal 20 karakter). Mohon jawab dengan lengkap!`);
+      document.getElementById(`essay${i}`).focus();
+      return false;
+    }
+  }
+
+  document.getElementById('skorPG').textContent = skorPG;
+  document.getElementById('skorEssay').textContent = '— (dinilai guru)';
+  document.getElementById('skorTotal').textContent = skorPG;
+
+  const fb = document.getElementById('feedback');
+  if(skorPG >= 80){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `🌟 <strong>Luar Biasa!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Keterampilan menyuntingmu sangat baik!`;
+  } else if(skorPG >= 60){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `👍 <strong>Baik!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Baca kembali materi bagian yang belum dikuasai.`;
+  } else {
+    fb.className = 'feedback belum';
+    fb.innerHTML = `📚 <strong>Perlu Belajar Lagi.</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Silakan baca ulang materi Pertemuan 4 dan coba lagi.`;
+  }
+  document.getElementById('hasilBox').style.display = 'block';
+  document.getElementById('hasilBox').scrollIntoView({behavior:'smooth'});
+
+  const formData = new FormData();
+  formData.append('_subject', `Uji Formatif Pertemuan 4 - ${nama} (${kelas}) - Skor PG: ${skorPG}/100`);
+  formData.append('_template', 'table');
+  formData.append('_captcha', 'false');
+  formData.append('Pertemuan', '4 - Menyunting Teks Deskripsi');
+  formData.append('Nama_Lengkap', nama);
+  formData.append('NIS', nis);
+  formData.append('Kelas', kelas);
+  formData.append('Tanggal_Ujian', tanggal);
+  formData.append('Sekolah', document.querySelector('[name="Sekolah"]').value);
+  formData.append('Guru', document.querySelector('[name="Guru"]').value);
+  formData.append('Email_Peserta', document.querySelector('[name="Email"]').value || '-');
+  formData.append('WhatsApp', document.querySelector('[name="WhatsApp"]').value || '-');
+  formData.append('Skor_PG', `${skorPG}/100 (${benar} benar dari 10)`);
+
+  for(let i=1;i<=10;i++){
+    const j = document.querySelector(`input[name="PG${i}"]:checked`);
+    formData.append(`PG_${i}_Jawaban`, j ? j.value : 'Tidak dijawab');
+    formData.append(`PG_${i}_Kunci`, kunciPG[`PG${i}`]);
+    formData.append(`PG_${i}_Status`, (j && j.value === kunciPG[`PG${i}`]) ? '✅ Benar' : '❌ Salah');
+  }
+
+  for(let i=1;i<=5;i++){
+    formData.append(`Essay_${i}`, document.getElementById(`essay${i}`).value);
+  }
+
+  fetch('https://formsubmit.co/ajax/diyahdydy30@gmail.com', {
+    method:'POST',
+    body: formData
+  })
+  .then(r => r.json())
+  .then(data => {
+    if(data.success){
+      alert('✅ Hasil ujian berhasil dikirim ke guru!\n\nSkor PG kamu: ' + skorPG + '/100\n\nEssay akan dinilai manual oleh Bu Halimah.');
+    } else {
+      alert('⚠️ Gagal mengirim otomatis. Hasil tetap tercatat di halaman ini. Screenshot dan kirim ke guru via WhatsApp.');
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    alert('⚠️ Koneksi bermasalah. Screenshot hasil di atas dan kirim ke guru.');
+  });
+
+  return false;
+}
+
+function unduhPDF(){
+  alert('📥 Tips: Tekan Ctrl+P (atau Cmd+P di Mac), lalu pilih "Save as PDF" untuk menyimpan halaman ini sebagai PDF lengkap.');
+  window.print();
+}
+
+function unduhSkor(){
+  const nama = document.getElementById('nama').value || 'Peserta';
+  const kelas= document.getElementById('kelas').value || '-';
+  const skor = document.getElementById('skorTotal').textContent;
+  const konten =
+`HASIL UJI FORMATIF - PERTEMUAN 4
+Bahasa Indonesia Kelas 7
+Menyunting Teks Deskripsi
+=====================================
+Nama    : ${nama}
+Kelas   : ${kelas}
+Tanggal : ${new Date().toLocaleDateString('id-ID')}
+-------------------------------------
+Skor Pilihan Ganda : ${document.getElementById('skorPG').textContent}/100
+Skor Essay         : dinilai guru
+SKOR AKHIR         : ${skor}/100
+=====================================
+Dikirim otomatis via formSubmit.co
+Guru: Halimah Tussa'diyah, S.Pd., Gr.`;
+
+  const blob = new Blob([konten], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Skor_Ujian_Pertemuan4_${nama.replace(/\s+/g,'_')}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function mulaiUlang(){
+  if(confirm('🔄 Yakin ingin memulai ulang ujian? Semua jawaban akan dihapus.')){
+    document.getElementById('formUjian').reset();
+    document.getElementById('hasilBox').style.display = 'none';
+    window.scrollTo({top: document.getElementById('ujian').offsetTop - 80, behavior:'smooth'});
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  const tgl = document.getElementById('tanggal');
+  if(tgl) tgl.value = new Date().toISOString().split('T')[0];
+});
+</script>
+
+</body>
+</html>

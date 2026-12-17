@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 2: Menganalisis Unsur Kebahasaan Teks Deskripsi - Bahasa Indonesia Kelas 7</title>
+<style>
+  :root{
+    --primary:#0f766e; --primary-dark:#134e4a; --accent:#f59e0b;
+    --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+    --success:#16a34a; --danger:#dc2626; --info:#0284c7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  nav{position:sticky;top:0;z-index:100;background:var(--primary-dark);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  nav .container{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .logo{color:#fff;font-weight:700}
+  .nav-links{display:flex;gap:20px;flex-wrap:wrap}
+  .nav-links a{color:#d1fae5;font-size:.92rem;font-weight:600}
+  .nav-links a:hover{color:var(--accent);text-decoration:none}
+
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+  .hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 55%,#0d9488);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:6px 18px;border-radius:30px;font-size:.82rem;letter-spacing:1px;margin-bottom:18px}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.25;margin-bottom:12px}
+  .hero .subtitle{font-size:clamp(1rem,2.3vw,1.2rem);color:#a7f3d0;max-width:780px;margin:0 auto 14px}
+  .hero .author-line{font-size:.95rem;color:#fde68a;margin-bottom:26px}
+  .btn{display:inline-block;padding:12px 26px;border-radius:8px;font-weight:700;margin:5px;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-accent{background:var(--accent);color:#1e293b}
+  .btn-accent:hover{background:#fbbf24;transform:translateY(-2px);text-decoration:none}
+  .btn-outline{border:2px solid #fff;color:#fff;background:transparent}
+  .btn-outline:hover{background:#fff;color:var(--primary-dark);text-decoration:none}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);text-decoration:none}
+  .btn-green{background:var(--success);color:#fff}
+  .btn-green:hover{background:#15803d;transform:translateY(-2px);text-decoration:none}
+  .btn-info{background:var(--info);color:#fff}
+  .btn-info:hover{background:#0369a1;transform:translateY(-2px);text-decoration:none}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-danger:hover{background:#b91c1c;transform:translateY(-2px);text-decoration:none}
+
+  section{padding:55px 0}
+  .alt{background:#fff}
+  .section-title{text-align:center;font-size:1.7rem;color:var(--primary-dark);margin-bottom:8px}
+  .section-sub{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 40px}
+
+  .content{background:#fff;border-radius:14px;box-shadow:0 5px 16px rgba(0,0,0,.07);padding:36px;margin-bottom:30px}
+  .content h2{color:var(--primary-dark);font-size:1.5rem;margin:30px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--accent)}
+  .content h2:first-child{margin-top:0}
+  .content h3{color:var(--primary);font-size:1.18rem;margin:22px 0 10px}
+  .content p{margin-bottom:14px;color:#334155;text-align:justify}
+  .content ul, .content ol{margin:10px 0 16px 28px;color:#334155}
+  .content li{margin-bottom:6px}
+
+  .lead{font-size:1.08rem;color:#475569;font-style:italic;border-left:4px solid var(--accent);padding:14px 20px;background:#fffbeb;border-radius:8px;margin:20px 0}
+
+  .concept-box{background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border-left:5px solid var(--primary);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .concept-box h4{color:var(--primary-dark);margin-bottom:10px;font-size:1.1rem}
+  .concept-box ul{margin:8px 0 0 22px}
+
+  .video-box{background:#1e293b;color:#fff;padding:30px;border-radius:12px;text-align:center;margin:26px 0}
+  .video-box .play{font-size:3rem;margin-bottom:10px}
+  .video-box p{color:#cbd5e1;margin-bottom:6px}
+  .video-box small{color:#94a3b8}
+
+  .case-box{background:#fef3c7;border-left:5px solid var(--accent);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .case-box h4{color:#92400e;margin-bottom:10px}
+  .case-box .hasil{background:#fff;border-radius:8px;padding:12px 16px;margin-top:12px;font-weight:600;color:var(--primary-dark)}
+
+  .tip-box{background:#dcfce7;border-left:5px solid var(--success);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .tip-box h4{color:#166534;margin-bottom:10px}
+
+  .warn-box{background:#fee2e2;border-left:5px solid var(--danger);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .warn-box h4{color:#991b1b;margin-bottom:10px}
+
+  .reflect-box{background:#ede9fe;border-left:5px solid #7c3aed;padding:22px 26px;border-radius:10px;margin:22px 0}
+  .reflect-box h4{color:#5b21b6;margin-bottom:10px}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+  table th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left;font-size:.92rem}
+  table td{padding:11px 14px;border-bottom:1px solid #e2e8f0;font-size:.93rem;vertical-align:top}
+  table tr:last-child td{border-bottom:none}
+  table tr:nth-child(even){background:#f8fafc}
+
+  .example-box{background:#f0f9ff;border:2px dashed var(--info);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .example-box h4{color:var(--info);margin-bottom:10px}
+  .example-box .teks{background:#fff;padding:16px 20px;border-radius:8px;font-style:italic;color:#334155;margin:12px 0;border-left:3px solid var(--info)}
+
+  .ref-list{background:#f8fafc;padding:20px 26px;border-radius:10px;margin:20px 0}
+  .ref-list ol{margin:0 0 0 22px}
+  .ref-list li{margin-bottom:8px;color:#475569;font-size:.92rem}
+
+  .nav-bab{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:30px 0}
+  .nav-bab a{flex:1;min-width:200px;text-align:center}
+
+  /* ===== UJI FORMATIF ===== */
+  .ujian{background:linear-gradient(135deg,#f0fdfa,#fff);border:2px solid var(--primary);border-radius:16px;padding:36px;margin-top:40px}
+  .ujian h2{color:var(--primary-dark);text-align:center;margin-bottom:6px}
+  .ujian .sub{text-align:center;color:var(--muted);margin-bottom:26px}
+  .ujian label{display:block;font-weight:600;margin:14px 0 6px;color:var(--primary-dark);font-size:.95rem}
+  .ujian input[type="text"],
+  .ujian input[type="date"],
+  .ujian input[type="email"],
+  .ujian select,
+  .ujian textarea{width:100%;padding:11px 14px;border:2px solid #cbd5e1;border-radius:8px;font-size:.95rem;font-family:inherit;transition:.2s}
+  .ujian input:focus, .ujian select:focus, .ujian textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+  .ujian textarea{resize:vertical;min-height:90px}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+
+  .soal{background:#fff;border-radius:10px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .soal .nomor{font-weight:700;color:var(--primary);margin-bottom:8px}
+  .soal .pertanyaan{margin-bottom:12px;color:#334155}
+  .soal label.opsi{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;transition:.2s;margin-bottom:4px}
+  .soal label.opsi:hover{background:#f0fdfa}
+  .soal input[type="radio"]{margin-top:4px;accent-color:var(--primary)}
+
+  .hasil-box{background:#fff;border:3px solid var(--primary);border-radius:12px;padding:26px;margin:26px 0;display:none}
+  .hasil-box h3{color:var(--primary-dark);margin-bottom:14px;text-align:center}
+  .skor-display{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .skor-item{background:#f0fdfa;padding:18px;border-radius:10px;text-align:center}
+  .skor-item .angka{font-size:2rem;font-weight:700;color:var(--primary)}
+  .skor-item .label{font-size:.88rem;color:var(--muted)}
+  .skor-total{background:var(--primary);color:#fff;padding:18px;border-radius:10px;text-align:center}
+  .skor-total .angka{font-size:2.4rem;font-weight:700}
+  .feedback{margin-top:14px;padding:14px;border-radius:8px;font-size:.93rem}
+  .feedback.lulus{background:#dcfce7;color:#166534;border-left:4px solid var(--success)}
+  .feedback.belum{background:#fee2e2;color:#991b1b;border-left:4px solid var(--danger)}
+
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+
+  footer{background:#0f172a;color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem;margin-top:40px}
+  footer a{color:#5eead4}
+
+  @media(max-width:720px){
+    .content{padding:22px}
+    .ujian{padding:22px}
+    .skor-display{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">📘 Bahasa Indonesia Kelas 7</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang Buku</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="badge">BAB 1 • TEKS DESKRIPSI • PERTEMUAN 2</span>
+    <h1>Menganalisis Unsur Kebahasaan Teks Deskripsi</h1>
+    <p class="subtitle">Mengenal kata sifat, kata keterangan, majas, diksi, dan unsur kebahasaan lain yang membuat teks deskripsi hidup, konkret, dan memikat pembaca.</p>
+    <p class="author-line">Oleh: Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <a href="#sub1" class="btn btn-accent">📖 Mulai Membaca</a>
+    <a href="index.html#toc" class="btn btn-outline">📑 Kembali ke Daftar Isi</a>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+
+    <div class="content">
+
+      <h2 id="sub1">Pendahuluan</h2>
+      <p>Di Pertemuan 1, kamu sudah memahami bahwa teks deskripsi adalah teks yang melukiskan objek secara rinci sehingga pembaca seolah-olah mengalaminya sendiri. Namun, <em>bagaimana</em> sebenarnya penulis mencapai efek tersebut? Jawabannya terletak pada <strong>unsur kebahasaan</strong> — pilihan kata, struktur kalimat, dan gaya bahasa yang digunakan.</p>
+      <p>Unsur kebahasaan adalah "bumbu rahasia" yang membuat sebuah teks deskripsi terasa hidup. Tanpa kata sifat yang tepat, tanpa majas yang memikat, tanpa pilihan kata yang cermat, sebuah deskripsi akan terasa datar dan membosankan. Sebaliknya, penguasaan unsur kebahasaan yang baik akan membuat tulisanmu <em>berbicara</em> kepada pembaca.</p>
+      <p>Pada Pertemuan 2 ini, kamu akan mempelajari secara mendalam unsur-unsur kebahasaan yang khas dalam teks deskripsi: <strong>kata sifat (adjektiva), kata keterangan (adverbia), kata benda (nomina), kata kerja (verba), majas/gaya bahasa, ungkapan panjaindra, serta pilihan kata (diksi)</strong>. Di akhir bab, kamu akan mengerjakan Uji Formatif untuk mengukur pemahamanmu.</p>
+
+      <div class="lead">
+        🎯 <strong>Tujuan Pembelajaran:</strong> Setelah mempelajari materi ini, siswa mampu (1) mengidentifikasi jenis-jenis kata yang dominan dalam teks deskripsi, (2) menganalisis fungsi kata sifat dan kata keterangan dalam mendeskripsikan objek, (3) mengenali majas yang sering digunakan dalam teks deskripsi, (4) memahami peran diksi dalam membangun citraan, serta (5) menerapkan unsur kebahasaan tersebut dalam menulis kalimat deskriptif.
+      </div>
+
+      <div class="video-box">
+        <div class="play">🎬</div>
+        <p><strong>Video Pengantar: Unsur Kebahasaan Teks Deskripsi</strong></p>
+        <p>Tonton video ini untuk memahami bagaimana pilihan kata memengaruhi kekuatan sebuah deskripsi.</p>
+        <small>Sumber: YouTube / Kanal Bahasa Indonesia — "Unsur Kebahasaan Teks Deskripsi"</small>
+      </div>
+
+      <div class="concept-box">
+        <h4>🔑 Konsep Kunci</h4>
+        <ul>
+          <li><strong>Unsur Kebahasaan:</strong> Kaidah bahasa (kata, kalimat, gaya bahasa) yang digunakan penulis untuk menyampaikan makna secara efektif.</li>
+          <li><strong>Adjektiva (Kata Sifat):</strong> Kata yang menggambarkan sifat, keadaan, atau ciri suatu benda/orang/tempat.</li>
+          <li><strong>Adverbia (Kata Keterangan):</strong> Kata yang menjelaskan cara, tempat, waktu, atau derajat suatu perbuatan/keadaan.</li>
+          <li><strong>Diksi:</strong> Pilihan kata yang tepat dan selaras untuk mencapai efek tertentu.</li>
+          <li><strong>Majas:</strong> Gaya bahasa yang digunakan untuk menciptakan efek estetis atau makna kiasan.</li>
+        </ul>
+      </div>
+
+      <h2>2.1 Kata Sifat (Adjektiva) dalam Teks Deskripsi</h2>
+      <p><strong>Kata sifat (adjektiva)</strong> adalah kelas kata yang paling dominan dalam teks deskripsi. Menurut <strong>Alwi, dkk. (2010)</strong> dalam <em>Tata Bahasa Baku Bahasa Indonesia</em>, adjektiva adalah kata yang menggambarkan sifat, keadaan, watak, atau ciri suatu nomina (kata benda).</p>
+      <p>Dalam teks deskripsi, kata sifat berfungsi untuk <strong>melukiskan objek secara konkret</strong> sehingga pembaca dapat membayangkan dengan jelas. Tanpa kata sifat, deskripsi akan kehilangan "warna" dan "rasa".</p>
+
+      <h3>2.1.1 Jenis-Jenis Kata Sifat</h3>
+      <table>
+        <thead>
+          <tr><th>Jenis Adjektiva</th><th>Penjelasan</th><th>Contoh dalam Kalimat Deskriptif</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Adjektiva Kualitas</strong></td><td>Menggambarkan mutu atau kualitas objek</td><td>"Bunga mawar itu <em>indah</em> dan <em>wangi</em>."</td></tr>
+          <tr><td><strong>Adjektiva Ukuran</strong></td><td>Menggambarkan dimensi atau ukuran</td><td>"Gunung itu <em>tinggi</em> dan <em>luas</em>."</td></tr>
+          <tr><td><strong>Adjektiva Warna</strong></td><td>Menggambarkan warna objek</td><td>"Langit sore berwarna <em>jingga keemasan</em>."</td></tr>
+          <tr><td><strong>Adjektiva Usia</strong></td><td>Menggambarkan umur atau usia</td><td>"Rumah itu sudah <em>tua</em> dan <em>bersejarah</em>."</td></tr>
+          <tr><td><strong>Adjektiva Bentuk</strong></td><td>Menggambarkan bentuk fisik</td><td>"Batu itu <em>bulat</em> dan <em>licin</em>."</td></tr>
+          <tr><td><strong>Adjektiva Perasaan</strong></td><td>Menggambarkan suasana hati/emosi</td><td>"Hatiku <em>tenang</em> saat berada di sini."</td></tr>
+          <tr><td><strong>Adjektiva Indra</strong></td><td>Berkaitan dengan panjaindra</td><td>"Udara terasa <em>sejuk</em> dan <em>segar</em>."</td></tr>
+        </tbody>
+      </table>
+
+      <div class="case-box">
+        <h4>📖 Perbandingan: Dengan dan Tanpa Kata Sifat</h4>
+        <p><strong>Kalimat Tanpa Kata Sifat:</strong> "Ada rumah di desa. Rumah itu punya halaman. Di halaman ada pohon."</p>
+        <p><strong>Kalimat Dengan Kata Sifat:</strong> "Ada rumah <em>asri</em> di desa <em>yang tenang</em>. Rumah itu punya halaman <em>luas</em> dan <em>hijau</em>. Di halaman ada pohon <em>rambang</em> yang <em>rendang</em>."</p>
+        <div class="hasil">💡 Kata sifat membuat deskripsi menjadi hidup, konkret, dan mudah dibayangkan pembaca. Inilah mengapa adjektiva menjadi "nyawa" teks deskripsi.</div>
+      </div>
+
+      <h2>2.2 Kata Keterangan (Adverbia) dalam Teks Deskripsi</h2>
+      <p><strong>Kata keterangan (adverbia)</strong> adalah kata yang memberikan keterangan tambahan pada verba, adjektiva, atau kalimat secara keseluruhan. Dalam teks deskripsi, adverbia berfungsi untuk <strong>memperjelas cara, tempat, waktu, dan derajat</strong> suatu keadaan.</p>
+
+      <table>
+        <thead>
+          <tr><th>Jenis Adverbia</th><th>Fungsi</th><th>Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Adverbia Cara</strong></td><td>Menjelaskan bagaimana sesuatu terjadi</td><td>"dengan lembut", "pelan-pelan", "tergesa-gesa", "hati-hati"</td></tr>
+          <tr><td><strong>Adverbia Tempat</strong></td><td>Menunjukkan lokasi</td><td>"di sudut ruangan", "di bawah pohon", "di sepanjang jalan"</td></tr>
+          <tr><td><strong>Adverbia Waktu</strong></td><td>Menunjukkan kapan</td><td>"pagi hari", "setiap sore", "ketika matahari terbenam"</td></tr>
+          <tr><td><strong>Adverbia Derajat</strong></td><td>Menunjukkan tingkat/intensitas</td><td>"sangat indah", "terlalu panas", "cukup sejuk", "paling ramai"</td></tr>
+          <tr><td><strong>Adverbia Kepastian</strong></td><td>Menyatakan kepastian</td><td>"pasti", "tentu", "mungkin", "barangkali"</td></tr>
+        </tbody>
+      </table>
+
+      <div class="example-box">
+        <h4>📝 Contoh Analisis Adverbia dalam Teks Deskripsi</h4>
+        <div class="teks">
+          "Ombak <strong>bergulung-gulung</strong> <em>di pantai selatan</em> <em>setiap sore</em>. Angin bertiup <strong>dengan lembut</strong>, membawa aroma asin yang <strong>sangat segar</strong>. Pasir <em>di bawah kaki</em> terasa <strong>hangat</strong> dan <strong>halus</strong>."
+        </div>
+        <p><strong>Analisis:</strong></p>
+        <ul>
+          <li><strong>Adverbia cara:</strong> "dengan lembut"</li>
+          <li><strong>Adverbia tempat:</strong> "di pantai selatan", "di bawah kaki"</li>
+          <li><strong>Adverbia waktu:</strong> "setiap sore"</li>
+          <li><strong>Adverbia derajat:</strong> "sangat segar"</li>
+        </ul>
+      </div>
+
+      <h2>2.3 Kata Benda (Nomina) dan Kata Kerja (Verba)</h2>
+      <p>Meskipun kata sifat dan kata keterangan mendominasi, <strong>kata benda (nomina)</strong> dan <strong>kata kerja (verba)</strong> tetap memiliki peran penting dalam teks deskripsi.</p>
+
+      <table>
+        <thead>
+          <tr><th>Kelas Kata</th><th>Peran dalam Deskripsi</th><th>Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nomina (Kata Benda)</strong></td>
+            <td>Menjadi <em>objek</em> yang dideskripsikan. Bisa berupa nomina konkret (benda fisik) atau nomina abstrak (konsep/perasaan).</td>
+            <td>"pantai", "gunung", "rumah", "keindahan", "ketenangan"</td>
+          </tr>
+          <tr>
+            <td><strong>Verba (Kata Kerja)</strong></td>
+            <td>Menggambarkan <em>aktivitas atau keadaan</em> objek. Dalam deskripsi, verba sering berupa verba statis (keadaan) bukan verba dinamis (aksi).</td>
+            <td>"terletak", "berdiri", "mengalir", "tersenyum", "bersinar"</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2.4 Majas / Gaya Bahasa dalam Teks Deskripsi</h2>
+      <p><strong>Majas</strong> adalah gaya bahasa yang digunakan untuk menciptakan efek estetis, memperkuat makna, atau membuat tulisan lebih hidup. Dalam teks deskripsi, majas membantu pembaca <em>merasakan</em> objek yang dideskripsikan, bukan sekadar membacanya.</p>
+
+      <table>
+        <thead>
+          <tr><th>Jenis Majas</th><th>Penjelasan</th><th>Contoh dalam Deskripsi</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Personifikasi</strong></td>
+            <td>Memberikan sifat manusia pada benda mati</td>
+            <td>"Angin <em>berbisik</em> di telingaku." / "Ombak <em>menari-nari</em> di pantai."</td>
+          </tr>
+          <tr>
+            <td><strong>Metafora</strong></td>
+            <td>Perbandingan langsung tanpa kata "seperti" atau "bagai"</td>
+            <td>"Rambutnya <em>air terjun hitam</em> yang mengalir indah."</td>
+          </tr>
+          <tr>
+            <td><strong>Simile (Perumpamaan)</strong></td>
+            <td>Perbandingan menggunakan kata "seperti", "bagai", "laksana"</td>
+            <td>"Wajahnya <em>berseri seperti bulan purnama</em>."</td>
+          </tr>
+          <tr>
+            <td><strong>Hiperbola</strong></td>
+            <td>Pernyataan berlebihan untuk menekankan efek</td>
+            <td>"Suaranya <em>menggelegar membelah langit</em>."</td>
+          </tr>
+          <tr>
+            <td><strong>Imagery (Citraan)</strong></td>
+            <td>Penggunaan kata yang merangsang panjaindra</td>
+            <td>"Harum melati <em>menyelinap</em> lewat jendela."</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <h4>💡 Tips Menggunakan Majas dalam Deskripsi</h4>
+        <ul>
+          <li>Gunakan <strong>secukupnya</strong> — terlalu banyak majas justru membuat tulisan berlebihan (bombastis).</li>
+          <li>Pilih majas yang <strong>relevan dengan objek</strong> — personifikasi cocok untuk alam, metafora cocok untuk karakter.</li>
+          <li>Hindari majas yang <strong>klise</strong> (sudah terlalu sering dipakai) seperti "wajah secantik bulan".</li>
+          <li>Latih dengan membaca karya sastra — novel, puisi, dan cerpen kaya akan majas yang indah.</li>
+        </ul>
+      </div>
+
+      <h2>2.5 Ungkapan Panjaindra (Imagery)</h2>
+      <p>Salah satu ciri khas teks deskripsi adalah penggunaan <strong>citraan panjaindra</strong> — kata-kata yang merangsang lima indra pembaca. Inilah yang membuat pembaca "merasakan" objek yang dideskripsikan.</p>
+
+      <table>
+        <thead>
+          <tr><th>Indra</th><th>Kata Kunci</th><th>Contoh Kalimat</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Penglihatan (Visual)</strong></td><td>berwarna, bersinar, terang, gelap, merah, hijau</td><td>"Langit <em>berwarna jingga keemasan</em> saat senja."</td></tr>
+          <tr><td><strong>Pendengaran (Auditori)</strong></td><td>bergemuruh, berbisik, merdu, nyaring, senyap</td><td>"Burung-burung <em>berkicau merdu</em> di pagi hari."</td></tr>
+          <tr><td><strong>Penciuman (Olfaktori)</strong></td><td>harum, wangi, amis, anyir, segar</td><td>"<em>Aroma kopi</em> baru diseduh memenuhi ruangan."</td></tr>
+          <tr><td><strong>Pengecapan (Gustatori)</strong></td><td>manis, pahit, asam, asin, gurih, legit</td><td>"Kue itu <em>manis legit</em> dengan sentuhan <em>asin</em> yang pas."</td></tr>
+          <tr><td><strong>Perabaan (Taktil)</strong></td><td>halus, kasar, lembut, dingin, panas, licin</td><td>"Kulit buah itu <em>halus seperti sutra</em>."</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2.6 Pilihan Kata (Diksi)</h2>
+      <p><strong>Diksi</strong> adalah pilihan kata yang tepat dan selaras untuk mencapai efek tertentu. Dalam teks deskripsi, diksi yang baik akan membuat tulisan lebih <strong>hidup, konkret, dan berkesan</strong>.</p>
+
+      <div class="case-box">
+        <h4>📖 Perbandingan Diksi: Biasa vs. Deskriptif</h4>
+        <table>
+          <thead><tr><th>Diksi Biasa</th><th>Diksi Deskriptif (Lebih Hidup)</th></tr></thead>
+          <tbody>
+            <tr><td>"bunga itu bagus"</td><td>"bunga itu <em>mekar sempurna dengan kelopak merah menyala</em>"</td></tr>
+            <tr><td>"sungai itu besar"</td><td>"sungai itu <em>mengalir deras membelah lembah hijau</em>"</td></tr>
+            <tr><td>"anak itu senang"</td><td>"anak itu <em>tertawa riang dengan pipi merona</em>"</td></tr>
+            <tr><td>"rumah itu tua"</td><td>"rumah itu <em>berdiri kokoh meski usianya sudah seabad</em>"</td></tr>
+          </tbody>
+        </table>
+        <div class="hasil">💡 Diksi yang tepat mengubah kalimat biasa menjadi deskripsi yang memikat. Inilah seni menulis deskripsi!</div>
+      </div>
+
+      <h2>2.7 Kalimat Rincian dan Kalimat Utama</h2>
+      <p>Dalam paragraf deskripsi, terdapat dua jenis kalimat penting:</p>
+      <ul>
+        <li><strong>Kalimat Utama:</strong> Kalimat yang mengandung gagasan pokok paragraf. Biasanya berada di awal (deduktif) atau akhir (induktif) paragraf.</li>
+        <li><strong>Kalimat Rincian:</strong> Kalimat-kalimat penjelas yang mendeskripsikan detail objek. Kalimat ini yang paling banyak menggunakan kata sifat, adverbia, dan majas.</li>
+      </ul>
+
+      <div class="example-box">
+        <h4>📝 Analisis Kalimat dalam Paragraf Deskripsi</h4>
+        <div class="teks">
+          <strong>[Kalimat Utama]</strong> "Pantai Kuta adalah salah satu pantai terindah di Bali."<br>
+          <strong>[Kalimat Rincian 1]</strong> "Pasirnya putih lembut membentang sejauh mata memandang."<br>
+          <strong>[Kalimat Rincian 2]</strong> "Ombaknya bergulung-gulung dengan suara gemuruh yang menenangkan."<br>
+          <strong>[Kalimat Rincian 3]</strong> "Angin laut membawa aroma asin yang segar ke wajah setiap pengunjung."
+        </div>
+      </div>
+
+      <h2>2.8 Contoh Analisis Unsur Kebahasaan Teks Deskripsi</h2>
+
+      <div class="example-box">
+        <h4>📝 Teks: "Taman Bunga di Pagi Hari"</h4>
+        <div class="teks">
+          Taman bunga di depan rumahku <em>terlihat sangat indah</em> di pagi hari. <strong>Matahari</strong> yang baru terbit <em>menyinari</em> <strong>kuntum-kuntum bunga</strong> dengan cahaya <em>keemasan</em>. <strong>Bunga mawar merah</strong> <em>mekar sempurna</em> dengan kelopak yang <em>halus seperti beludru</em>. <strong>Bunga melati putih</strong> <em>menyebar</em> aroma <em>wangi yang menenangkan</em>. <strong>Kupu-kupu</strong> <em>terbang</em> <em>dengan anggun</em> dari satu bunga ke bunga lain, seolah <em>menari</em> di atas kelopak yang <em>berwarna-warni</em>. <em>Embun pagi</em> masih <em>bertengger</em> di ujung daun, <em>berkilauan seperti mutiara</em> kecil.
+        </div>
+      </div>
+
+      <p><strong>Hasil Analisis Unsur Kebahasaan:</strong></p>
+      <table>
+        <thead><tr><th>Unsur Kebahasaan</th><th>Contoh dalam Teks</th><th>Fungsi</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Adjektiva</strong></td><td>indah, keemasan, merah, putih, halus, wangi, menenangkan, anggun, berwarna-warni, kecil</td><td>Melukiskan ciri objek secara konkret</td></tr>
+          <tr><td><strong>Adverbia</strong></td><td>di pagi hari, dengan cahaya, dengan anggun, dari satu bunga ke bunga lain</td><td>Memperjelas waktu, cara, tempat</td></tr>
+          <tr><td><strong>Nomina</strong></td><td>taman, matahari, bunga mawar, kelopak, bunga melati, aroma, kupu-kupu, embun, daun, mutiara</td><td>Menjadi objek yang dideskripsikan</td></tr>
+          <tr><td><strong>Verba</strong></td><td>terlihat, menyinari, mekar, menyebar, terbang, bertengger, berkilauan</td><td>Menggambarkan keadaan/aktivitas objek</td></tr>
+          <tr><td><strong>Majas Personifikasi</strong></td><td>"kupu-kupu...seolah menari"</td><td>Membuat objek terasa hidup</td></tr>
+          <tr><td><strong>Majas Simile</strong></td><td>"halus seperti beludru", "berkilauan seperti mutiara"</td><td>Memperjelas gambaran dengan perbandingan</td></tr>
+          <tr><td><strong>Citraan Visual</strong></td><td>"cahaya keemasan", "berwarna-warni", "berkilauan"</td><td>Merangsang indra penglihatan</td></tr>
+          <tr><td><strong>Citraan Olfaktori</strong></td><td>"aroma wangi yang menenangkan"</td><td>Merangsang indra penciuman</td></tr>
+          <tr><td><strong>Citraan Taktil</strong></td><td>"halus seperti beludru"</td><td>Merangsang indra perabaan</td></tr>
+        </tbody>
+      </table>
+
+      <div class="reflect-box">
+        <h4>💭 Refleksi untuk Siswa</h4>
+        <p>Coba buka buku tulis atau buku pelajaranmu. Pilih satu halaman, lalu temukan 5 kata sifat, 3 kata keterangan, dan 1 majas. Tuliskan di buku catatanmu. Latihan sederhana ini akan melatih kepekaanmu terhadap unsur kebahasaan — langkah awal menjadi penulis deskripsi yang handal!</p>
+      </div>
+
+      <h2>2.9 Perbandingan Unsur Kebahasaan Teks Deskripsi dengan Teks Lain</h2>
+      <p>Untuk memahami kekhasan unsur kebahasaan teks deskripsi, berikut perbandingannya dengan teks narasi dan eksposisi:</p>
+
+      <table>
+        <thead>
+          <tr><th>Aspek</th><th>Teks Deskripsi</th><th>Teks Narasi</th><th>Teks Eksposisi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Kata Dominan</strong></td><td>Adjektiva (kata sifat)</td><td>Verba (kata kerja)</td><td>Nomina teknis & istilah</td></tr>
+          <tr><td><strong>Jenis Kalimat</strong></td><td>Kalimat rincian deskriptif</td><td>Kalimat kronologis (berurutan waktu)</td><td>Kalimat definisi & argumentatif</td></tr>
+          <tr><td><strong>Majas</strong></td><td>Banyak (personifikasi, simile)</td><td>Sedang (tergantung gaya cerita)</td><td>Jarang (lebih formal)</td></tr>
+          <tr><td><strong>Citraan</strong></td><td>Panjaindra lengkap</td><td>Visual & auditori dominan</td><td>Minimal</td></tr>
+          <tr><td><strong>Diksi</strong></td><td>Konotatif & puitis</td><td>Naratif & ekspresif</td><td>Denotatif & ilmiah</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Kesimpulan</h2>
+      <p>Unsur kebahasaan adalah "bumbu rahasia" yang membuat teks deskripsi hidup dan memikat. Unsur-unsur utama tersebut meliputi: <strong>kata sifat (adjektiva)</strong> sebagai pelukis utama objek, <strong>kata keterangan (adverbia)</strong> sebagai penjelas cara/tempat/waktu, <strong>kata benda (nomina)</strong> sebagai objek yang dideskripsikan, <strong>kata kerja (verba)</strong> sebagai penggambar keadaan, <strong>majas</strong> sebagai gaya bahasa yang memperindah, <strong>citraan panjaindra</strong> sebagai penghubung dengan pengalaman indrawi pembaca, serta <strong>diksi</strong> sebagai seni memilih kata yang tepat.</p>
+      <p>Dengan menguasai unsur-unsur kebahasaan ini, kamu tidak hanya mampu <em>menganalisis</em> teks deskripsi orang lain, tetapi juga mampu <em>menulis</em> deskripsi yang hidup dan berkesan. Kemampuan ini akan terus dikembangkan di pertemuan-pertemuan berikutnya, terutama saat kamu belajar menyunting dan menyajikan teks deskripsi sendiri.</p>
+
+      <div class="ref-list">
+        <h4>📚 Daftar Pustaka</h4>
+        <ol>
+          <li>Alwi, Hasan, dkk. (2010). <em>Tata Bahasa Baku Bahasa Indonesia</em> (Edisi 3). Jakarta: Balai Pustaka.</li>
+          <li>Keraf, Gorys. (2007). <em>Diksi dan Gaya Bahasa</em>. Jakarta: Gramedia Pustaka Utama.</li>
+          <li>Tarigan, Henry Guntur. (2013). <em>Menulis sebagai Suatu Keterampilan Berbahasa</em>. Bandung: Angkasa.</li>
+          <li>Kemdikbud. (2017). <em>Buku Siswa Bahasa Indonesia SMP/MTs Kelas VII</em>. Jakarta: Pusat Kurikulum dan Perbukuan.</li>
+          <li>Rahmanto, B. (2014). <em>Metode Pengajaran Bahasa dan Sastra</em>. Yogyakarta: Kanisius.</li>
+          <li>Parera, J.D. (2004). <em>Menulis Tertib dan Sistematis</em>. Jakarta: Erlangga.</li>
+        </ol>
+      </div>
+
+      <div class="nav-bab">
+        <a href="1.html" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">← Pertemuan 1</a>
+        <a href="index.html#toc" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">📑 Daftar Isi</a>
+        <a href="#ujian" class="btn btn-accent">✍️ Uji Formatif</a>
+        <a href="3.html" class="btn btn-primary">Pertemuan 3: Membandingkan Informasi →</a>
+      </div>
+
+    </div>
+
+    <!-- ============================================================
+         UJI FORMATIF PERTEMUAN 2
+         Menganalisis Unsur Kebahasaan Teks Deskripsi
+    ============================================================ -->
+    <div class="ujian" id="ujian">
+      <h2>📋 Uji Formatif Pertemuan 2</h2>
+      <p class="sub">Menganalisis Unsur Kebahasaan Teks Deskripsi • 10 Soal Pilihan Ganda + 5 Essay • Waktu: 60 menit</p>
+
+      <form id="formUjian" onsubmit="return kirimHasil(event)">
+
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px">📋 Data Peserta Ujian</h3>
+
+        <div class="form-grid">
+          <div>
+            <label>Nama Lengkap <span style="color:red">*</span></label>
+            <input type="text" name="Nama_Lengkap" id="nama" required>
+          </div>
+          <div>
+            <label>NIS (Nomor Induk Siswa) <span style="color:red">*</span></label>
+            <input type="text" name="NIS" id="nis" required>
+          </div>
+          <div>
+            <label>Kelas <span style="color:red">*</span></label>
+            <select name="Kelas" id="kelas" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option>VII-A</option><option>VII-B</option><option>VII-C</option>
+              <option>VII-D</option><option>VII-E</option><option>VII-F</option>
+            </select>
+          </div>
+          <div>
+            <label>Tanggal Ujian <span style="color:red">*</span></label>
+            <input type="date" name="Tanggal_Ujian" id="tanggal" required>
+          </div>
+          <div>
+            <label>Nama Sekolah</label>
+            <input type="text" name="Sekolah" value="SMP IT ABI Center">
+          </div>
+          <div>
+            <label>Nama Guru Pengampu</label>
+            <input type="text" name="Guru" value="Halimah Tussa'diyah, S.Pd., Gr.">
+          </div>
+          <div>
+            <label>Email (opsional)</label>
+            <input type="email" name="Email" placeholder="untuk menerima hasil">
+          </div>
+          <div>
+            <label>No. WhatsApp Orang Tua (opsional)</label>
+            <input type="text" name="WhatsApp" placeholder="08xxxxxxxxxx">
+          </div>
+        </div>
+
+        <!-- BAGIAN A: PILIHAN GANDA -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">📝 Bagian A — Pilihan Ganda (10 soal × 10 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Pilih satu jawaban yang paling tepat!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Kelas kata yang paling dominan dalam teks deskripsi adalah...</div>
+          <label class="opsi"><input type="radio" name="PG1" value="A"> A. Kata kerja (verba)</label>
+          <label class="opsi"><input type="radio" name="PG1" value="B"> B. Kata sifat (adjektiva)</label>
+          <label class="opsi"><input type="radio" name="PG1" value="C"> C. Kata sambung (konjungsi)</label>
+          <label class="opsi"><input type="radio" name="PG1" value="D"> D. Kata ganti (pronomina)</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Kalimat "Bunga mawar itu berwarna <em>merah menyala</em> dengan kelopak <em>halus seperti beludru</em>" mengandung adjektiva...</div>
+          <label class="opsi"><input type="radio" name="PG2" value="A"> A. Ukuran dan usia</label>
+          <label class="opsi"><input type="radio" name="PG2" value="B"> B. Warna dan perasaan</label>
+          <label class="opsi"><input type="radio" name="PG2" value="C"> C. Warna dan bentuk/indra</label>
+          <label class="opsi"><input type="radio" name="PG2" value="D"> D. Kualitas dan usia</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Fungsi adverbia "dengan lembut" dalam kalimat "Angin bertiup <em>dengan lembut</em>" adalah sebagai adverbia...</div>
+          <label class="opsi"><input type="radio" name="PG3" value="A"> A. Tempat</label>
+          <label class="opsi"><input type="radio" name="PG3" value="B"> B. Waktu</label>
+          <label class="opsi"><input type="radio" name="PG3" value="C"> C. Cara</label>
+          <label class="opsi"><input type="radio" name="PG3" value="D"> D. Derajat</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Majas yang memberikan sifat manusia pada benda mati disebut...</div>
+          <label class="opsi"><input type="radio" name="PG4" value="A"> A. Metafora</label>
+          <label class="opsi"><input type="radio" name="PG4" value="B"> B. Personifikasi</label>
+          <label class="opsi"><input type="radio" name="PG4" value="C"> C. Simile</label>
+          <label class="opsi"><input type="radio" name="PG4" value="D"> D. Hiperbola</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Kalimat "Rambutnya <em>air terjun hitam</em> yang mengalir indah" menggunakan majas...</div>
+          <label class="opsi"><input type="radio" name="PG5" value="A"> A. Personifikasi</label>
+          <label class="opsi"><input type="radio" name="PG5" value="B"> B. Simile</label>
+          <label class="opsi"><input type="radio" name="PG5" value="C"> C. Metafora</label>
+          <label class="opsi"><input type="radio" name="PG5" value="D"> D. Hiperbola</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">6.</div>
+          <div class="pertanyaan">Kalimat "Harum melati <em>menyelinap</em> lewat jendela" termasuk citraan...</div>
+          <label class="opsi"><input type="radio" name="PG6" value="A"> A. Visual (penglihatan)</label>
+          <label class="opsi"><input type="radio" name="PG6" value="B"> B. Auditori (pendengaran)</label>
+          <label class="opsi"><input type="radio" name="PG6" value="C"> C. Olfaktori (penciuman)</label>
+          <label class="opsi"><input type="radio" name="PG6" value="D"> D. Taktil (perabaan)</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">7.</div>
+          <div class="pertanyaan">Manakah yang merupakan contoh <strong>diksi deskriptif</strong> (lebih hidup)?</div>
+          <label class="opsi"><input type="radio" name="PG7" value="A"> A. "Bunga itu bagus."</label>
+          <label class="opsi"><input type="radio" name="PG7" value="B"> B. "Bunga itu mekar sempurna dengan kelopak merah menyala."</label>
+          <label class="opsi"><input type="radio" name="PG7" value="C"> C. "Bunga itu ada di taman."</label>
+          <label class="opsi"><input type="radio" name="PG7" value="D"> D. "Bunga itu berwarna merah."</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">8.</div>
+          <div class="pertanyaan">Kalimat "Wajahnya berseri <em>seperti bulan purnama</em>" menggunakan majas...</div>
+          <label class="opsi"><input type="radio" name="PG8" value="A"> A. Personifikasi</label>
+          <label class="opsi"><input type="radio" name="PG8" value="B"> B. Metafora</label>
+          <label class="opsi"><input type="radio" name="PG8" value="C"> C. Hiperbola</label>
+          <label class="opsi"><input type="radio" name="PG8" value="D"> D. Simile (perumpamaan)</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">9.</div>
+          <div class="pertanyaan">Kata "sangat", "terlalu", "cukup", dan "paling" termasuk adverbia...</div>
+          <label class="opsi"><input type="radio" name="PG9" value="A"> A. Cara</label>
+          <label class="opsi"><input type="radio" name="PG9" value="B"> B. Tempat</label>
+          <label class="opsi"><input type="radio" name="PG9" value="C"> C. Derajat</label>
+          <label class="opsi"><input type="radio" name="PG9" value="D"> D. Waktu</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">10.</div>
+          <div class="pertanyaan">Perbedaan utama unsur kebahasaan teks deskripsi dengan teks eksposisi adalah...</div>
+          <label class="opsi"><input type="radio" name="PG10" value="A"> A. Deskripsi menggunakan banyak adjektiva & majas, eksposisi menggunakan istilah & data</label>
+          <label class="opsi"><input type="radio" name="PG10" value="B"> B. Deskripsi lebih panjang dari eksposisi</label>
+          <label class="opsi"><input type="radio" name="PG10" value="C"> C. Eksposisi menggunakan majas, deskripsi tidak</label>
+          <label class="opsi"><input type="radio" name="PG10" value="D"> D. Tidak ada perbedaan</label>
+        </div>
+
+        <!-- BAGIAN B: ESSAY -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">✍️ Bagian B — Essay (5 soal × 20 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Jawab dengan kalimat lengkap dan jelas!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Jelaskan perbedaan <strong>kata sifat (adjektiva)</strong> dan <strong>kata keterangan (adverbia)</strong> dalam teks deskripsi! Berikan masing-masing 3 contoh kata dan contoh kalimatnya!</div>
+          <textarea name="Essay_1" id="essay1" rows="4" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Sebutkan dan jelaskan <strong>4 jenis majas</strong> yang sering digunakan dalam teks deskripsi! Berikan masing-masing satu contoh kalimat!</div>
+          <textarea name="Essay_2" id="essay2" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Apa yang dimaksud dengan <strong>citraan panjaindra</strong>? Sebutkan kelima jenis citraan dan berikan masing-masing satu contoh kalimat deskriptif!</div>
+          <textarea name="Essay_3" id="essay3" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Ubahlah kalimat-kalimat berikut menjadi <strong>kalimat deskriptif yang lebih hidup</strong> dengan menggunakan diksi yang tepat, kata sifat, dan majas:<br>a. "Pantai itu indah."<br>b. "Ada pohon di halaman."<br>c. "Anak itu senang."</div>
+          <textarea name="Essay_4" id="essay4" rows="6" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Analisis unsur kebahasaan dari paragraf berikut! Temukan minimal: 3 adjektiva, 2 adverbia, 1 majas, dan sebutkan jenis citraan yang digunakan!<br><em>"Pasar tradisional itu ramai sekali. Pedagang berteriak-teriak menawarkan dagangannya. Aroma ikan segar bercampur dengan bau rempah-rempah yang menyengat. Warna-warni buah dan sayur menghiasi setiap sudut kios."</em></div>
+          <textarea name="Essay_5" id="essay5" rows="6" required></textarea>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="btn-group">
+          <button type="submit" class="btn btn-green">✉️ KIRIM HASIL & LIHAT SKOR</button>
+          <button type="button" class="btn btn-info" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-primary" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-danger" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <!-- HASIL -->
+        <div class="hasil-box" id="hasilBox">
+          <h3>📊 Hasil Uji Formatif</h3>
+          <div class="skor-display">
+            <div class="skor-item">
+              <div class="angka" id="skorPG">0</div>
+              <div class="label">Bagian A (Pilihan Ganda) / 100</div>
+            </div>
+            <div class="skor-item">
+              <div class="angka" id="skorEssay">0</div>
+              <div class="label">Bagian B (Essay) / 100</div>
+            </div>
+          </div>
+          <div class="skor-total">
+            <div class="angka" id="skorTotal">0</div>
+            <div class="label">SKOR RATA-RATA AKHIR</div>
+          </div>
+          <div class="feedback" id="feedback"></div>
+          <p style="margin-top:14px;font-size:.88rem;color:var(--muted)">📧 Hasil telah dikirim ke guru (diyahdydy30@gmail.com). Essay akan dinilai manual oleh guru.</p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <p>📧 <a href="mailto:diyahdydy30@gmail.com">diyahdydy30@gmail.com</a> | <a href="index.html">Kembali ke Beranda</a></p>
+    <p style="font-style:italic;color:#cbd5e1;margin-top:12px">"Kata adalah kuas, kalimat adalah kanvas — dengan diksi yang tepat, kita melukiskan dunia dalam kata-kata."</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   KUNCI JAWABAN PILIHAN GANDA
+============================================================ */
+const kunciPG = {
+  PG1:'B', PG2:'C', PG3:'C', PG4:'B', PG5:'C',
+  PG6:'C', PG7:'B', PG8:'D', PG9:'C', PG10:'A'
+};
+
+/* ============================================================
+   FUNGSI KIRIM HASIL
+============================================================ */
+function kirimHasil(e){
+  e.preventDefault();
+
+  const nama = document.getElementById('nama').value.trim();
+  const nis  = document.getElementById('nis').value.trim();
+  const kelas= document.getElementById('kelas').value;
+  const tanggal = document.getElementById('tanggal').value;
+  if(!nama || !nis || !kelas || !tanggal){
+    alert('⚠️ Mohon lengkapi data peserta (Nama, NIS, Kelas, Tanggal)!');
+    return false;
+  }
+
+  let benar = 0;
+  for(let i=1;i<=10;i++){
+    const jawaban = document.querySelector(`input[name="PG${i}"]:checked`);
+    if(jawaban && jawaban.value === kunciPG[`PG${i}`]) benar++;
+  }
+  const skorPG = benar * 10;
+
+  for(let i=1;i<=5;i++){
+    const essay = document.getElementById(`essay${i}`).value.trim();
+    if(essay.length < 20){
+      alert(`⚠️ Essay nomor ${i} terlalu singkat (minimal 20 karakter). Mohon jawab dengan lengkap!`);
+      document.getElementById(`essay${i}`).focus();
+      return false;
+    }
+  }
+
+  document.getElementById('skorPG').textContent = skorPG;
+  document.getElementById('skorEssay').textContent = '— (dinilai guru)';
+  document.getElementById('skorTotal').textContent = skorPG;
+
+  const fb = document.getElementById('feedback');
+  if(skorPG >= 80){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `🌟 <strong>Luar Biasa!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Penguasaan unsur kebahasaanmu sangat baik!`;
+  } else if(skorPG >= 60){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `👍 <strong>Baik!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Baca kembali materi bagian yang belum dikuasai.`;
+  } else {
+    fb.className = 'feedback belum';
+    fb.innerHTML = `📚 <strong>Perlu Belajar Lagi.</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Silakan baca ulang materi Pertemuan 2 dan coba lagi.`;
+  }
+  document.getElementById('hasilBox').style.display = 'block';
+  document.getElementById('hasilBox').scrollIntoView({behavior:'smooth'});
+
+  const formData = new FormData();
+  formData.append('_subject', `Uji Formatif Pertemuan 2 - ${nama} (${kelas}) - Skor PG: ${skorPG}/100`);
+  formData.append('_template', 'table');
+  formData.append('_captcha', 'false');
+  formData.append('Pertemuan', '2 - Menganalisis Unsur Kebahasaan Teks Deskripsi');
+  formData.append('Nama_Lengkap', nama);
+  formData.append('NIS', nis);
+  formData.append('Kelas', kelas);
+  formData.append('Tanggal_Ujian', tanggal);
+  formData.append('Sekolah', document.querySelector('[name="Sekolah"]').value);
+  formData.append('Guru', document.querySelector('[name="Guru"]').value);
+  formData.append('Email_Peserta', document.querySelector('[name="Email"]').value || '-');
+  formData.append('WhatsApp', document.querySelector('[name="WhatsApp"]').value || '-');
+  formData.append('Skor_PG', `${skorPG}/100 (${benar} benar dari 10)`);
+
+  for(let i=1;i<=10;i++){
+    const j = document.querySelector(`input[name="PG${i}"]:checked`);
+    formData.append(`PG_${i}_Jawaban`, j ? j.value : 'Tidak dijawab');
+    formData.append(`PG_${i}_Kunci`, kunciPG[`PG${i}`]);
+    formData.append(`PG_${i}_Status`, (j && j.value === kunciPG[`PG${i}`]) ? '✅ Benar' : '❌ Salah');
+  }
+
+  for(let i=1;i<=5;i++){
+    formData.append(`Essay_${i}`, document.getElementById(`essay${i}`).value);
+  }
+
+  fetch('https://formsubmit.co/ajax/diyahdydy30@gmail.com', {
+    method:'POST',
+    body: formData
+  })
+  .then(r => r.json())
+  .then(data => {
+    if(data.success){
+      alert('✅ Hasil ujian berhasil dikirim ke guru!\n\nSkor PG kamu: ' + skorPG + '/100\n\nEssay akan dinilai manual oleh Bu Halimah.');
+    } else {
+      alert('⚠️ Gagal mengirim otomatis. Hasil tetap tercatat di halaman ini. Screenshot dan kirim ke guru via WhatsApp.');
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    alert('⚠️ Koneksi bermasalah. Screenshot hasil di atas dan kirim ke guru.');
+  });
+
+  return false;
+}
+
+function unduhPDF(){
+  alert('📥 Tips: Tekan Ctrl+P (atau Cmd+P di Mac), lalu pilih "Save as PDF" untuk menyimpan halaman ini sebagai PDF lengkap.');
+  window.print();
+}
+
+function unduhSkor(){
+  const nama = document.getElementById('nama').value || 'Peserta';
+  const kelas= document.getElementById('kelas').value || '-';
+  const skor = document.getElementById('skorTotal').textContent;
+  const konten =
+`HASIL UJI FORMATIF - PERTEMUAN 2
+Bahasa Indonesia Kelas 7
+Menganalisis Unsur Kebahasaan Teks Deskripsi
+=====================================
+Nama    : ${nama}
+Kelas   : ${kelas}
+Tanggal : ${new Date().toLocaleDateString('id-ID')}
+-------------------------------------
+Skor Pilihan Ganda : ${document.getElementById('skorPG').textContent}/100
+Skor Essay         : dinilai guru
+SKOR AKHIR         : ${skor}/100
+=====================================
+Dikirim otomatis via formSubmit.co
+Guru: Halimah Tussa'diyah, S.Pd., Gr.`;
+
+  const blob = new Blob([konten], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Skor_Ujian_Pertemuan2_${nama.replace(/\s+/g,'_')}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function mulaiUlang(){
+  if(confirm('🔄 Yakin ingin memulai ulang ujian? Semua jawaban akan dihapus.')){
+    document.getElementById('formUjian').reset();
+    document.getElementById('hasilBox').style.display = 'none';
+    window.scrollTo({top: document.getElementById('ujian').offsetTop - 80, behavior:'smooth'});
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  const tgl = document.getElementById('tanggal');
+  if(tgl) tgl.value = new Date().toISOString().split('T')[0];
+});
+</script>
+
+</body>
+</html>

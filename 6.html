@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 6: Mengidentifikasi Unsur Puisi Rakyat - Bahasa Indonesia Kelas 7</title>
+<style>
+  :root{
+    --primary:#0f766e; --primary-dark:#134e4a; --accent:#f59e0b;
+    --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+    --success:#16a34a; --danger:#dc2626; --info:#0284c7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  nav{position:sticky;top:0;z-index:100;background:var(--primary-dark);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  nav .container{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .logo{color:#fff;font-weight:700}
+  .nav-links{display:flex;gap:20px;flex-wrap:wrap}
+  .nav-links a{color:#d1fae5;font-size:.92rem;font-weight:600}
+  .nav-links a:hover{color:var(--accent);text-decoration:none}
+
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+  .hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 55%,#0d9488);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:6px 18px;border-radius:30px;font-size:.82rem;letter-spacing:1px;margin-bottom:18px}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.25;margin-bottom:12px}
+  .hero .subtitle{font-size:clamp(1rem,2.3vw,1.2rem);color:#a7f3d0;max-width:780px;margin:0 auto 14px}
+  .hero .author-line{font-size:.95rem;color:#fde68a;margin-bottom:26px}
+  .btn{display:inline-block;padding:12px 26px;border-radius:8px;font-weight:700;margin:5px;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-accent{background:var(--accent);color:#1e293b}
+  .btn-accent:hover{background:#fbbf24;transform:translateY(-2px);text-decoration:none}
+  .btn-outline{border:2px solid #fff;color:#fff;background:transparent}
+  .btn-outline:hover{background:#fff;color:var(--primary-dark);text-decoration:none}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);text-decoration:none}
+  .btn-green{background:var(--success);color:#fff}
+  .btn-green:hover{background:#15803d;transform:translateY(-2px);text-decoration:none}
+  .btn-info{background:var(--info);color:#fff}
+  .btn-info:hover{background:#0369a1;transform:translateY(-2px);text-decoration:none}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-danger:hover{background:#b91c1c;transform:translateY(-2px);text-decoration:none}
+
+  section{padding:55px 0}
+  .alt{background:#fff}
+  .section-title{text-align:center;font-size:1.7rem;color:var(--primary-dark);margin-bottom:8px}
+  .section-sub{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 40px}
+
+  .content{background:#fff;border-radius:14px;box-shadow:0 5px 16px rgba(0,0,0,.07);padding:36px;margin-bottom:30px}
+  .content h2{color:var(--primary-dark);font-size:1.5rem;margin:30px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--accent)}
+  .content h2:first-child{margin-top:0}
+  .content h3{color:var(--primary);font-size:1.18rem;margin:22px 0 10px}
+  .content p{margin-bottom:14px;color:#334155;text-align:justify}
+  .content ul, .content ol{margin:10px 0 16px 28px;color:#334155}
+  .content li{margin-bottom:6px}
+
+  .lead{font-size:1.08rem;color:#475569;font-style:italic;border-left:4px solid var(--accent);padding:14px 20px;background:#fffbeb;border-radius:8px;margin:20px 0}
+
+  .concept-box{background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border-left:5px solid var(--primary);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .concept-box h4{color:var(--primary-dark);margin-bottom:10px;font-size:1.1rem}
+  .concept-box ul{margin:8px 0 0 22px}
+
+  .video-box{background:#1e293b;color:#fff;padding:30px;border-radius:12px;text-align:center;margin:26px 0}
+  .video-box .play{font-size:3rem;margin-bottom:10px}
+  .video-box p{color:#cbd5e1;margin-bottom:6px}
+  .video-box small{color:#94a3b8}
+
+  .case-box{background:#fef3c7;border-left:5px solid var(--accent);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .case-box h4{color:#92400e;margin-bottom:10px}
+  .case-box .hasil{background:#fff;border-radius:8px;padding:12px 16px;margin-top:12px;font-weight:600;color:var(--primary-dark)}
+
+  .tip-box{background:#dcfce7;border-left:5px solid var(--success);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .tip-box h4{color:#166534;margin-bottom:10px}
+
+  .warn-box{background:#fee2e2;border-left:5px solid var(--danger);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .warn-box h4{color:#991b1b;margin-bottom:10px}
+
+  .reflect-box{background:#ede9fe;border-left:5px solid #7c3aed;padding:22px 26px;border-radius:10px;margin:22px 0}
+  .reflect-box h4{color:#5b21b6;margin-bottom:10px}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+  table th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left;font-size:.92rem}
+  table td{padding:11px 14px;border-bottom:1px solid #e2e8f0;font-size:.93rem;vertical-align:top}
+  table tr:last-child td{border-bottom:none}
+  table tr:nth-child(even){background:#f8fafc}
+
+  .example-box{background:#f0f9ff;border:2px dashed var(--info);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .example-box h4{color:var(--info);margin-bottom:10px}
+  .example-box .teks{background:#fff;padding:16px 20px;border-radius:8px;font-style:italic;color:#334155;margin:12px 0;border-left:3px solid var(--info)}
+
+  .ref-list{background:#f8fafc;padding:20px 26px;border-radius:10px;margin:20px 0}
+  .ref-list ol{margin:0 0 0 22px}
+  .ref-list li{margin-bottom:8px;color:#475569;font-size:.92rem}
+
+  .nav-bab{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:30px 0}
+  .nav-bab a{flex:1;min-width:200px;text-align:center}
+
+  .ujian{background:linear-gradient(135deg,#f0fdfa,#fff);border:2px solid var(--primary);border-radius:16px;padding:36px;margin-top:40px}
+  .ujian h2{color:var(--primary-dark);text-align:center;margin-bottom:6px}
+  .ujian .sub{text-align:center;color:var(--muted);margin-bottom:26px}
+  .ujian label{display:block;font-weight:600;margin:14px 0 6px;color:var(--primary-dark);font-size:.95rem}
+  .ujian input[type="text"],
+  .ujian input[type="date"],
+  .ujian input[type="email"],
+  .ujian select,
+  .ujian textarea{width:100%;padding:11px 14px;border:2px solid #cbd5e1;border-radius:8px;font-size:.95rem;font-family:inherit;transition:.2s}
+  .ujian input:focus, .ujian select:focus, .ujian textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+  .ujian textarea{resize:vertical;min-height:90px}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+
+  .soal{background:#fff;border-radius:10px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .soal .nomor{font-weight:700;color:var(--primary);margin-bottom:8px}
+  .soal .pertanyaan{margin-bottom:12px;color:#334155}
+  .soal label.opsi{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;transition:.2s;margin-bottom:4px}
+  .soal label.opsi:hover{background:#f0fdfa}
+  .soal input[type="radio"]{margin-top:4px;accent-color:var(--primary)}
+
+  .hasil-box{background:#fff;border:3px solid var(--primary);border-radius:12px;padding:26px;margin:26px 0;display:none}
+  .hasil-box h3{color:var(--primary-dark);margin-bottom:14px;text-align:center}
+  .skor-display{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .skor-item{background:#f0fdfa;padding:18px;border-radius:10px;text-align:center}
+  .skor-item .angka{font-size:2rem;font-weight:700;color:var(--primary)}
+  .skor-item .label{font-size:.88rem;color:var(--muted)}
+  .skor-total{background:var(--primary);color:#fff;padding:18px;border-radius:10px;text-align:center}
+  .skor-total .angka{font-size:2.4rem;font-weight:700}
+  .feedback{margin-top:14px;padding:14px;border-radius:8px;font-size:.93rem}
+  .feedback.lulus{background:#dcfce7;color:#166534;border-left:4px solid var(--success)}
+  .feedback.belum{background:#fee2e2;color:#991b1b;border-left:4px solid var(--danger)}
+
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+
+  footer{background:#0f172a;color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem;margin-top:40px}
+  footer a{color:#5eead4}
+
+  @media(max-width:720px){
+    .content{padding:22px}
+    .ujian{padding:22px}
+    .skor-display{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">📘 Bahasa Indonesia Kelas 7</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang Buku</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="badge">BAB 2 • PUISI RAKYAT & TEKS NARATIF • PERTEMUAN 6</span>
+    <h1>Mengidentifikasi Unsur Puisi Rakyat</h1>
+    <p class="subtitle">Mengenal pantun, syair, gurindam, dan mantra — serta memahami unsur intrinsik (tema, amanat, rima, irama, majas, diksi) yang membentuk keindahan puisi rakyat Nusantara.</p>
+    <p class="author-line">Oleh: Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <a href="#sub1" class="btn btn-accent">📖 Mulai Membaca</a>
+    <a href="index.html#toc" class="btn btn-outline">📑 Kembali ke Daftar Isi</a>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+
+    <div class="content">
+
+      <h2 id="sub1">Pendahuluan</h2>
+      <p>Selamat! Kamu telah menyelesaikan Bab 1 tentang Teks Deskripsi dengan baik. Kini, kita memasuki <strong>Bab 2: Puisi Rakyat dan Teks Naratif</strong>. Pada Pertemuan 6 ini, kamu akan berkenalan dengan salah satu warisan sastra tertua dan paling indah dari Nusantara: <strong>puisi rakyat</strong>.</p>
+      <p>Puisi rakyat adalah puisi yang lahir dari tengah-tengah masyarakat, diwariskan secara lisan dari generasi ke generasi, dan menjadi cerminan nilai, budaya, serta kearifan lokal suatu daerah. Di Indonesia, puisi rakyat sangat beragam: <strong>pantun</strong> dari Melayu, <strong>syair</strong> dari pengaruh Arab-Persia, <strong>gurindam</strong> dari Riau, <strong>mantra</strong> dari tradisi Jawa dan Sunda, <strong>karmina</strong>, <strong>talibun</strong>, dan masih banyak lagi.</p>
+      <p>Pada Pertemuan 6 ini, kamu akan mempelajari: (1) pengertian dan ciri puisi rakyat, (2) jenis-jenis puisi rakyat, (3) struktur puisi rakyat, (4) unsur intrinsik puisi rakyat (tema, amanat, rima, irama, majas, diksi), (5) perbedaan pantun, syair, dan gurindam, (6) nilai-nilai dalam puisi rakyat, (7) contoh analisis, serta (8) langkah-langkah mengidentifikasi unsur puisi rakyat. Di akhir bab, kamu akan mengerjakan Uji Formatif.</p>
+
+      <div class="lead">
+        🎯 <strong>Tujuan Pembelajaran:</strong> Setelah mempelajari materi ini, siswa mampu (1) menjelaskan pengertian dan ciri-ciri puisi rakyat, (2) mengidentifikasi jenis-jenis puisi rakyat (pantun, syair, gurindam, mantra), (3) menentukan struktur puisi rakyat, (4) menganalisis unsur intrinsik puisi rakyat (tema, amanat, rima, irama, majas, diksi), (5) membedakan pantun, syair, dan gurindam, serta (6) mengidentifikasi nilai-nilai budaya dalam puisi rakyat.
+      </div>
+
+      <div class="video-box">
+        <div class="play">🎬</div>
+        <p><strong>Video Pengantar: Keindahan Puisi Rakyat Nusantara</strong></p>
+        <p>Tonton video ini untuk memahami bagaimana puisi rakyat menjadi cerminan budaya dan kearifan lokal masyarakat Indonesia.</p>
+        <small>Sumber: YouTube / Kanal Sastra Indonesia — "Mengenal Puisi Rakyat"</small>
+      </div>
+
+      <div class="concept-box">
+        <h4>🔑 Konsep Kunci</h4>
+        <ul>
+          <li><strong>Puisi Rakyat:</strong> Puisi yang lahir dari masyarakat, diwariskan secara lisan, dan mencerminkan nilai budaya setempat.</li>
+          <li><strong>Pantun:</strong> Puisi rakyat Melayu yang terdiri dari 4 baris (sampiran + isi) dengan rima a-b-a-b.</li>
+          <li><strong>Syair:</strong> Puisi rakyat yang terdiri dari 4 baris isi dengan rima a-a-a-a, biasanya berisi cerita atau nasihat.</li>
+          <li><strong>Gurindam:</strong> Puisi rakyat yang terdiri dari 2 baris (syarat + akibat) dengan rima a-a, berisi nasihat atau ajaran.</li>
+          <li><strong>Mantra:</strong> Puisi rakyat tradisional yang dianggap memiliki kekuatan gaib, digunakan dalam upacara adat.</li>
+          <li><strong>Unsur Intrinsik:</strong> Unsur-unsur yang membangun karya sastra dari dalam (tema, amanat, rima, irama, majas, diksi).</li>
+        </ul>
+      </div>
+
+      <h2>6.1 Pengertian Puisi Rakyat</h2>
+      <p>Menurut <strong>Damono (2002)</strong>, puisi rakyat adalah puisi yang tidak diketahui pengarangnya, berkembang secara anonim di tengah masyarakat, dan diwariskan dari mulut ke mulut. Puisi ini menjadi bagian integral dari kehidupan sehari-hari masyarakat tradisional, digunakan dalam upacara adat, permainan anak-anak, nasihat orang tua, hingga ritual keagamaan.</p>
+      <p><strong>Teeuw (1984)</strong> menambahkan bahwa puisi rakyat mencerminkan <em>worldview</em> (pandangan hidup) masyarakat pendukungnya. Melalui puisi rakyat, kita dapat memahami nilai-nilai, kepercayaan, adat istiadat, dan kearifan lokal suatu daerah.</p>
+      <p>Ciri-ciri umum puisi rakyat antara lain:</p>
+      <ul>
+        <li><strong>Anonim</strong> — tidak diketahui pengarangnya</li>
+        <li><strong>Diwariskan secara lisan</strong> — dari mulut ke mulut, generasi ke generasi</li>
+        <li><strong>Terikat aturan</strong> — jumlah baris, suku kata, dan rima yang baku</li>
+        <li><strong>Berkaitan dengan kehidupan masyarakat</strong> — adat, nasihat, hiburan, ritual</li>
+        <li><strong>Menggunakan bahasa daerah</strong> — meskipun banyak yang sudah diterjemahkan ke bahasa Indonesia</li>
+      </ul>
+
+      <h2>6.2 Jenis-Jenis Puisi Rakyat</h2>
+      <p>Indonesia memiliki kekayaan puisi rakyat yang sangat beragam. Berikut jenis-jenis utama yang akan kamu pelajari:</p>
+
+      <table>
+        <thead>
+          <tr><th>Jenis</th><th>Asal Daerah</th><th>Ciri Utama</th><th>Fungsi</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pantun</strong></td>
+            <td>Melayu (Sumatra, Kalimantan, pesisir Jawa)</td>
+            <td>4 baris (2 sampiran + 2 isi), 8-12 suku kata per baris, rima a-b-a-b</td>
+            <td>Hiburan, nasihat, teka-teki, percintaan</td>
+          </tr>
+          <tr>
+            <td><strong>Syair</strong></td>
+            <td>Pengaruh Arab-Persia (Melayu, Jawa)</td>
+            <td>4 baris isi, 8-12 suku kata per baris, rima a-a-a-a</td>
+            <td>Cerita, nasihat, sejarah, agama</td>
+          </tr>
+          <tr>
+            <td><strong>Gurindam</strong></td>
+            <td>Riau (Melayu)</td>
+            <td>2 baris (syarat + akibat), rima a-a, berisi nasihat/ajaran</td>
+            <td>Nasihat, ajaran moral, filsafat hidup</td>
+          </tr>
+          <tr>
+            <td><strong>Mantra</strong></td>
+            <td>Jawa, Sunda, Bali, daerah lain</td>
+            <td>Kalimat pendek, berulang, dianggap memiliki kekuatan gaib</td>
+            <td>Upacara adat, ritual, pengobatan tradisional</td>
+          </tr>
+          <tr>
+            <td><strong>Karmina</strong></td>
+            <td>Melayu</td>
+            <td>2 baris (pantun kilat), rima a-a</td>
+            <td>Sindiran, humor, percakapan singkat</td>
+          </tr>
+          <tr>
+            <td><strong>Talibun</strong></td>
+            <td>Melayu</td>
+            <td>6, 8, atau 10 baris (pantun genap), rima kompleks</td>
+            <td>Cerita panjang, nasihat bertingkat</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>6.3 Struktur Puisi Rakyat</h2>
+      <p>Setiap jenis puisi rakyat memiliki struktur yang khas. Memahami struktur ini penting untuk mengidentifikasi dan menciptakan puisi rakyat dengan benar.</p>
+
+      <table>
+        <thead>
+          <tr><th>Jenis Puisi</th><th>Struktur</th><th>Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pantun</strong></td>
+            <td>Baris 1-2: Sampiran (pengantar, tidak berkaitan langsung dengan isi)<br>Baris 3-4: Isi (maksud/pesan)</td>
+            <td>"Buah manggis di keranjang<br>Buah duku di dalam peti<br>Wahai adik yang cantik<br>Abang rindu setiap hari"</td>
+          </tr>
+          <tr>
+            <td><strong>Syair</strong></td>
+            <td>Semua baris adalah isi (tidak ada sampiran), biasanya bercerita atau menasihati</td>
+            <td>"Pada zaman dahulu kala<br>Terdapat seorang raja mulia<br>Adil dan bijaksana adanya<br>Dicintai rakyat sepanjang masa"</td>
+          </tr>
+          <tr>
+            <td><strong>Gurindam</strong></td>
+            <td>Baris 1: Syarat/kondisi<br>Baris 2: Akibat/hasil</td>
+            <td>"Barang siapa mengenal diri<br>Maka telah mengenal akan Tuhan"</td>
+          </tr>
+          <tr>
+            <td><strong>Mantra</strong></td>
+            <td>Kalimat pendek, berulang, sering tidak logis secara makna</td>
+            <td>"Assalamu'alaikum, bumi yang luas, langit yang tinggi, kabut yang tebal, hilangkanlah penyakit ini"</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>6.4 Unsur Intrinsik Puisi Rakyat</h2>
+      <p>Unsur intrinsik adalah unsur-unsur yang membangun karya sastra dari dalam. Dalam puisi rakyat, unsur intrinsik yang perlu diidentifikasi antara lain:</p>
+
+      <table>
+        <thead>
+          <tr><th>Unsur</th><th>Pengertian</th><th>Contoh dalam Puisi Rakyat</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tema</strong></td>
+            <td>Gagasan pokok atau ide sentral yang mendasari puisi</td>
+            <td>Cinta, nasihat, alam, agama, kehidupan sosial</td>
+          </tr>
+          <tr>
+            <td><strong>Amanat</strong></td>
+            <td>Pesan moral atau ajaran yang ingin disampaikan pengarang kepada pembaca</td>
+            <td>"Hormatilah orang tua", "Jadilah orang yang jujur"</td>
+          </tr>
+          <tr>
+            <td><strong>Rima (Rima)</strong></td>
+            <td>Persamaan bunyi pada akhir baris puisi</td>
+            <td>Pantun: a-b-a-b, Syair: a-a-a-a, Gurindam: a-a</td>
+          </tr>
+          <tr>
+            <td><strong>Irama (Ritme)</strong></td>
+            <td>Alunan bunyi yang teratur, dihasilkan dari perulangan suku kata, kata, atau frase</td>
+            <td>Pengulangan kata "di mana-mana", "sungguh-sungguh"</td>
+          </tr>
+          <tr>
+            <td><strong>Majas (Gaya Bahasa)</strong></td>
+            <td>Penggunaan bahasa kiasan untuk memperindah dan memperkuat makna</td>
+            <td>Metafora, personifikasi, hiperbola, simile</td>
+          </tr>
+          <tr>
+            <td><strong>Diksi (Pilihan Kata)</strong></td>
+            <td>Pilihan kata yang tepat dan selaras untuk mencapai efek tertentu</td>
+            <td>"Bunga" untuk menggambarkan kecantikan, "bulan" untuk ketenangan</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>6.5 Perbedaan Pantun, Syair, dan Gurindam</h2>
+      <p>Ketiga jenis puisi rakyat ini sering membingungkan siswa. Berikut tabel perbandingan untuk memudahkan identifikasi:</p>
+
+      <table>
+        <thead>
+          <tr><th>Aspek</th><th>Pantun</th><th>Syair</th><th>Gurindam</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Jumlah Baris</strong></td><td>4 baris</td><td>4 baris</td><td>2 baris</td></tr>
+          <tr><td><strong>Struktur</strong></td><td>2 sampiran + 2 isi</td><td>Semua baris adalah isi</td><td>1 syarat + 1 akibat</td></tr>
+          <tr><td><strong>Rima</strong></td><td>a-b-a-b</td><td>a-a-a-a</td><td>a-a</td></tr>
+          <tr><td><strong>Suku Kata per Baris</strong></td><td>8-12 suku kata</td><td>8-12 suku kata</td><td>10-14 suku kata</td></tr>
+          <tr><td><strong>Isi</strong></td><td>Bervariasi (cinta, nasihat, teka-teki)</td><td>Cerita, nasihat, sejarah</td><td>Nasihat, ajaran moral</td></tr>
+          <tr><td><strong>Asal</strong></td><td>Melayu</td><td>Arab-Persia (Melayu)</td><td>Riau (Melayu)</td></tr>
+          <tr><td><strong>Contoh</strong></td><td>"Buah manggis di keranjang..."</td><td>"Pada zaman dahulu kala..."</td><td>"Barang siapa mengenal diri..."</td></tr>
+        </tbody>
+      </table>
+
+      <div class="case-box">
+        <h4>📖 Contoh Nyata: Pantun, Syair, dan Gurindam tentang "Belajar"</h4>
+        <p><strong>Pantun:</strong></p>
+        <p><em>"Pergi ke pasar membeli duku<br>Pulangnya mampir ke toko buku<br>Rajin-rajinlah engkau belajar<br>Agar kelak menjadi orang yang berilmu"</em></p>
+        <p><strong>Syair:</strong></p>
+        <p><em>"Wahai anak-anak yang mulia<br>Rajin-rajinlah engkau belajar<br>Ilmu adalah cahaya hidup<br>Penuntun jalan menuju sukses"</em></p>
+        <p><strong>Gurindam:</strong></p>
+        <p><em>"Barang siapa rajin belajar<br>Maka ia akan menjadi pintar"</em></p>
+        <div class="hasil">💡 Perhatikan perbedaan struktur: Pantun ada sampiran (baris 1-2), Syair semua baris isi dengan rima sama, Gurindam hanya 2 baris dengan pola syarat-akibat.</div>
+      </div>
+
+      <h2>6.6 Nilai-Nilai dalam Puisi Rakyat</h2>
+      <p>Puisi rakyat bukan sekadar karya sastra, tetapi juga sarana pewarisan nilai-nilai budaya. Berikut nilai-nilai yang sering terkandung dalam puisi rakyat:</p>
+
+      <table>
+        <thead>
+          <tr><th>Jenis Nilai</th><th>Penjelasan</th><th>Contoh dalam Puisi</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nilai Moral</strong></td>
+            <td>Ajaran tentang baik-buruk, benar-salah</td>
+            <td>"Barang siapa mengenal diri, maka telah mengenal akan Tuhan" (Gurindam 12)</td>
+          </tr>
+          <tr>
+            <td><strong>Nilai Sosial</strong></td>
+            <td>Hubungan antarmanusia, gotong royong, sopan santun</td>
+            <td>"Kalau ada sumur di ladang, boleh kita menumpang mandi" (Pantun)</td>
+          </tr>
+          <tr>
+            <td><strong>Nilai Budaya</strong></td>
+            <td>Adat istiadat, tradisi, kearifan lokal</td>
+            <td>Pantun dalam upacara perkawinan Melayu</td>
+          </tr>
+          <tr>
+            <td><strong>Nilai Agama</strong></td>
+            <td>Ajaran ketuhanan, ibadah, akhlak</td>
+            <td>Syair tentang kisah Nabi atau ajaran Islam</td>
+          </tr>
+          <tr>
+            <td><strong>Nilai Estetika</strong></td>
+            <td>Keindahan bahasa, kehalusan rasa</td>
+            <td>Penggunaan majas dan diksi puitis</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>6.7 Contoh Analisis Puisi Rakyat</h2>
+
+      <div class="example-box">
+        <h4>📝 Pantun: "Nasihat Belajar"</h4>
+        <div class="teks">
+          "Pergi ke pasar membeli duku<br>
+          Pulangnya mampir ke toko buku<br>
+          Rajin-rajinlah engkau belajar<br>
+          Agar kelak menjadi orang yang berilmu"
+        </div>
+      </div>
+
+      <p><strong>Hasil Analisis:</strong></p>
+      <table>
+        <thead><tr><th>Unsur</th><th>Analisis</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Jenis</strong></td><td>Pantun (4 baris, rima a-b-a-b: duku-buku-belajar-berilmu)</td></tr>
+          <tr><td><strong>Struktur</strong></td><td>Baris 1-2: Sampiran (pergi ke pasar, mampir ke toko buku). Baris 3-4: Isi (nasihat belajar)</td></tr>
+          <tr><td><strong>Tema</strong></td><td>Pendidikan / Nasihat belajar</td></tr>
+          <tr><td><strong>Amanat</strong></td><td>Rajin belajar agar mendapat ilmu yang bermanfaat</td></tr>
+          <tr><td><strong>Rima</strong></td><td>a-b-a-b (duku-buku-belajar-berilmu)</td></tr>
+          <tr><td><strong>Diksi</strong></td><td>"Rajin-rajinlah" (pengulangan untuk penekanan), "berilmu" (kata sifat yang bermakna positif)</td></tr>
+          <tr><td><strong>Nilai</strong></td><td>Nilai moral (pentingnya belajar), Nilai sosial (nasihat untuk generasi muda)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="example-box">
+        <h4>📝 Gurindam 12 (Raja Ali Haji): "Fasal 1"</h4>
+        <div class="teks">
+          "Barang siapa mengenal diri<br>
+          Maka telah mengenal akan Tuhan<br><br>
+          Barang siapa mengenal akan Tuhan<br>
+          Maka ia akan mengenal akan dunia"
+        </div>
+      </div>
+
+      <p><strong>Hasil Analisis:</strong></p>
+      <table>
+        <thead><tr><th>Unsur</th><th>Analisis</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Jenis</strong></td><td>Gurindam (2 baris per bait, rima a-a)</td></tr>
+          <tr><td><strong>Struktur</strong></td><td>Baris 1: Syarat (mengenal diri). Baris 2: Akibat (mengenal Tuhan)</td></tr>
+          <tr><td><strong>Tema</strong></td><td>Agama / Filsafat hidup</td></tr>
+          <tr><td><strong>Amanat</strong></td><td>Mengenal diri adalah langkah awal untuk mengenal Tuhan dan memahami kehidupan</td></tr>
+          <tr><td><strong>Rima</strong></td><td>a-a (diri-Tuhan, Tuhan-dunia)</td></tr>
+          <tr><td><strong>Nilai</strong></td><td>Nilai agama (tauhid), Nilai moral (pentingnya introspeksi diri)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>6.8 Langkah-Langkah Mengidentifikasi Unsur Puisi Rakyat</h2>
+      <p>Untuk mengidentifikasi unsur puisi rakyat secara sistematis, ikuti langkah-langkah berikut:</p>
+
+      <ol>
+        <li><strong>Baca puisi berulang-ulang</strong> — Pahami makna secara keseluruhan sebelum menganalisis bagian per bagian.</li>
+        <li><strong>Tentukan jenis puisi</strong> — Apakah pantun, syair, gurindam, atau mantra? Perhatikan jumlah baris, rima, dan struktur.</li>
+        <li><strong>Identifikasi struktur</strong> — Tentukan bagian sampiran (jika ada) dan isi, atau syarat dan akibat (untuk gurindam).</li>
+        <li><strong>Tentukan tema</strong> — Apa gagasan pokok puisi? (cinta, nasihat, alam, agama, dll.)</li>
+        <li><strong>Temukan amanat</strong> — Apa pesan moral yang ingin disampaikan?</li>
+        <li><strong>Analisis rima dan irama</strong> — Perhatikan pola rima (a-b-a-b, a-a-a-a, a-a) dan alunan bunyi.</li>
+        <li><strong>Identifikasi majas dan diksi</strong> — Cari penggunaan bahasa kiasan dan pilihan kata yang menarik.</li>
+        <li><strong>Identifikasi nilai-nilai</strong> — Apa nilai moral, sosial, budaya, atau agama yang terkandung?</li>
+      </ol>
+
+      <div class="tip-box">
+        <h4>💡 Tips Mengidentifikasi Puisi Rakyat</h4>
+        <ul>
+          <li><strong>Hafalkan pola rima</strong> — Pantun (a-b-a-b), Syair (a-a-a-a), Gurindam (a-a). Ini cara tercepat membedakan ketiganya.</li>
+          <li><strong>Perhatikan jumlah baris</strong> — Gurindam selalu 2 baris, Pantun dan Syair 4 baris.</li>
+          <li><strong>Cari kata kunci</strong> — "Barang siapa" biasanya gurindam, "Pada zaman" biasanya syair.</li>
+          <li><strong>Baca dengan suara keras</strong> — Irama dan rima akan lebih terasa saat diucapkan.</li>
+          <li><strong>Kaitkan dengan budaya</strong> — Puisi rakyat sering berkaitan dengan adat, ritual, atau kehidupan sehari-hari masyarakat.</li>
+        </ul>
+      </div>
+
+      <h2>6.9 Perbandingan Puisi Rakyat dengan Puisi Modern</h2>
+      <p>Untuk memahami kekhasan puisi rakyat, berikut perbandingannya dengan puisi modern:</p>
+
+      <table>
+        <thead>
+          <tr><th>Aspek</th><th>Puisi Rakyat</th><th>Puisi Modern</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pengarang</strong></td><td>Anonim (tidak diketahui)</td><td>Diketahui (ada nama pengarang)</td></tr>
+          <tr><td><strong>Pewarisan</strong></td><td>Lisan (mulut ke mulut)</td><td>Tulis (buku, media)</td></tr>
+          <tr><td><strong>Aturan</strong></td><td>Terikat (jumlah baris, rima, suku kata)</td><td>Bebas (tidak terikat aturan)</td></tr>
+          <tr><td><strong>Bahasa</strong></td><td>Tradisional, sering menggunakan bahasa daerah</td><td>Modern, bisa menggunakan bahasa bebas</td></tr>
+          <tr><td><strong>Tema</strong></td><td>Terbatas (nasihat, cinta, alam, agama)</td><td>Bebas (bisa tentang apa saja)</td></tr>
+          <tr><td><strong>Fungsi</strong></td><td>Upacara adat, hiburan, nasihat</td><td>Ekspresi pribadi, kritik sosial, estetika</td></tr>
+        </tbody>
+      </table>
+
+      <div class="reflect-box">
+        <h4>💭 Refleksi untuk Siswa</h4>
+        <p>Coba ingat kembali: apakah kamu pernah mendengar pantun dari orang tua atau kakek-nenekmu? Atau syair dalam pengajian? Puisi rakyat sebenarnya sangat dekat dengan kehidupan kita. Tuliskan satu pantun atau syair yang pernah kamu dengar, lalu identifikasi unsur-unsurnya menggunakan langkah-langkah yang telah dipelajari!</p>
+      </div>
+
+      <h2>Kesimpulan</h2>
+      <p>Puisi rakyat adalah warisan sastra tak ternilai dari Nusantara yang mencerminkan kearifan lokal, nilai budaya, dan pandangan hidup masyarakat. Jenis-jenis utama puisi rakyat meliputi pantun, syair, gurindam, mantra, karmina, dan talibun — masing-masing dengan struktur dan ciri khasnya sendiri.</p>
+      <p>Mengidentifikasi unsur puisi rakyat memerlukan pemahaman tentang struktur (sampiran-isi, syarat-akibat), unsur intrinsik (tema, amanat, rima, irama, majas, diksi), serta nilai-nilai yang terkandung di dalamnya. Dengan menguasai keterampilan ini, kamu tidak hanya mampu mengapresiasi keindahan puisi rakyat, tetapi juga melestarikan warisan budaya bangsa untuk generasi mendatang.</p>
+
+      <div class="ref-list">
+        <h4>📚 Daftar Pustaka</h4>
+        <ol>
+          <li>Damono, Sapardi Djoko. (2002). <em>Sastra Rakyat: Kajian Struktural dan Semiotik</em>. Jakarta: Pusat Bahasa.</li>
+          <li>Teeuw, A. (1984). <em>Sastra dan Ilmu Sastra: Pengantar Teori Sastra</em>. Jakarta: Pustaka Jaya.</li>
+          <li>Kemdikbud. (2017). <em>Buku Siswa Bahasa Indonesia SMP/MTs Kelas VII</em>. Jakarta: Pusat Kurikulum dan Perbukuan.</li>
+          <li>Raja Ali Haji. (1847). <em>Gurindam Dua Belas</em>. Riau: Kerajaan Riau-Lingga.</li>
+          <li>Hutagalung, S. (1981). <em>Pantun: Warisan Budaya Melayu</em>. Jakarta: Balai Pustaka.</li>
+          <li>Rahmanto, B. (2014). <em>Metode Pengajaran Bahasa dan Sastra</em>. Yogyakarta: Kanisius.</li>
+        </ol>
+      </div>
+
+      <div class="nav-bab">
+        <a href="5.html" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">← Pertemuan 5</a>
+        <a href="index.html#toc" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">📑 Daftar Isi</a>
+        <a href="#ujian" class="btn btn-accent">✍️ Uji Formatif</a>
+        <a href="7.html" class="btn btn-primary">Pertemuan 7: Elemen Teks Naratif →</a>
+      </div>
+
+    </div>
+
+    <!-- ============================================================
+         UJI FORMATIF PERTEMUAN 6
+         Mengidentifikasi Unsur Puisi Rakyat
+    ============================================================ -->
+    <div class="ujian" id="ujian">
+      <h2>📋 Uji Formatif Pertemuan 6</h2>
+      <p class="sub">Mengidentifikasi Unsur Puisi Rakyat • 10 Soal Pilihan Ganda + 5 Essay • Waktu: 60 menit</p>
+
+      <form id="formUjian" onsubmit="return kirimHasil(event)">
+
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px">📋 Data Peserta Ujian</h3>
+
+        <div class="form-grid">
+          <div>
+            <label>Nama Lengkap <span style="color:red">*</span></label>
+            <input type="text" name="Nama_Lengkap" id="nama" required>
+          </div>
+          <div>
+            <label>NIS (Nomor Induk Siswa) <span style="color:red">*</span></label>
+            <input type="text" name="NIS" id="nis" required>
+          </div>
+          <div>
+            <label>Kelas <span style="color:red">*</span></label>
+            <select name="Kelas" id="kelas" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option>VII-A</option><option>VII-B</option><option>VII-C</option>
+              <option>VII-D</option><option>VII-E</option><option>VII-F</option>
+            </select>
+          </div>
+          <div>
+            <label>Tanggal Ujian <span style="color:red">*</span></label>
+            <input type="date" name="Tanggal_Ujian" id="tanggal" required>
+          </div>
+          <div>
+            <label>Nama Sekolah</label>
+            <input type="text" name="Sekolah" value="SMP IT ABI Center">
+          </div>
+          <div>
+            <label>Nama Guru Pengampu</label>
+            <input type="text" name="Guru" value="Halimah Tussa'diyah, S.Pd., Gr.">
+          </div>
+          <div>
+            <label>Email (opsional)</label>
+            <input type="email" name="Email" placeholder="untuk menerima hasil">
+          </div>
+          <div>
+            <label>No. WhatsApp Orang Tua (opsional)</label>
+            <input type="text" name="WhatsApp" placeholder="08xxxxxxxxxx">
+          </div>
+        </div>
+
+        <!-- BAGIAN A: PILIHAN GANDA -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">📝 Bagian A — Pilihan Ganda (10 soal × 10 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Pilih satu jawaban yang paling tepat!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Puisi rakyat adalah puisi yang...</div>
+          <label class="opsi"><input type="radio" name="PG1" value="A"> A. Ditulis oleh pengarang terkenal</label>
+          <label class="opsi"><input type="radio" name="PG1" value="B"> B. Lahir dari masyarakat, diwariskan secara lisan, dan mencerminkan nilai budaya</label>
+          <label class="opsi"><input type="radio" name="PG1" value="C"> C. Hanya ditulis dalam bahasa daerah</label>
+          <label class="opsi"><input type="radio" name="PG1" value="D"> D. Tidak memiliki aturan struktur</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Ciri utama pantun adalah...</div>
+          <label class="opsi"><input type="radio" name="PG2" value="A"> A. 4 baris dengan rima a-a-a-a</label>
+          <label class="opsi"><input type="radio" name="PG2" value="B"> B. 2 baris dengan rima a-a</label>
+          <label class="opsi"><input type="radio" name="PG2" value="C"> C. 4 baris (2 sampiran + 2 isi) dengan rima a-b-a-b</label>
+          <label class="opsi"><input type="radio" name="PG2" value="D"> D. Bebas jumlah baris dan rima</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Perbedaan utama antara syair dan pantun adalah...</div>
+          <label class="opsi"><input type="radio" name="PG3" value="A"> A. Syair memiliki sampiran, pantun tidak</label>
+          <label class="opsi"><input type="radio" name="PG3" value="B"> B. Syair semua baris adalah isi dengan rima a-a-a-a, pantun ada sampiran dengan rima a-b-a-b</label>
+          <label class="opsi"><input type="radio" name="PG3" value="C"> C. Syair hanya 2 baris, pantun 4 baris</label>
+          <label class="opsi"><input type="radio" name="PG3" value="D"> D. Tidak ada perbedaan</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Gurindam terdiri dari...</div>
+          <label class="opsi"><input type="radio" name="PG4" value="A"> A. 4 baris dengan rima a-b-a-b</label>
+          <label class="opsi"><input type="radio" name="PG4" value="B"> B. 2 baris (syarat + akibat) dengan rima a-a</label>
+          <label class="opsi"><input type="radio" name="PG4" value="C"> C. 6 baris dengan rima kompleks</label>
+          <label class="opsi"><input type="radio" name="PG4" value="D"> D. Bebas jumlah baris</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Unsur intrinsik puisi yang berupa gagasan pokok atau ide sentral disebut...</div>
+          <label class="opsi"><input type="radio" name="PG5" value="A"> A. Amanat</label>
+          <label class="opsi"><input type="radio" name="PG5" value="B"> B. Tema</label>
+          <label class="opsi"><input type="radio" name="PG5" value="C"> C. Rima</label>
+          <label class="opsi"><input type="radio" name="PG5" value="D"> D. Majas</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">6.</div>
+          <div class="pertanyaan">Pesan moral atau ajaran yang ingin disampaikan pengarang kepada pembaca disebut...</div>
+          <label class="opsi"><input type="radio" name="PG6" value="A"> A. Tema</label>
+          <label class="opsi"><input type="radio" name="PG6" value="B"> B. Rima</label>
+          <label class="opsi"><input type="radio" name="PG6" value="C"> C. Amanat</label>
+          <label class="opsi"><input type="radio" name="PG6" value="D"> D. Diksi</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">7.</div>
+          <div class="pertanyaan">Rima pada pantun "Buah manggis di keranjang / Buah duku di dalam peti / Wahai adik yang cantik / Abang rindu setiap hari" adalah...</div>
+          <label class="opsi"><input type="radio" name="PG7" value="A"> A. a-a-a-a</label>
+          <label class="opsi"><input type="radio" name="PG7" value="B"> B. a-b-a-b</label>
+          <label class="opsi"><input type="radio" name="PG7" value="C"> C. a-a-b-b</label>
+          <label class="opsi"><input type="radio" name="PG7" value="D"> D. a-b-b-a</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">8.</div>
+          <div class="pertanyaan">Mantra adalah puisi rakyat yang...</div>
+          <label class="opsi"><input type="radio" name="PG8" value="A"> A. Hanya untuk hiburan anak-anak</label>
+          <label class="opsi"><input type="radio" name="PG8" value="B"> B. Dianggap memiliki kekuatan gaib dan digunakan dalam upacara adat</label>
+          <label class="opsi"><input type="radio" name="PG8" value="C"> C. Selalu terdiri dari 4 baris</label>
+          <label class="opsi"><input type="radio" name="PG8" value="D"> D. Hanya ada di daerah Jawa</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">9.</div>
+          <div class="pertanyaan">Langkah pertama dalam mengidentifikasi unsur puisi rakyat adalah...</div>
+          <label class="opsi"><input type="radio" name="PG9" value="A"> A. Menentukan rima</label>
+          <label class="opsi"><input type="radio" name="PG9" value="B"> B. Membaca puisi berulang-ulang untuk memahami makna</label>
+          <label class="opsi"><input type="radio" name="PG9" value="C"> C. Menghafal puisi</label>
+          <label class="opsi"><input type="radio" name="PG9" value="D"> D. Menulis ulang puisi</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">10.</div>
+          <div class="pertanyaan">Nilai yang terkandung dalam gurindam "Barang siapa mengenal diri, maka telah mengenal akan Tuhan" adalah...</div>
+          <label class="opsi"><input type="radio" name="PG10" value="A"> A. Nilai sosial</label>
+          <label class="opsi"><input type="radio" name="PG10" value="B"> B. Nilai ekonomi</label>
+          <label class="opsi"><input type="radio" name="PG10" value="C"> C. Nilai agama dan moral</label>
+          <label class="opsi"><input type="radio" name="PG10" value="D"> D. Nilai politik</label>
+        </div>
+
+        <!-- BAGIAN B: ESSAY -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">✍️ Bagian B — Essay (5 soal × 20 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Jawab dengan kalimat lengkap dan jelas!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Jelaskan perbedaan antara <strong>pantun, syair, dan gurindam</strong> minimal dalam 4 aspek (jumlah baris, struktur, rima, isi)! Berikan masing-masing satu contoh!</div>
+          <textarea name="Essay_1" id="essay1" rows="4" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Sebutkan dan jelaskan <strong>6 unsur intrinsik</strong> puisi rakyat! Berikan contoh masing-masing dari sebuah pantun atau syair!</div>
+          <textarea name="Essay_2" id="essay2" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Analisislah pantun berikut secara lengkap!<br><em>"Air dalam bertambah dalam<br>Hujan di hulu belum lagi teduh<br>Hati dendam bertambah dendam<br>Dendam dahulu belum lagi sembuh"</em><br>Tentukan: jenis, struktur, tema, amanat, rima, dan nilai yang terkandung!</div>
+          <textarea name="Essay_3" id="essay3" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Buatlah <strong>satu pantun</strong> dan <strong>satu gurindam</strong> bertema "Persahabatan"! Jelaskan struktur dan unsur intrinsik dari masing-masing karya yang kamu buat!</div>
+          <textarea name="Essay_4" id="essay4" rows="6" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Mengapa puisi rakyat penting untuk dilestarikan? Sebutkan <strong>3 alasan</strong> dan jelaskan bagaimana kamu sebagai siswa dapat berkontribusi dalam pelestarian puisi rakyat!</div>
+          <textarea name="Essay_5" id="essay5" rows="5" required></textarea>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="btn-group">
+          <button type="submit" class="btn btn-green">✉️ KIRIM HASIL & LIHAT SKOR</button>
+          <button type="button" class="btn btn-info" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-primary" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-danger" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <!-- HASIL -->
+        <div class="hasil-box" id="hasilBox">
+          <h3>📊 Hasil Uji Formatif</h3>
+          <div class="skor-display">
+            <div class="skor-item">
+              <div class="angka" id="skorPG">0</div>
+              <div class="label">Bagian A (Pilihan Ganda) / 100</div>
+            </div>
+            <div class="skor-item">
+              <div class="angka" id="skorEssay">0</div>
+              <div class="label">Bagian B (Essay) / 100</div>
+            </div>
+          </div>
+          <div class="skor-total">
+            <div class="angka" id="skorTotal">0</div>
+            <div class="label">SKOR RATA-RATA AKHIR</div>
+          </div>
+          <div class="feedback" id="feedback"></div>
+          <p style="margin-top:14px;font-size:.88rem;color:var(--muted)">📧 Hasil telah dikirim ke guru (diyahdydy30@gmail.com). Essay akan dinilai manual oleh guru.</p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <p>📧 <a href="mailto:diyahdydy30@gmail.com">diyahdydy30@gmail.com</a> | <a href="index.html">Kembali ke Beranda</a></p>
+    <p style="font-style:italic;color:#cbd5e1;margin-top:12px">"Puisi rakyat adalah cermin jiwa bangsa — melestarikannya berarti melestarikan identitas kita."</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   KUNCI JAWABAN PILIHAN GANDA
+============================================================ */
+const kunciPG = {
+  PG1:'B', PG2:'C', PG3:'B', PG4:'B', PG5:'B',
+  PG6:'C', PG7:'B', PG8:'B', PG9:'B', PG10:'C'
+};
+
+/* ============================================================
+   FUNGSI KIRIM HASIL
+============================================================ */
+function kirimHasil(e){
+  e.preventDefault();
+
+  const nama = document.getElementById('nama').value.trim();
+  const nis  = document.getElementById('nis').value.trim();
+  const kelas= document.getElementById('kelas').value;
+  const tanggal = document.getElementById('tanggal').value;
+  if(!nama || !nis || !kelas || !tanggal){
+    alert('⚠️ Mohon lengkapi data peserta (Nama, NIS, Kelas, Tanggal)!');
+    return false;
+  }
+
+  let benar = 0;
+  for(let i=1;i<=10;i++){
+    const jawaban = document.querySelector(`input[name="PG${i}"]:checked`);
+    if(jawaban && jawaban.value === kunciPG[`PG${i}`]) benar++;
+  }
+  const skorPG = benar * 10;
+
+  for(let i=1;i<=5;i++){
+    const essay = document.getElementById(`essay${i}`).value.trim();
+    if(essay.length < 20){
+      alert(`⚠️ Essay nomor ${i} terlalu singkat (minimal 20 karakter). Mohon jawab dengan lengkap!`);
+      document.getElementById(`essay${i}`).focus();
+      return false;
+    }
+  }
+
+  document.getElementById('skorPG').textContent = skorPG;
+  document.getElementById('skorEssay').textContent = '— (dinilai guru)';
+  document.getElementById('skorTotal').textContent = skorPG;
+
+  const fb = document.getElementById('feedback');
+  if(skorPG >= 80){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `🌟 <strong>Luar Biasa!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Pemahamanmu tentang puisi rakyat sangat baik!`;
+  } else if(skorPG >= 60){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `👍 <strong>Baik!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Baca kembali materi bagian yang belum dikuasai.`;
+  } else {
+    fb.className = 'feedback belum';
+    fb.innerHTML = `📚 <strong>Perlu Belajar Lagi.</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Silakan baca ulang materi Pertemuan 6 dan coba lagi.`;
+  }
+  document.getElementById('hasilBox').style.display = 'block';
+  document.getElementById('hasilBox').scrollIntoView({behavior:'smooth'});
+
+  const formData = new FormData();
+  formData.append('_subject', `Uji Formatif Pertemuan 6 - ${nama} (${kelas}) - Skor PG: ${skorPG}/100`);
+  formData.append('_template', 'table');
+  formData.append('_captcha', 'false');
+  formData.append('Pertemuan', '6 - Mengidentifikasi Unsur Puisi Rakyat');
+  formData.append('Nama_Lengkap', nama);
+  formData.append('NIS', nis);
+  formData.append('Kelas', kelas);
+  formData.append('Tanggal_Ujian', tanggal);
+  formData.append('Sekolah', document.querySelector('[name="Sekolah"]').value);
+  formData.append('Guru', document.querySelector('[name="Guru"]').value);
+  formData.append('Email_Peserta', document.querySelector('[name="Email"]').value || '-');
+  formData.append('WhatsApp', document.querySelector('[name="WhatsApp"]').value || '-');
+  formData.append('Skor_PG', `${skorPG}/100 (${benar} benar dari 10)`);
+
+  for(let i=1;i<=10;i++){
+    const j = document.querySelector(`input[name="PG${i}"]:checked`);
+    formData.append(`PG_${i}_Jawaban`, j ? j.value : 'Tidak dijawab');
+    formData.append(`PG_${i}_Kunci`, kunciPG[`PG${i}`]);
+    formData.append(`PG_${i}_Status`, (j && j.value === kunciPG[`PG${i}`]) ? '✅ Benar' : '❌ Salah');
+  }
+
+  for(let i=1;i<=5;i++){
+    formData.append(`Essay_${i}`, document.getElementById(`essay${i}`).value);
+  }
+
+  fetch('https://formsubmit.co/ajax/diyahdydy30@gmail.com', {
+    method:'POST',
+    body: formData
+  })
+  .then(r => r.json())
+  .then(data => {
+    if(data.success){
+      alert('✅ Hasil ujian berhasil dikirim ke guru!\n\nSkor PG kamu: ' + skorPG + '/100\n\nEssay akan dinilai manual oleh Bu Halimah.');
+    } else {
+      alert('⚠️ Gagal mengirim otomatis. Hasil tetap tercatat di halaman ini. Screenshot dan kirim ke guru via WhatsApp.');
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    alert('⚠️ Koneksi bermasalah. Screenshot hasil di atas dan kirim ke guru.');
+  });
+
+  return false;
+}
+
+function unduhPDF(){
+  alert('📥 Tips: Tekan Ctrl+P (atau Cmd+P di Mac), lalu pilih "Save as PDF" untuk menyimpan halaman ini sebagai PDF lengkap.');
+  window.print();
+}
+
+function unduhSkor(){
+  const nama = document.getElementById('nama').value || 'Peserta';
+  const kelas= document.getElementById('kelas').value || '-';
+  const skor = document.getElementById('skorTotal').textContent;
+  const konten =
+`HASIL UJI FORMATIF - PERTEMUAN 6
+Bahasa Indonesia Kelas 7
+Mengidentifikasi Unsur Puisi Rakyat
+=====================================
+Nama    : ${nama}
+Kelas   : ${kelas}
+Tanggal : ${new Date().toLocaleDateString('id-ID')}
+-------------------------------------
+Skor Pilihan Ganda : ${document.getElementById('skorPG').textContent}/100
+Skor Essay         : dinilai guru
+SKOR AKHIR         : ${skor}/100
+=====================================
+Dikirim otomatis via formSubmit.co
+Guru: Halimah Tussa'diyah, S.Pd., Gr.`;
+
+  const blob = new Blob([konten], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Skor_Ujian_Pertemuan6_${nama.replace(/\s+/g,'_')}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function mulaiUlang(){
+  if(confirm('🔄 Yakin ingin memulai ulang ujian? Semua jawaban akan dihapus.')){
+    document.getElementById('formUjian').reset();
+    document.getElementById('hasilBox').style.display = 'none';
+    window.scrollTo({top: document.getElementById('ujian').offsetTop - 80, behavior:'smooth'});
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  const tgl = document.getElementById('tanggal');
+  if(tgl) tgl.value = new Date().toISOString().split('T')[0];
+});
+</script>
+
+</body>
+</html>

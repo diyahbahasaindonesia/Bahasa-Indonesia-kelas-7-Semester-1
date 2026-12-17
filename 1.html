@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 1: Mengidentifikasi Isi Teks Deskripsi - Bahasa Indonesia Kelas 7</title>
+<style>
+  :root{
+    --primary:#0f766e; --primary-dark:#134e4a; --accent:#f59e0b;
+    --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+    --success:#16a34a; --danger:#dc2626; --info:#0284c7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  nav{position:sticky;top:0;z-index:100;background:var(--primary-dark);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  nav .container{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .logo{color:#fff;font-weight:700}
+  .nav-links{display:flex;gap:20px;flex-wrap:wrap}
+  .nav-links a{color:#d1fae5;font-size:.92rem;font-weight:600}
+  .nav-links a:hover{color:var(--accent);text-decoration:none}
+
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+  .hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 55%,#0d9488);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:6px 18px;border-radius:30px;font-size:.82rem;letter-spacing:1px;margin-bottom:18px}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.25;margin-bottom:12px}
+  .hero .subtitle{font-size:clamp(1rem,2.3vw,1.2rem);color:#a7f3d0;max-width:780px;margin:0 auto 14px}
+  .hero .author-line{font-size:.95rem;color:#fde68a;margin-bottom:26px}
+  .btn{display:inline-block;padding:12px 26px;border-radius:8px;font-weight:700;margin:5px;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-accent{background:var(--accent);color:#1e293b}
+  .btn-accent:hover{background:#fbbf24;transform:translateY(-2px);text-decoration:none}
+  .btn-outline{border:2px solid #fff;color:#fff;background:transparent}
+  .btn-outline:hover{background:#fff;color:var(--primary-dark);text-decoration:none}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);text-decoration:none}
+  .btn-green{background:var(--success);color:#fff}
+  .btn-green:hover{background:#15803d;transform:translateY(-2px);text-decoration:none}
+  .btn-info{background:var(--info);color:#fff}
+  .btn-info:hover{background:#0369a1;transform:translateY(-2px);text-decoration:none}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-danger:hover{background:#b91c1c;transform:translateY(-2px);text-decoration:none}
+
+  section{padding:55px 0}
+  .alt{background:#fff}
+  .section-title{text-align:center;font-size:1.7rem;color:var(--primary-dark);margin-bottom:8px}
+  .section-sub{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 40px}
+
+  .content{background:#fff;border-radius:14px;box-shadow:0 5px 16px rgba(0,0,0,.07);padding:36px;margin-bottom:30px}
+  .content h2{color:var(--primary-dark);font-size:1.5rem;margin:30px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--accent)}
+  .content h2:first-child{margin-top:0}
+  .content h3{color:var(--primary);font-size:1.18rem;margin:22px 0 10px}
+  .content p{margin-bottom:14px;color:#334155;text-align:justify}
+  .content ul, .content ol{margin:10px 0 16px 28px;color:#334155}
+  .content li{margin-bottom:6px}
+
+  .lead{font-size:1.08rem;color:#475569;font-style:italic;border-left:4px solid var(--accent);padding:14px 20px;background:#fffbeb;border-radius:8px;margin:20px 0}
+
+  .concept-box{background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border-left:5px solid var(--primary);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .concept-box h4{color:var(--primary-dark);margin-bottom:10px;font-size:1.1rem}
+  .concept-box ul{margin:8px 0 0 22px}
+
+  .video-box{background:#1e293b;color:#fff;padding:30px;border-radius:12px;text-align:center;margin:26px 0}
+  .video-box .play{font-size:3rem;margin-bottom:10px}
+  .video-box p{color:#cbd5e1;margin-bottom:6px}
+  .video-box small{color:#94a3b8}
+
+  .case-box{background:#fef3c7;border-left:5px solid var(--accent);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .case-box h4{color:#92400e;margin-bottom:10px}
+  .case-box .hasil{background:#fff;border-radius:8px;padding:12px 16px;margin-top:12px;font-weight:600;color:var(--primary-dark)}
+
+  .tip-box{background:#dcfce7;border-left:5px solid var(--success);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .tip-box h4{color:#166534;margin-bottom:10px}
+
+  .warn-box{background:#fee2e2;border-left:5px solid var(--danger);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .warn-box h4{color:#991b1b;margin-bottom:10px}
+
+  .reflect-box{background:#ede9fe;border-left:5px solid #7c3aed;padding:22px 26px;border-radius:10px;margin:22px 0}
+  .reflect-box h4{color:#5b21b6;margin-bottom:10px}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+  table th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left;font-size:.92rem}
+  table td{padding:11px 14px;border-bottom:1px solid #e2e8f0;font-size:.93rem;vertical-align:top}
+  table tr:last-child td{border-bottom:none}
+  table tr:nth-child(even){background:#f8fafc}
+
+  .example-box{background:#f0f9ff;border:2px dashed var(--info);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .example-box h4{color:var(--info);margin-bottom:10px}
+  .example-box .teks{background:#fff;padding:16px 20px;border-radius:8px;font-style:italic;color:#334155;margin:12px 0;border-left:3px solid var(--info)}
+
+  .ref-list{background:#f8fafc;padding:20px 26px;border-radius:10px;margin:20px 0}
+  .ref-list ol{margin:0 0 0 22px}
+  .ref-list li{margin-bottom:8px;color:#475569;font-size:.92rem}
+
+  .nav-bab{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:30px 0}
+  .nav-bab a{flex:1;min-width:200px;text-align:center}
+
+  /* ===== UJI FORMATIF ===== */
+  .ujian{background:linear-gradient(135deg,#f0fdfa,#fff);border:2px solid var(--primary);border-radius:16px;padding:36px;margin-top:40px}
+  .ujian h2{color:var(--primary-dark);text-align:center;margin-bottom:6px}
+  .ujian .sub{text-align:center;color:var(--muted);margin-bottom:26px}
+  .ujian label{display:block;font-weight:600;margin:14px 0 6px;color:var(--primary-dark);font-size:.95rem}
+  .ujian input[type="text"],
+  .ujian input[type="date"],
+  .ujian input[type="email"],
+  .ujian select,
+  .ujian textarea{width:100%;padding:11px 14px;border:2px solid #cbd5e1;border-radius:8px;font-size:.95rem;font-family:inherit;transition:.2s}
+  .ujian input:focus, .ujian select:focus, .ujian textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+  .ujian textarea{resize:vertical;min-height:90px}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+
+  .soal{background:#fff;border-radius:10px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .soal .nomor{font-weight:700;color:var(--primary);margin-bottom:8px}
+  .soal .pertanyaan{margin-bottom:12px;color:#334155}
+  .soal label.opsi{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;transition:.2s;margin-bottom:4px}
+  .soal label.opsi:hover{background:#f0fdfa}
+  .soal input[type="radio"]{margin-top:4px;accent-color:var(--primary)}
+
+  .hasil-box{background:#fff;border:3px solid var(--primary);border-radius:12px;padding:26px;margin:26px 0;display:none}
+  .hasil-box h3{color:var(--primary-dark);margin-bottom:14px;text-align:center}
+  .skor-display{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .skor-item{background:#f0fdfa;padding:18px;border-radius:10px;text-align:center}
+  .skor-item .angka{font-size:2rem;font-weight:700;color:var(--primary)}
+  .skor-item .label{font-size:.88rem;color:var(--muted)}
+  .skor-total{background:var(--primary);color:#fff;padding:18px;border-radius:10px;text-align:center}
+  .skor-total .angka{font-size:2.4rem;font-weight:700}
+  .feedback{margin-top:14px;padding:14px;border-radius:8px;font-size:.93rem}
+  .feedback.lulus{background:#dcfce7;color:#166534;border-left:4px solid var(--success)}
+  .feedback.belum{background:#fee2e2;color:#991b1b;border-left:4px solid var(--danger)}
+
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+
+  footer{background:#0f172a;color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem;margin-top:40px}
+  footer a{color:#5eead4}
+
+  @media(max-width:720px){
+    .content{padding:22px}
+    .ujian{padding:22px}
+    .skor-display{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">📘 Bahasa Indonesia Kelas 7</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang Buku</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="badge">BAB 1 • TEKS DESKRIPSI • PERTEMUAN 1</span>
+    <h1>Mengidentifikasi Isi Teks Deskripsi</h1>
+    <p class="subtitle">Memahami pengertian, ciri, struktur, dan cara mengidentifikasi isi teks deskripsi secara sistematis untuk membangun kemampuan membaca kritis siswa Kelas VII.</p>
+    <p class="author-line">Oleh: Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <a href="#sub1" class="btn btn-accent">📖 Mulai Membaca</a>
+    <a href="index.html#toc" class="btn btn-outline">📑 Kembali ke Daftar Isi</a>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+
+    <div class="content">
+
+      <h2 id="sub1">Pendahuluan</h2>
+      <p>Pernahkah kamu membaca sebuah teks yang membuatmu seolah-olah <em>melihat, mendengar, mencium, atau menyentuh</em> apa yang digambarkan penulis? Itulah kekuatan <strong>teks deskripsi</strong> — jenis teks yang melukiskan objek, tempat, peristiwa, atau suasana dengan kata-kata sehingga pembaca seolah-olah mengalaminya sendiri.</p>
+      <p>Dalam kehidupan sehari-hari, teks deskripsi kita jumpai di mana-mana: brosur wisata, caption media sosial tentang makanan favorit, ulasan hotel, hingga paragraf pembuka novel. Kemampuan mengidentifikasi isi teks deskripsi merupakan <strong>landasan penting</strong> bagi siswa Kelas VII untuk memahami bagaimana penulis menyampaikan informasi secara konkret dan hidup melalui bahasa.</p>
+      <p>Pertemuan ini akan membimbingmu memahami apa itu teks deskripsi, ciri-cirinya, strukturnya, jenis-jenisnya, serta langkah-langkah praktis mengidentifikasi isinya. Di akhir bab, kamu akan mengerjakan <strong>Uji Formatif</strong> untuk mengukur pemahamanmu.</p>
+
+      <div class="lead">
+        🎯 <strong>Tujuan Pembelajaran:</strong> Setelah mempelajari materi ini, siswa mampu (1) menjelaskan pengertian teks deskripsi, (2) mengidentifikasi ciri kebahasaan teks deskripsi, (3) membedakan teks deskripsi subjektif dan objektif, (4) menentukan struktur teks deskripsi, serta (5) mengidentifikasi isi teks deskripsi secara sistematis.
+      </div>
+
+      <div class="video-box">
+        <div class="play">🎬</div>
+        <p><strong>Video Pengantar: Apa Itu Teks Deskripsi?</strong></p>
+        <p>Tonton video ini untuk memahami konsep dasar teks deskripsi sebelum membaca materi.</p>
+        <small>Sumber: YouTube / Kanal Bahasa Indonesia — "Mengenal Teks Deskripsi"</small>
+      </div>
+
+      <div class="concept-box">
+        <h4>🔑 Konsep Kunci</h4>
+        <ul>
+          <li><strong>Teks Deskripsi:</strong> Teks yang menggambarkan objek secara rinci sehingga pembaca seolah-olah melihat, mendengar, atau merasakannya sendiri.</li>
+          <li><strong>Identifikasi Isi:</strong> Kegiatan menemukan informasi pokok, objek yang digambarkan, serta kesan yang ingin disampaikan penulis.</li>
+          <li><strong>Panjaindra:</strong> Lima indra (penglihatan, pendengaran, penciuman, pengecapan, perabaan) yang sering задействованы dalam teks deskripsi.</li>
+        </ul>
+      </div>
+
+      <h2>1.1 Pengertian Teks Deskripsi</h2>
+      <p>Kata <em>deskripsi</em> berasal dari bahasa Latin <strong>describere</strong> yang berarti "menulis tentang" atau "melukiskan". Menurut <strong>Keraf (2007)</strong>, deskripsi adalah sebuah bentuk tulisan yang berusaha menyajikan suatu objek atau suatu hal sedemikian rupa sehingga objek itu seolah-olah berada di depan mata kepala pembaca.</p>
+      <p>Sementara itu, <strong>Tarigan (2013)</strong> mendefinisikan deskripsi sebagai tulisan yang berusaha menggambarkan suatu objek dengan sejelas-jelasnya sehingga pembaca mendapat kesan seolah-olah melihat, mendengar, mencium, atau meraba objek yang dideskripsikan.</p>
+      <p>Dari kedua pendapat tersebut, dapat disimpulkan bahwa <strong>teks deskripsi</strong> adalah teks yang berisi penggambaran suatu objek, tempat, atau peristiwa secara jelas dan terperinci dengan melibatkan panjaindra, sehingga pembaca seolah-olah mengalami langsung apa yang digambarkan.</p>
+
+      <div class="case-box">
+        <h4>📖 Contoh Nyata dalam Kehidupan Sehari-hari</h4>
+        <p>Baca dua kalimat berikut dan rasakan perbedaannya:</p>
+        <p><strong>Kalimat A:</strong> "Pantai itu indah."</p>
+        <p><strong>Kalimat B:</strong> "Pantai Parangtritis membentang luas dengan pasir hitamnya yang lembut. Ombak bergulung-gulung memecah di karang, mengeluarkan suara gemuruh yang berirama. Angin laut membawa aroma asin yang segar, sementara matahari sore menyapu langit dengan gradasi jingga keemasan."</p>
+        <div class="hasil">💡 Kalimat B adalah deskripsi — karena melibatkan penglihatan, pendengaran, penciuman, dan perabaan, sehingga pembaca seolah-olah berada di sana.</div>
+      </div>
+
+      <h2>1.2 Ciri-Ciri Teks Deskripsi</h2>
+      <p>Teks deskripsi memiliki ciri-ciri khas yang membedakannya dari jenis teks lain (narasi, eksposisi, argumentasi). Berikut ciri-ciri utamanya:</p>
+
+      <table>
+        <thead>
+          <tr><th>No</th><th>Ciri-Ciri</th><th>Penjelasan</th><th>Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Menggambarkan objek secara khusus</td><td>Objek yang dideskripsikan bersifat spesifik, bukan umum</td><td>"Pasar Beringharjo" bukan sekadar "sebuah pasar"</td></tr>
+          <tr><td>2</td><td>Melibatkan panjaindra</td><td>Menggunakan kata-kata yang merangsang lima indra</td><td>"harum melati", "kasar seperti amplas", "manis legit"</td></tr>
+          <tr><td>3</td><td>Bersifat konkret dan rinci</td><td>Menyajikan detail yang dapat dibayangkan pembaca</td><td>"berwarna merah menyala dengan kelopak berlapis-lapis"</td></tr>
+          <tr><td>4</td><td>Banyak menggunakan kata sifat (adjektiva)</td><td>Kata sifat mendominasi untuk melukiskan objek</td><td>"indah", "sejuk", "ramai", "harum"</td></tr>
+          <tr><td>5</td><td>Menggunakan kata keterangan (adverbia)</td><td>Memperjelas cara, tempat, waktu</td><td>"dengan lembut", "di sudut ruangan", "pagi hari"</td></tr>
+          <tr><td>6</td><td>Memuat informasi faktual tentang objek</td><td>Berdasarkan pengamatan nyata, bukan khayalan</td><td>Ciri fisik, lokasi, suasana objek</td></tr>
+        </tbody>
+      </table>
+
+      <h2>1.3 Struktur Teks Deskripsi</h2>
+      <p>Menurut <strong>Kemdikbud (2017)</strong>, teks deskripsi yang utuh terdiri atas tiga struktur utama:</p>
+
+      <table>
+        <thead>
+          <tr><th>Struktur</th><th>Fungsi</th><th>Isi</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Identifikasi</strong></td>
+            <td>Pengenalan objek yang akan dideskripsikan</td>
+            <td>Nama objek, lokasi, gambaran umum, atau pernyataan pembuka tentang objek</td>
+          </tr>
+          <tr>
+            <td><strong>2. Deskripsi Bagian</strong></td>
+            <td>Penggambaran rinci bagian-bagian objek</td>
+            <td>Ciri fisik, sifat, suasana, atau detail spesifik objek yang diuraikan secara sistematis</td>
+          </tr>
+          <tr>
+            <td><strong>3. Simpulan / Kesan</strong></td>
+            <td>Penutup yang berisi kesan penulis terhadap objek</td>
+            <td>Perasaan, pendapat, atau harapan penulis tentang objek yang dideskripsikan</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="example-box">
+        <h4>📝 Contoh Analisis Struktur Teks Deskripsi</h4>
+        <div class="teks">
+          <strong>[Identifikasi]</strong> Rumah nenekku terletak di kaki Gunung Merapi, dikelilingi sawah hijau yang membentang sejauh mata memandang. Rumah itu sudah berdiri sejak lima puluh tahun lalu.<br><br>
+          <strong>[Deskripsi Bagian]</strong> Dindingnya terbuat dari kayu jati tua yang berwarna cokelat gelap. Atapnya masih menggunakan genteng tanah liat berwarna merah bata. Di teras depan, ada dua kursi goyang dari rotan yang selalu menjadi tempat nenek duduk setiap sore. Udara di sekitar rumah terasa sejuk, terutama pagi hari ketika kabut tipis menyelimuti pepohonan.<br><br>
+          <strong>[Simpulan/Kesan]</strong> Rumah nenek adalah tempat paling menenangkan yang pernah aku kunjungi. Setiap kali pulang ke sana, hatiku selalu merasa damai.
+        </div>
+      </div>
+
+      <h2>1.4 Jenis-Jenis Teks Deskripsi</h2>
+      <p>Berdasarkan sifat penggambarannya, teks deskripsi dibedakan menjadi dua jenis utama:</p>
+
+      <table>
+        <thead>
+          <tr><th>Aspek Perbandingan</th><th>Deskripsi Objektif</th><th>Deskripsi Subjektif</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pengertian</strong></td><td>Menggambarkan objek sesuai keadaan sebenarnya, tanpa opini penulis</td><td>Menggambarkan objek berdasarkan kesan atau perasaan pribadi penulis</td></tr>
+          <tr><td><strong>Sifat</strong></td><td>Faktual, netral, ilmiah</td><td>Emosional, personal, impresionistis</td></tr>
+          <tr><td><strong>Tujuan</strong></td><td>Memberikan informasi yang akurat tentang objek</td><td>Menyampaikan kesan atau pengalaman pribadi terhadap objek</td></tr>
+          <tr><td><strong>Penggunaan</strong></td><td>Buku pelajaran, ensiklopedia, laporan ilmiah, brosur wisata resmi</td><td>Cerpen, diary, blog pribadi, ulasan subjektif</td></tr>
+          <tr><td><strong>Contoh Kalimat</strong></td><td>"Gunung Merapi memiliki ketinggian 2.930 mdpl dan terletak di perbatasan Jawa Tengah dan DIY."</td><td>"Gunung Merapi tampak gagah dan misterius, seolah menyimpan seribu cerita di balik asapnya."</td></tr>
+        </tbody>
+      </table>
+
+      <h2>1.5 Langkah-Langkah Mengidentifikasi Isi Teks Deskripsi</h2>
+      <p>Mengidentifikasi isi teks deskripsi memerlukan strategi membaca yang sistematis. Berikut langkah-langkah yang dapat kamu ikuti:</p>
+
+      <ol>
+        <li><strong>Baca teks secara keseluruhan</strong> — Pahami gambaran umum sebelum masuk ke detail.</li>
+        <li><strong>Tentukan objek yang dideskripsikan</strong> — Apa yang dilukiskan penulis? (tempat, benda, orang, suasana)</li>
+        <li><strong>Temukan kalimat utama tiap paragraf</strong> — Biasanya berada di awal atau akhir paragraf.</li>
+        <li><strong>Identifikasi ciri-ciri objek</strong> — Catat kata sifat, kata keterangan, dan detail panjaindra yang digunakan.</li>
+        <li><strong>Tentukan struktur teks</strong> — Bagian mana yang merupakan identifikasi, deskripsi bagian, dan simpulan/kesan.</li>
+        <li><strong>Simpulkan isi teks</strong> — Rumuskan kembali dengan kalimat sendiri: "Teks ini mendeskripsikan ... dengan menonjolkan ..."</li>
+      </ol>
+
+      <div class="tip-box">
+        <h4>💡 Tips Praktis Mengidentifikasi Isi Teks Deskripsi</h4>
+        <ul>
+          <li>Gunakan <strong>pensil warna berbeda</strong> untuk menandai: kuning = objek, hijau = kata sifat, biru = detail panjaindra.</li>
+          <li>Buat <strong>peta pikiran (mind map)</strong> sederhana: objek di tengah, cabang-cabangnya adalah ciri-ciri yang ditemukan.</li>
+          <li>Tanyakan pada diri sendiri: <em>"Apa yang ingin penulis sampaikan tentang objek ini?"</em></li>
+          <li>Bandingkan dengan pengalaman pribadimu — apakah deskripsi penulis sesuai dengan yang kamu ketahui?</li>
+        </ul>
+      </div>
+
+      <h2>1.6 Contoh Teks Deskripsi dan Analisisnya</h2>
+
+      <div class="example-box">
+        <h4>📝 Teks: "Pasar Tradisional Bringharjo"</h4>
+        <div class="teks">
+          Pasar Bringharjo adalah pasar tradisional tertua di Yogyakarta yang terletak di Jalan Margo Mulyo, tidak jauh dari Keraton Yogyakarta. Pasar ini telah berdiri sejak zaman Sultan Hamengkubuwono I dan hingga kini tetap ramai dikunjungi.<br><br>
+          Begitu memasuki pintu utama, aroma rempah-rempah dan bunga melati langsung menyapa hidung. Deretan kios di sisi kanan menjual berbagai jenis kain batik dengan motif parang, kawung, dan nitik yang berwarna-warni. Di sisi kiri, pedagang bunga segar menata melati, mawar, dan kenanga dalam keranjang bambu. Suara tawar-menawar antara pembeli dan penjual bersahut-sahutan, menciptakan suasana yang hidup dan khas.<br><br>
+          Pasar Bringharjo bukan sekadar tempat berbelanja, melainkan juga pusat kebudayaan Jawa yang masih lestari. Setiap kunjungan ke sini selalu meninggalkan kesan hangat dan penuh warna.
+        </div>
+      </div>
+
+      <p><strong>Hasil Identifikasi:</strong></p>
+      <table>
+        <thead><tr><th>Aspek</th><th>Hasil Identifikasi</th></tr></thead>
+        <tbody>
+          <tr><td>Objek</td><td>Pasar Tradisional Bringharjo, Yogyakarta</td></tr>
+          <tr><td>Lokasi</td><td>Jalan Margo Mulyo, dekat Keraton Yogyakarta</td></tr>
+          <tr><td>Ciri Fisik</td><td>Pasar tertua, deretan kios batik, kios bunga segar, keranjang bambu</td></tr>
+          <tr><td>Panjaindra</td><td>Penciuman (aroma rempah, melati), Penglihatan (batik warna-warni), Pendengaran (suara tawar-menawar)</td></tr>
+          <tr><td>Struktur</td><td>Identifikasi (paragraf 1) → Deskripsi Bagian (paragraf 2) → Kesan (paragraf 3)</td></tr>
+          <tr><td>Jenis</td><td>Deskripsi objektif dengan sentuhan subjektif di paragraf penutup</td></tr>
+          <tr><td>Isi Pokok</td><td>Pasar Bringharjo adalah pasar tradisional bersejarah di Yogyakarta yang ramai, menjual batik dan bunga, serta menjadi pusat kebudayaan Jawa.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="reflect-box">
+        <h4>💭 Refleksi untuk Siswa</h4>
+        <p>Coba ingat kembali tempat favoritmu — bisa jadi kamar, warung dekat rumah, atau lapangan sekolah. Bayangkan kamu harus mendeskripsikannya kepada teman yang belum pernah ke sana. Detail apa saja yang akan kamu sebutkan? Latihan imajinasi ini adalah langkah awal menjadi penulis deskripsi yang handal!</p>
+      </div>
+
+      <h2>1.7 Perbedaan Teks Deskripsi dengan Teks Lain</h2>
+      <p>Seringkali siswa bingung membedakan teks deskripsi dengan teks narasi atau eksposisi. Tabel berikut membantu membedakannya:</p>
+
+      <table>
+        <thead>
+          <tr><th>Aspek</th><th>Teks Deskripsi</th><th>Teks Narasi</th><th>Teks Eksposisi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Tujuan</strong></td><td>Menggambarkan objek secara rinci</td><td>Menceritakan peristiwa/kejadian</td><td>Memaparkan informasi/pengetahuan</td></tr>
+          <tr><td><strong>Fokus</strong></td><td>Ciri, sifat, suasana objek</td><td>Alur cerita (awal-tengah-akhir)</td><td>Fakta, data, argumentasi</td></tr>
+          <tr><td><strong>Ciri Bahasa</strong></td><td>Banyak kata sifat & panjaindra</td><td>Banyak kata kerja & kronologi</td><td>Banyak istilah & data</td></tr>
+          <tr><td><strong>Contoh</strong></td><td>"Kucingku berbulu putih lembut dengan mata biru jernih."</td><td>"Kemarin aku menemukan kucing liar di halaman."</td><td>"Kucing adalah hewan mamalia karnivora."</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Kesimpulan</h2>
+      <p>Teks deskripsi adalah teks yang melukiskan objek secara rinci dengan melibatkan panjaindra, sehingga pembaca seolah-olah mengalami langsung. Teks ini memiliki struktur tiga bagian: <strong>identifikasi, deskripsi bagian, dan simpulan/kesan</strong>. Berdasarkan sifatnya, teks deskripsi dibedakan menjadi <strong>objektif</strong> (faktual) dan <strong>subjektif</strong> (berdasarkan kesan pribadi).</p>
+      <p>Mengidentifikasi isi teks deskripsi memerlukan langkah sistematis: membaca keseluruhan, menentukan objek, menemukan kalimat utama, mencatat ciri-ciri, menentukan struktur, dan menyimpulkan isi. Kemampuan ini menjadi fondasi penting untuk mempelajari teks deskripsi lebih lanjut di pertemuan-pertemuan berikutnya.</p>
+
+      <div class="ref-list">
+        <h4>📚 Daftar Pustaka</h4>
+        <ol>
+          <li>Keraf, Gorys. (2007). <em>Diksi dan Gaya Bahasa</em>. Jakarta: Gramedia Pustaka Utama.</li>
+          <li>Tarigan, Henry Guntur. (2013). <em>Menulis sebagai Suatu Keterampilan Berbahasa</em>. Bandung: Angkasa.</li>
+          <li>Kemdikbud. (2017). <em>Buku Siswa Bahasa Indonesia SMP/MTs Kelas VII</em>. Jakarta: Pusat Kurikulum dan Perbukuan.</li>
+          <li>Rahmanto, B. (2014). <em>Metode Pengajaran Bahasa dan Sastra</em>. Yogyakarta: Kanisius.</li>
+          <li>Parera, J.D. (2004). <em>Menulis Tertib dan Sistematis</em>. Jakarta: Erlangga.</li>
+        </ol>
+      </div>
+
+      <div class="nav-bab">
+        <a href="index.html#toc" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">📑 Daftar Isi</a>
+        <a href="#ujian" class="btn btn-accent">✍️ Uji Formatif</a>
+        <a href="2.html" class="btn btn-primary">Pertemuan 2: Unsur Kebahasaan →</a>
+      </div>
+
+    </div>
+
+    <!-- ============================================================
+         UJI FORMATIF PERTEMUAN 1
+         Mengidentifikasi Isi Teks Deskripsi
+    ============================================================= -->
+    <div class="ujian" id="ujian">
+      <h2>📋 Uji Formatif Pertemuan 1</h2>
+      <p class="sub">Mengidentifikasi Isi Teks Deskripsi • 10 Soal Pilihan Ganda + 5 Essay • Waktu: 60 menit</p>
+
+      <form id="formUjian" onsubmit="return kirimHasil(event)">
+
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px">📋 Data Peserta Ujian</h3>
+
+        <div class="form-grid">
+          <div>
+            <label>Nama Lengkap <span style="color:red">*</span></label>
+            <input type="text" name="Nama_Lengkap" id="nama" required>
+          </div>
+          <div>
+            <label>NIS (Nomor Induk Siswa) <span style="color:red">*</span></label>
+            <input type="text" name="NIS" id="nis" required>
+          </div>
+          <div>
+            <label>Kelas <span style="color:red">*</span></label>
+            <select name="Kelas" id="kelas" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option>VII-A</option><option>VII-B</option><option>VII-C</option>
+              <option>VII-D</option><option>VII-E</option><option>VII-F</option>
+            </select>
+          </div>
+          <div>
+            <label>Tanggal Ujian <span style="color:red">*</span></label>
+            <input type="date" name="Tanggal_Ujian" id="tanggal" required>
+          </div>
+          <div>
+            <label>Nama Sekolah</label>
+            <input type="text" name="Sekolah" value="SMP IT ABI Center">
+          </div>
+          <div>
+            <label>Nama Guru Pengampu</label>
+            <input type="text" name="Guru" value="Halimah Tussa'diyah, S.Pd., Gr.">
+          </div>
+          <div>
+            <label>Email (opsional)</label>
+            <input type="email" name="Email" placeholder="untuk menerima hasil">
+          </div>
+          <div>
+            <label>No. WhatsApp Orang Tua (opsional)</label>
+            <input type="text" name="WhatsApp" placeholder="08xxxxxxxxxx">
+          </div>
+        </div>
+
+        <!-- BAGIAN A: PILIHAN GANDA -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">📝 Bagian A — Pilihan Ganda (10 soal × 10 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Pilih satu jawaban yang paling tepat!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Kata "deskripsi" berasal dari bahasa Latin <em>describere</em> yang berarti...</div>
+          <label class="opsi"><input type="radio" name="PG1" value="A"> A. Menceritakan kisah</label>
+          <label class="opsi"><input type="radio" name="PG1" value="B"> B. Menulis tentang / melukiskan</label>
+          <label class="opsi"><input type="radio" name="PG1" value="C"> C. Meyakinkan pembaca</label>
+          <label class="opsi"><input type="radio" name="PG1" value="D"> D. Memaparkan argumen</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Ciri utama teks deskripsi yang membedakannya dari teks lain adalah...</div>
+          <label class="opsi"><input type="radio" name="PG2" value="A"> A. Memiliki alur cerita yang kronologis</label>
+          <label class="opsi"><input type="radio" name="PG2" value="B"> B. Melibatkan panjaindra dalam menggambarkan objek</label>
+          <label class="opsi"><input type="radio" name="PG2" value="C"> C. Berisi data statistik dan grafik</label>
+          <label class="opsi"><input type="radio" name="PG2" value="D"> D. Menyajikan pendapat penulis tentang isu</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Struktur teks deskripsi yang benar secara berurutan adalah...</div>
+          <label class="opsi"><input type="radio" name="PG3" value="A"> A. Orientasi – Komplikasi – Resolusi</label>
+          <label class="opsi"><input type="radio" name="PG3" value="B"> B. Tesis – Argumen – Penegasan</label>
+          <label class="opsi"><input type="radio" name="PG3" value="C"> C. Identifikasi – Deskripsi Bagian – Simpulan/Kesan</label>
+          <label class="opsi"><input type="radio" name="PG3" value="D"> D. Pernyataan umum – Deret penjelas – Interpretasi</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Perhatikan kalimat berikut:<br><em>"Bunga mawar itu berwarna merah menyala dengan kelopak berlapis-lapis yang lembut saat disentuh."</em><br>Kalimat tersebut melibatkan panjaindra...</div>
+          <label class="opsi"><input type="radio" name="PG4" value="A"> A. Penglihatan dan perabaan</label>
+          <label class="opsi"><input type="radio" name="PG4" value="B"> B. Pendengaran dan penciuman</label>
+          <label class="opsi"><input type="radio" name="PG4" value="C"> C. Pengecapan dan penglihatan</label>
+          <label class="opsi"><input type="radio" name="PG4" value="D"> D. Perabaan dan pendengaran</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Teks deskripsi yang menggambarkan objek sesuai fakta tanpa melibatkan perasaan penulis disebut deskripsi...</div>
+          <label class="opsi"><input type="radio" name="PG5" value="A"> A. Subjektif</label>
+          <label class="opsi"><input type="radio" name="PG5" value="B"> B. Objektif</label>
+          <label class="opsi"><input type="radio" name="PG5" value="C"> C. impresionistis</label>
+          <label class="opsi"><input type="radio" name="PG5" value="D"> D. sugestif</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">6.</div>
+          <div class="pertanyaan">Manakah kalimat berikut yang merupakan contoh deskripsi <strong>subjektif</strong>?</div>
+          <label class="opsi"><input type="radio" name="PG6" value="A"> A. "Gunung Merapi memiliki ketinggian 2.930 mdpl."</label>
+          <label class="opsi"><input type="radio" name="PG6" value="B"> B. "Pantai Parangtritis terletak di Kabupaten Bantul, DIY."</label>
+          <label class="opsi"><input type="radio" name="PG6" value="C"> C. "Gunung Merapi tampak gagah dan misterius, seolah menyimpan seribu cerita."</label>
+          <label class="opsi"><input type="radio" name="PG6" value="D"> D. "Suhu di puncak Merapi berkisar 10–15°C."</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">7.</div>
+          <div class="pertanyaan">Langkah <strong>pertama</strong> dalam mengidentifikasi isi teks deskripsi adalah...</div>
+          <label class="opsi"><input type="radio" name="PG7" value="A"> A. Menentukan struktur teks</label>
+          <label class="opsi"><input type="radio" name="PG7" value="B"> B. Membaca teks secara keseluruhan</label>
+          <label class="opsi"><input type="radio" name="PG7" value="C"> C. Menulis simpulan</label>
+          <label class="opsi"><input type="radio" name="PG7" value="D"> D. Mencatat kata sifat</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">8.</div>
+          <div class="pertanyaan">Kata yang paling dominan digunakan dalam teks deskripsi adalah...</div>
+          <label class="opsi"><input type="radio" name="PG8" value="A"> A. Kata kerja (verba)</label>
+          <label class="opsi"><input type="radio" name="PG8" value="B"> B. Kata sambung (konjungsi)</label>
+          <label class="opsi"><input type="radio" name="PG8" value="C"> C. Kata sifat (adjektiva)</label>
+          <label class="opsi"><input type="radio" name="PG8" value="D"> D. Kata ganti (pronomina)</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">9.</div>
+          <div class="pertanyaan">Bagian struktur teks deskripsi yang berisi penggambaran rinci bagian-bagian objek disebut...</div>
+          <label class="opsi"><input type="radio" name="PG9" value="A"> A. Identifikasi</label>
+          <label class="opsi"><input type="radio" name="PG9" value="B"> B. Deskripsi Bagian</label>
+          <label class="opsi"><input type="radio" name="PG9" value="C"> C. Orientasi</label>
+          <label class="opsi"><input type="radio" name="PG9" value="D"> D. Koda</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">10.</div>
+          <div class="pertanyaan">Perbedaan utama teks deskripsi dengan teks narasi adalah...</div>
+          <label class="opsi"><input type="radio" name="PG10" value="A"> A. Deskripsi menggambarkan objek, narasi menceritakan peristiwa</label>
+          <label class="opsi"><input type="radio" name="PG10" value="B"> B. Deskripsi lebih panjang dari narasi</label>
+          <label class="opsi"><input type="radio" name="PG10" value="C"> C. Narasi menggunakan kata sifat, deskripsi menggunakan kata kerja</label>
+          <label class="opsi"><input type="radio" name="PG10" value="D"> D. Tidak ada perbedaan</label>
+        </div>
+
+        <!-- BAGIAN B: ESSAY -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">✍️ Bagian B — Essay (5 soal × 20 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Jawab dengan kalimat lengkap dan jelas!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Jelaskan pengertian teks deskripsi menurut pendapatmu sendiri, dan berikan <strong>satu contoh</strong> situasi sehari-hari di mana teks deskripsi digunakan!</div>
+          <textarea name="Essay_1" id="essay1" rows="4" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Sebutkan dan jelaskan <strong>tiga ciri utama</strong> teks deskripsi, lalu berikan contoh kalimat untuk masing-masing ciri!</div>
+          <textarea name="Essay_2" id="essay2" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Bandingkan teks deskripsi <strong>objektif</strong> dan <strong>subjektif</strong>! Berikan masing-masing satu contoh kalimat dan jelaskan perbedaannya!</div>
+          <textarea name="Essay_3" id="essay3" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Tuliskan sebuah paragraf deskripsi singkat (5–7 kalimat) tentang <strong>ruang kelasmu</strong> dengan melibatkan minimal <strong>tiga panjaindra</strong>! Tandai bagian yang menggunakan masing-masing indra!</div>
+          <textarea name="Essay_4" id="essay4" rows="6" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Jelaskan <strong>langkah-langkah</strong> mengidentifikasi isi teks deskripsi! Kemudian terapkan langkah tersebut pada teks singkat berikut:<br><em>"Taman sekolahku luas dan asri. Pohon-pohon besar rindang meneduhkan bangku-bangku kayu. Burung-burung berkicau riang di dahan. Udara pagi terasa segar dan dingin."</em></div>
+          <textarea name="Essay_5" id="essay5" rows="6" required></textarea>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="btn-group">
+          <button type="submit" class="btn btn-green">✉️ KIRIM HASIL & LIHAT SKOR</button>
+          <button type="button" class="btn btn-info" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-primary" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-danger" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <!-- HASIL -->
+        <div class="hasil-box" id="hasilBox">
+          <h3>📊 Hasil Uji Formatif</h3>
+          <div class="skor-display">
+            <div class="skor-item">
+              <div class="angka" id="skorPG">0</div>
+              <div class="label">Bagian A (Pilihan Ganda) / 100</div>
+            </div>
+            <div class="skor-item">
+              <div class="angka" id="skorEssay">0</div>
+              <div class="label">Bagian B (Essay) / 100</div>
+            </div>
+          </div>
+          <div class="skor-total">
+            <div class="angka" id="skorTotal">0</div>
+            <div class="label">SKOR RATA-RATA AKHIR</div>
+          </div>
+          <div class="feedback" id="feedback"></div>
+          <p style="margin-top:14px;font-size:.88rem;color:var(--muted)">📧 Hasil telah dikirim ke guru (diyahdydy30@gmail.com). Essay akan dinilai manual oleh guru.</p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <p>📧 <a href="mailto:diyahdydy30@gmail.com">diyahdydy30@gmail.com</a> | <a href="index.html">Kembali ke Beranda</a></p>
+    <p style="font-style:italic;color:#cbd5e1;margin-top:12px">"Bahasa adalah jendela dunia — dengan membaca deskripsi yang baik, kita melihat dunia dengan mata yang lebih tajam."</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   KUNCI JAWABAN PILIHAN GANDA
+============================================================ */
+const kunciPG = {
+  PG1:'B', PG2:'B', PG3:'C', PG4:'A', PG5:'B',
+  PG6:'C', PG7:'B', PG8:'C', PG9:'B', PG10:'A'
+};
+
+/* ============================================================
+   FUNGSI KIRIM HASIL
+   - Hitung skor PG otomatis
+   - Essay dikirim ke FormSubmit untuk dinilai guru
+   - Tampilkan hasil di halaman
+============================================================ */
+function kirimHasil(e){
+  e.preventDefault();
+
+  // Validasi data peserta
+  const nama = document.getElementById('nama').value.trim();
+  const nis  = document.getElementById('nis').value.trim();
+  const kelas= document.getElementById('kelas').value;
+  const tanggal = document.getElementById('tanggal').value;
+  if(!nama || !nis || !kelas || !tanggal){
+    alert('⚠️ Mohon lengkapi data peserta (Nama, NIS, Kelas, Tanggal)!');
+    return false;
+  }
+
+  // Hitung skor PG
+  let benar = 0;
+  for(let i=1;i<=10;i++){
+    const jawaban = document.querySelector(`input[name="PG${i}"]:checked`);
+    if(jawaban && jawaban.value === kunciPG[`PG${i}`]) benar++;
+  }
+  const skorPG = benar * 10;
+
+  // Cek essay sudah diisi
+  for(let i=1;i<=5;i++){
+    const essay = document.getElementById(`essay${i}`).value.trim();
+    if(essay.length < 20){
+      alert(`⚠️ Essay nomor ${i} terlalu singkat (minimal 20 karakter). Mohon jawab dengan lengkap!`);
+      document.getElementById(`essay${i}`).focus();
+      return false;
+    }
+  }
+
+  // Tampilkan hasil di halaman
+  document.getElementById('skorPG').textContent = skorPG;
+  document.getElementById('skorEssay').textContent = '— (dinilai guru)';
+  document.getElementById('skorTotal').textContent = skorPG;
+
+  const fb = document.getElementById('feedback');
+  if(skorPG >= 80){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `🌟 <strong>Luar Biasa!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Pertahankan prestasimu dan lanjutkan ke Pertemuan 2!`;
+  } else if(skorPG >= 60){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `👍 <strong>Baik!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Baca kembali materi bagian yang belum dikuasai sebelum lanjut.`;
+  } else {
+    fb.className = 'feedback belum';
+    fb.innerHTML = `📚 <strong>Perlu Belajar Lagi.</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Silakan baca ulang materi Pertemuan 1 dan coba lagi.`;
+  }
+  document.getElementById('hasilBox').style.display = 'block';
+  document.getElementById('hasilBox').scrollIntoView({behavior:'smooth'});
+
+  // Kirim ke FormSubmit.co
+  const formData = new FormData();
+  formData.append('_subject', `Uji Formatif Pertemuan 1 - ${nama} (${kelas}) - Skor PG: ${skorPG}/100`);
+  formData.append('_template', 'table');
+  formData.append('_captcha', 'false');
+  formData.append('Pertemuan', '1 - Mengidentifikasi Isi Teks Deskripsi');
+  formData.append('Nama_Lengkap', nama);
+  formData.append('NIS', nis);
+  formData.append('Kelas', kelas);
+  formData.append('Tanggal_Ujian', tanggal);
+  formData.append('Sekolah', document.querySelector('[name="Sekolah"]').value);
+  formData.append('Guru', document.querySelector('[name="Guru"]').value);
+  formData.append('Email_Peserta', document.querySelector('[name="Email"]').value || '-');
+  formData.append('WhatsApp', document.querySelector('[name="WhatsApp"]').value || '-');
+  formData.append('Skor_PG', `${skorPG}/100 (${benar} benar dari 10)`);
+
+  // Jawaban PG
+  for(let i=1;i<=10;i++){
+    const j = document.querySelector(`input[name="PG${i}"]:checked`);
+    formData.append(`PG_${i}_Jawaban`, j ? j.value : 'Tidak dijawab');
+    formData.append(`PG_${i}_Kunci`, kunciPG[`PG${i}`]);
+    formData.append(`PG_${i}_Status`, (j && j.value === kunciPG[`PG${i}`]) ? '✅ Benar' : '❌ Salah');
+  }
+
+  // Jawaban Essay
+  for(let i=1;i<=5;i++){
+    formData.append(`Essay_${i}`, document.getElementById(`essay${i}`).value);
+  }
+
+  fetch('https://formsubmit.co/ajax/diyahdydy30@gmail.com', {
+    method:'POST',
+    body: formData
+  })
+  .then(r => r.json())
+  .then(data => {
+    if(data.success){
+      alert('✅ Hasil ujian berhasil dikirim ke guru!\n\nSkor PG kamu: ' + skorPG + '/100\n\nEssay akan dinilai manual oleh Bu Halimah.');
+    } else {
+      alert('⚠️ Gagal mengirim otomatis. Hasil tetap tercatat di halaman ini. Screenshot dan kirim ke guru via WhatsApp.');
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    alert('⚠️ Koneksi bermasalah. Screenshot hasil di atas dan kirim ke guru.');
+  });
+
+  return false;
+}
+
+/* ============================================================
+   UNDUH PDF (menggunakan window.print)
+============================================================ */
+function unduhPDF(){
+  alert('📥 Tips: Tekan Ctrl+P (atau Cmd+P di Mac), lalu pilih "Save as PDF" untuk menyimpan halaman ini sebagai PDF lengkap.');
+  window.print();
+}
+
+/* ============================================================
+   UNDUH SKOR SAJA
+============================================================ */
+function unduhSkor(){
+  const nama = document.getElementById('nama').value || 'Peserta';
+  const kelas= document.getElementById('kelas').value || '-';
+  const skor = document.getElementById('skorTotal').textContent;
+  const konten =
+`HASIL UJI FORMATIF - PERTEMUAN 1
+Bahasa Indonesia Kelas 7
+=====================================
+Nama    : ${nama}
+Kelas   : ${kelas}
+Tanggal : ${new Date().toLocaleDateString('id-ID')}
+-------------------------------------
+Skor Pilihan Ganda : ${document.getElementById('skorPG').textContent}/100
+Skor Essay         : dinilai guru
+SKOR AKHIR         : ${skor}/100
+=====================================
+Dikirim otomatis via formSubmit.co
+Guru: Halimah Tussa'diyah, S.Pd., Gr.`;
+
+  const blob = new Blob([konten], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Skor_Ujian_Pertemuan1_${nama.replace(/\s+/g,'_')}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ============================================================
+   MULAI ULANG
+============================================================ */
+function mulaiUlang(){
+  if(confirm('🔄 Yakin ingin memulai ulang ujian? Semua jawaban akan dihapus.')){
+    document.getElementById('formUjian').reset();
+    document.getElementById('hasilBox').style.display = 'none';
+    window.scrollTo({top: document.getElementById('ujian').offsetTop - 80, behavior:'smooth'});
+  }
+}
+
+/* Set tanggal default hari ini */
+document.addEventListener('DOMContentLoaded', function(){
+  const tgl = document.getElementById('tanggal');
+  if(tgl) tgl.value = new Date().toISOString().split('T')[0];
+});
+</script>
+
+</body>
+</html>

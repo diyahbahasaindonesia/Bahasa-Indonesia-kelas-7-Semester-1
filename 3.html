@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 3: Membandingkan Informasi Lisan dalam Teks Deskripsi - Bahasa Indonesia Kelas 7</title>
+<style>
+  :root{
+    --primary:#0f766e; --primary-dark:#134e4a; --accent:#f59e0b;
+    --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+    --success:#16a34a; --danger:#dc2626; --info:#0284c7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  nav{position:sticky;top:0;z-index:100;background:var(--primary-dark);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  nav .container{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .logo{color:#fff;font-weight:700}
+  .nav-links{display:flex;gap:20px;flex-wrap:wrap}
+  .nav-links a{color:#d1fae5;font-size:.92rem;font-weight:600}
+  .nav-links a:hover{color:var(--accent);text-decoration:none}
+
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+  .hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 55%,#0d9488);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:6px 18px;border-radius:30px;font-size:.82rem;letter-spacing:1px;margin-bottom:18px}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.25;margin-bottom:12px}
+  .hero .subtitle{font-size:clamp(1rem,2.3vw,1.2rem);color:#a7f3d0;max-width:780px;margin:0 auto 14px}
+  .hero .author-line{font-size:.95rem;color:#fde68a;margin-bottom:26px}
+  .btn{display:inline-block;padding:12px 26px;border-radius:8px;font-weight:700;margin:5px;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-accent{background:var(--accent);color:#1e293b}
+  .btn-accent:hover{background:#fbbf24;transform:translateY(-2px);text-decoration:none}
+  .btn-outline{border:2px solid #fff;color:#fff;background:transparent}
+  .btn-outline:hover{background:#fff;color:var(--primary-dark);text-decoration:none}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);text-decoration:none}
+  .btn-green{background:var(--success);color:#fff}
+  .btn-green:hover{background:#15803d;transform:translateY(-2px);text-decoration:none}
+  .btn-info{background:var(--info);color:#fff}
+  .btn-info:hover{background:#0369a1;transform:translateY(-2px);text-decoration:none}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-danger:hover{background:#b91c1c;transform:translateY(-2px);text-decoration:none}
+
+  section{padding:55px 0}
+  .alt{background:#fff}
+  .section-title{text-align:center;font-size:1.7rem;color:var(--primary-dark);margin-bottom:8px}
+  .section-sub{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 40px}
+
+  .content{background:#fff;border-radius:14px;box-shadow:0 5px 16px rgba(0,0,0,.07);padding:36px;margin-bottom:30px}
+  .content h2{color:var(--primary-dark);font-size:1.5rem;margin:30px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--accent)}
+  .content h2:first-child{margin-top:0}
+  .content h3{color:var(--primary);font-size:1.18rem;margin:22px 0 10px}
+  .content p{margin-bottom:14px;color:#334155;text-align:justify}
+  .content ul, .content ol{margin:10px 0 16px 28px;color:#334155}
+  .content li{margin-bottom:6px}
+
+  .lead{font-size:1.08rem;color:#475569;font-style:italic;border-left:4px solid var(--accent);padding:14px 20px;background:#fffbeb;border-radius:8px;margin:20px 0}
+
+  .concept-box{background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border-left:5px solid var(--primary);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .concept-box h4{color:var(--primary-dark);margin-bottom:10px;font-size:1.1rem}
+  .concept-box ul{margin:8px 0 0 22px}
+
+  .video-box{background:#1e293b;color:#fff;padding:30px;border-radius:12px;text-align:center;margin:26px 0}
+  .video-box .play{font-size:3rem;margin-bottom:10px}
+  .video-box p{color:#cbd5e1;margin-bottom:6px}
+  .video-box small{color:#94a3b8}
+
+  .case-box{background:#fef3c7;border-left:5px solid var(--accent);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .case-box h4{color:#92400e;margin-bottom:10px}
+  .case-box .hasil{background:#fff;border-radius:8px;padding:12px 16px;margin-top:12px;font-weight:600;color:var(--primary-dark)}
+
+  .tip-box{background:#dcfce7;border-left:5px solid var(--success);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .tip-box h4{color:#166534;margin-bottom:10px}
+
+  .warn-box{background:#fee2e2;border-left:5px solid var(--danger);padding:20px 24px;border-radius:10px;margin:22px 0}
+  .warn-box h4{color:#991b1b;margin-bottom:10px}
+
+  .reflect-box{background:#ede9fe;border-left:5px solid #7c3aed;padding:22px 26px;border-radius:10px;margin:22px 0}
+  .reflect-box h4{color:#5b21b6;margin-bottom:10px}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+  table th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left;font-size:.92rem}
+  table td{padding:11px 14px;border-bottom:1px solid #e2e8f0;font-size:.93rem;vertical-align:top}
+  table tr:last-child td{border-bottom:none}
+  table tr:nth-child(even){background:#f8fafc}
+
+  .example-box{background:#f0f9ff;border:2px dashed var(--info);padding:22px 26px;border-radius:10px;margin:22px 0}
+  .example-box h4{color:var(--info);margin-bottom:10px}
+  .example-box .teks{background:#fff;padding:16px 20px;border-radius:8px;font-style:italic;color:#334155;margin:12px 0;border-left:3px solid var(--info)}
+
+  .ref-list{background:#f8fafc;padding:20px 26px;border-radius:10px;margin:20px 0}
+  .ref-list ol{margin:0 0 0 22px}
+  .ref-list li{margin-bottom:8px;color:#475569;font-size:.92rem}
+
+  .nav-bab{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:30px 0}
+  .nav-bab a{flex:1;min-width:200px;text-align:center}
+
+  .ujian{background:linear-gradient(135deg,#f0fdfa,#fff);border:2px solid var(--primary);border-radius:16px;padding:36px;margin-top:40px}
+  .ujian h2{color:var(--primary-dark);text-align:center;margin-bottom:6px}
+  .ujian .sub{text-align:center;color:var(--muted);margin-bottom:26px}
+  .ujian label{display:block;font-weight:600;margin:14px 0 6px;color:var(--primary-dark);font-size:.95rem}
+  .ujian input[type="text"],
+  .ujian input[type="date"],
+  .ujian input[type="email"],
+  .ujian select,
+  .ujian textarea{width:100%;padding:11px 14px;border:2px solid #cbd5e1;border-radius:8px;font-size:.95rem;font-family:inherit;transition:.2s}
+  .ujian input:focus, .ujian select:focus, .ujian textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+  .ujian textarea{resize:vertical;min-height:90px}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+
+  .soal{background:#fff;border-radius:10px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .soal .nomor{font-weight:700;color:var(--primary);margin-bottom:8px}
+  .soal .pertanyaan{margin-bottom:12px;color:#334155}
+  .soal label.opsi{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;transition:.2s;margin-bottom:4px}
+  .soal label.opsi:hover{background:#f0fdfa}
+  .soal input[type="radio"]{margin-top:4px;accent-color:var(--primary)}
+
+  .hasil-box{background:#fff;border:3px solid var(--primary);border-radius:12px;padding:26px;margin:26px 0;display:none}
+  .hasil-box h3{color:var(--primary-dark);margin-bottom:14px;text-align:center}
+  .skor-display{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .skor-item{background:#f0fdfa;padding:18px;border-radius:10px;text-align:center}
+  .skor-item .angka{font-size:2rem;font-weight:700;color:var(--primary)}
+  .skor-item .label{font-size:.88rem;color:var(--muted)}
+  .skor-total{background:var(--primary);color:#fff;padding:18px;border-radius:10px;text-align:center}
+  .skor-total .angka{font-size:2.4rem;font-weight:700}
+  .feedback{margin-top:14px;padding:14px;border-radius:8px;font-size:.93rem}
+  .feedback.lulus{background:#dcfce7;color:#166534;border-left:4px solid var(--success)}
+  .feedback.belum{background:#fee2e2;color:#991b1b;border-left:4px solid var(--danger)}
+
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+
+  footer{background:#0f172a;color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem;margin-top:40px}
+  footer a{color:#5eead4}
+
+  @media(max-width:720px){
+    .content{padding:22px}
+    .ujian{padding:22px}
+    .skor-display{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">📘 Bahasa Indonesia Kelas 7</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang Buku</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="badge">BAB 1 • TEKS DESKRIPSI • PERTEMUAN 3</span>
+    <h1>Membandingkan Informasi Lisan dalam Teks Deskripsi</h1>
+    <p class="subtitle">Mengembangkan keterampilan menyimak kritis untuk membandingkan informasi dari dua atau lebih teks deskripsi lisan — menemukan persamaan, perbedaan, dan menilai keakuratan informasi.</p>
+    <p class="author-line">Oleh: Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <a href="#sub1" class="btn btn-accent">📖 Mulai Membaca</a>
+    <a href="index.html#toc" class="btn btn-outline">📑 Kembali ke Daftar Isi</a>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+
+    <div class="content">
+
+      <h2 id="sub1">Pendahuluan</h2>
+      <p>Setiap hari, kita menerima informasi lisan dari berbagai sumber: guru yang menjelaskan di kelas, teman yang menceritakan pengalamannya, pemandu wisata yang mendeskripsikan tempat, podcast, video YouTube, hingga berita di televisi. Namun, <em>apakah semua informasi yang kita dengar itu sama? Mana yang lebih akurat? Mana yang lebih lengkap?</em></p>
+      <p>Kemampuan <strong>membandingkan informasi lisan</strong> adalah keterampilan abad 21 yang sangat penting. Di era banjir informasi ini, siswa perlu mampu menyimak secara kritis, mencatat informasi kunci, dan membandingkan isi dari berbagai sumber lisan untuk menemukan mana yang paling dapat dipercaya, paling lengkap, atau paling sesuai dengan kebutuhan.</p>
+      <p>Pada Pertemuan 3 ini, kamu akan mempelajari: (1) apa itu teks deskripsi lisan, (2) perbedaan teks deskripsi lisan dan tulis, (3) teknik menyimak efektif, (4) cara mencatat informasi saat menyimak, (5) langkah-langkah membandingkan informasi dari dua teks deskripsi lisan, serta (6) aspek-aspek yang dibandingkan. Di akhir bab, kamu akan mengerjakan Uji Formatif untuk mengukur pemahamanmu.</p>
+
+      <div class="lead">
+        🎯 <strong>Tujuan Pembelajaran:</strong> Setelah mempelajari materi ini, siswa mampu (1) menjelaskan perbedaan teks deskripsi lisan dan tulis, (2) menerapkan teknik menyimak efektif, (3) mencatat informasi kunci dari teks deskripsi lisan, (4) membandingkan isi dua teks deskripsi lisan berdasarkan aspek objek, struktur, kebahasaan, dan penyampaian, serta (5) menilai keakuratan dan kelengkapan informasi dari sumber lisan yang berbeda.
+      </div>
+
+      <div class="video-box">
+        <div class="play">🎬</div>
+        <p><strong>Video Pengantar: Menyimak Kritis Teks Deskripsi Lisan</strong></p>
+        <p>Tonton video ini untuk memahami bagaimana cara membandingkan informasi dari dua narasumber yang mendeskripsikan objek yang sama.</p>
+        <small>Sumber: YouTube / Kanal Bahasa Indonesia — "Menyimak Kritis Teks Deskripsi"</small>
+      </div>
+
+      <div class="concept-box">
+        <h4>🔑 Konsep Kunci</h4>
+        <ul>
+          <li><strong>Teks Deskripsi Lisan:</strong> Teks deskripsi yang disampaikan secara lisan (diucapkan), misalnya melalui pidato, presentasi, podcast, atau pemandu wisata.</li>
+          <li><strong>Menyimak (Listening):</strong> Kegiatan mendengarkan dengan penuh perhatian untuk memahami, menganalisis, dan mengevaluasi informasi yang disampaikan.</li>
+          <li><strong>Membandingkan:</strong> Kegiatan mencari persamaan dan perbedaan antara dua atau lebih objek/informasi.</li>
+          <li><strong>Informasi Eksplisit:</strong> Informasi yang disampaikan secara langsung dan jelas oleh pembicara.</li>
+          <li><strong>Informasi Implisit:</strong> Informasi yang tidak disampaikan langsung, tetapi dapat disimpulkan dari konteks.</li>
+        </ul>
+      </div>
+
+      <h2>3.1 Pengertian Teks Deskripsi Lisan</h2>
+      <p><strong>Teks deskripsi lisan</strong> adalah teks deskripsi yang disampaikan secara lisan (diucapkan) oleh pembicara kepada pendengar. Menurut <strong>Tarigan (2008)</strong>, menyimak adalah suatu proses kegiatan mendengarkan lambang-lambang lisan dengan penuh perhatian, pemahaman, apresiasi, serta interpretasi untuk memperoleh informasi, menangkap isi, serta memahami makna komunikasi.</p>
+      <p>Teks deskripsi lisan dapat kita jumpai dalam berbagai bentuk:</p>
+      <ul>
+        <li><strong>Presentasi lisan</strong> di kelas tentang suatu tempat atau objek</li>
+        <li><strong>Pemandu wisata</strong> yang mendeskripsikan lokasi wisata kepada pengunjung</li>
+        <li><strong>Podcast atau audio book</strong> yang mendeskripsikan suatu objek</li>
+        <li><strong>Cerita pengalaman pribadi</strong> yang dideskripsikan secara lisan</li>
+        <li><strong>Berita atau dokumenter</strong> yang mendeskripsikan suatu peristiwa atau tempat</li>
+        <li><strong>Deskripsi produk</strong> yang disampaikan penjual kepada pembeli</li>
+      </ul>
+
+      <h2>3.2 Perbedaan Teks Deskripsi Lisan dan Tulis</h2>
+      <p>Meskipun sama-sama mendeskripsikan objek, teks deskripsi lisan dan tulis memiliki perbedaan mendasar yang perlu dipahami siswa agar dapat menyimak dan membaca secara efektif.</p>
+
+      <table>
+        <thead>
+          <tr><th>Aspek Perbandingan</th><th>Teks Deskripsi Lisan</th><th>Teks Deskripsi Tulis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Media Penyampaian</strong></td><td>Lisan (diucapkan), melalui suara</td><td>Tulis (ditulis), melalui teks</td></tr>
+          <tr><td><strong>Indra Penerima</strong></td><td>Pendengaran (telinga)</td><td>Penglihatan (mata)</td></tr>
+          <tr><td><strong>Sifat</strong></td><td>Sekilas, tidak dapat diulang kecuali direkam</td><td>Permanen, dapat dibaca berulang-ulang</td></tr>
+          <tr><td><strong>Bantuan Nonverbal</strong></td><td>Intonasi, ekspresi wajah, gestur, jeda</td><td>Tanda baca, huruf kapital, format paragraf</td></tr>
+          <tr><td><strong>Struktur Kalimat</strong></td><td>Cenderung lebih sederhana, ada pengulangan</td><td>Lebih kompleks, terstruktur rapi</td></tr>
+          <tr><td><strong>Kosakata</strong></td><td>Lebih santai, ada kata filler ("ee", "anu")</td><td>Lebih baku, pilihan kata cermat</td></tr>
+          <tr><td><strong>Interaksi</strong></td><td>Dapat interaktif (tanya jawab langsung)</td><td>Satu arah (pembaca tidak bisa bertanya langsung)</td></tr>
+          <tr><td><strong>Contoh</strong></td><td>Presentasi kelas, podcast wisata, cerita lisan</td><td>Buku pelajaran, artikel, brosur wisata</td></tr>
+        </tbody>
+      </table>
+
+      <div class="case-box">
+        <h4>📖 Contoh Nyata: Deskripsi Lisan vs. Tulis tentang Pantai</h4>
+        <p><strong>Deskripsi Lisan (oleh pemandu wisata):</strong></p>
+        <p><em>"Nah, Bapak-Ibu, di depan kita ini adalah Pantai Parangtritis. Eee... pantai ini sangat terkenal di Yogyakarta. Pasirnya... hitam, lembut. Ombaknya cukup besar, jadi hati-hati ya kalau mau mandi. Anginnya... segar sekali, terasa di wajah kita. Di sana, di ujung, terlihat tebing tinggi yang sangat indah."</em></p>
+        <p><strong>Deskripsi Tulis (dari brosur wisata):</strong></p>
+        <p><em>"Pantai Parangtritis terletak di Kabupaten Bantul, Daerah Istimewa Yogyakarta. Pantai ini memiliki pasir hitam khas yang lembut dan ombak yang cukup besar. Angin laut yang bertiup memberikan kesegaran alami, sementara tebing batu di ujung pantai menambah keindahan panorama."</em></p>
+        <div class="hasil">💡 Perhatikan perbedaan struktur kalimat, kosakata, dan adanya kata filler ("ee", "anu") pada deskripsi lisan. Informasi intinya sama, tetapi cara penyampaiannya berbeda.</div>
+      </div>
+
+      <h2>3.3 Teknik Menyimak Efektif</h2>
+      <p>Menyimak berbeda dengan sekadar mendengar. <strong>Menyimak</strong> memerlukan perhatian penuh, pemahaman, dan pemrosesan informasi. Menurut <strong>Anderson (1997)</strong>, menyimak efektif memerlukan strategi aktif, bukan pasif.</p>
+
+      <table>
+        <thead>
+          <tr><th>Tahap</th><th>Teknik</th><th>Penjelasan</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sebelum Menyimak</strong></td>
+            <td>Menyiapkan diri & memprediksi</td>
+            <td>Tenangkan pikiran, siapkan alat tulis, prediksi topik berdasarkan judul atau konteks pembicaraan</td>
+          </tr>
+          <tr>
+            <td><strong>Saat Menyimak</strong></td>
+            <td>Fokus & mencatat kata kunci</td>
+            <td>Dengarkan dengan penuh perhatian, catat kata kunci (bukan kalimat lengkap), perhatikan intonasi pembicara</td>
+          </tr>
+          <tr>
+            <td><strong>Setelah Menyimak</strong></td>
+            <td>Merefleksi & menyimpulkan</td>
+            <td>Tinjau catatan, simpulkan informasi utama, bandingkan dengan pengetahuan awal, ajukan pertanyaan jika ada yang kurang jelas</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <h4>💡 Tips Menyimak Efektif</h4>
+        <ul>
+          <li><strong>Dengarkan dengan mata dan telinga</strong> — perhatikan gestur dan ekspresi pembicara (jika tatap muka).</li>
+          <li><strong>Catat kata kunci, bukan kalimat lengkap</strong> — gunakan singkatan dan simbol agar cepat.</li>
+          <li><strong>Perhatikan kata transisi</strong> — "pertama", "selanjutnya", "yang paling penting", "sebaliknya" menandai informasi kunci.</li>
+          <li><strong>Jangan menyela pembicara</strong> — simpan pertanyaan untuk sesi tanya jawab.</li>
+          <li><strong>Verifikasi informasi</strong> — bandingkan dengan sumber lain jika memungkinkan.</li>
+        </ul>
+      </div>
+
+      <h2>3.4 Teknik Mencatat Informasi Saat Menyimak</h2>
+      <p>Mencatat informasi saat menyimak memerlukan teknik khusus karena informasi datang secara cepat dan tidak dapat diulang (kecuali direkam). Berikut beberapa teknik yang dapat digunakan siswa:</p>
+
+      <table>
+        <thead>
+          <tr><th>Teknik Mencatat</th><th>Cara Kerja</th><th>Kapan Digunakan</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cornell Notes</strong></td>
+            <td>Bagi kertas jadi 3 bagian: catatan utama (kanan), kata kunci (kiri), ringkasan (bawah)</td>
+            <td>Cocok untuk presentasi panjang di kelas</td>
+          </tr>
+          <tr>
+            <td><strong>Mind Mapping</strong></td>
+            <td>Tulis topik utama di tengah, cabangkan informasi penting ke arah luar</td>
+            <td>Cocok untuk deskripsi objek dengan banyak aspek</td>
+          </tr>
+          <tr>
+            <td><strong>Tabel Perbandingan</strong></td>
+            <td>Buat kolom untuk setiap sumber, baris untuk aspek yang dibandingkan</td>
+            <td>Cocok untuk membandingkan 2+ sumber lisan</td>
+          </tr>
+          <tr>
+            <td><strong>5W + 1H</strong></td>
+            <td>Catat: What, Who, When, Where, Why, How</td>
+            <td>Cocok untuk deskripsi peristiwa atau tempat</td>
+          </tr>
+          <tr>
+            <td><strong>Kata Kunci & Simbol</strong></td>
+            <td>Catat hanya kata penting, gunakan simbol (→, +, -, ★)</td>
+            <td>Cocok untuk menyimak cepat</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="example-box">
+        <h4>📝 Contoh Catatan dengan Teknik 5W + 1H</h4>
+        <div class="teks">
+          <strong>Topik:</strong> Deskripsi Pasar Bringharjo oleh Pemandu Wisata<br><br>
+          <strong>What (Apa):</strong> Pasar tradisional tertua di Yogyakarta<br>
+          <strong>Who (Siapa):</strong> Pedagang batik, bunga, rempah<br>
+          <strong>When (Kapan):</strong> Buka setiap hari, ramai pagi & sore<br>
+          <strong>Where (Di mana):</strong> Jalan Margo Mulyo, dekat Keraton<br>
+          <strong>Why (Mengapa penting):</strong> Pusat kebudayaan Jawa, warisan Sultan<br>
+          <strong>How (Bagaimana suasananya):</strong> Ramai, warna-warni, aroma rempah, suara tawar-menawar
+        </div>
+      </div>
+
+      <h2>3.5 Langkah-Langkah Membandingkan Informasi Lisan</h2>
+      <p>Membandingkan informasi dari dua teks deskripsi lisan memerlukan langkah sistematis. Berikut langkah-langkah yang dapat diikuti:</p>
+
+      <ol>
+        <li><strong>Dengarkan kedua teks secara utuh</strong> — Jangan membandingkan saat baru mendengar teks pertama. Dengarkan keduanya sampai selesai.</li>
+        <li><strong>Catat informasi kunci dari masing-masing teks</strong> — Gunakan teknik mencatat yang telah dipelajari (5W+1H, tabel, mind map).</li>
+        <li><strong>Identifikasi objek yang dideskripsikan</strong> — Apakah kedua teks mendeskripsikan objek yang sama? Jika ya, lanjutkan. Jika tidak, bandingkan dari aspek cara mendeskripsikan.</li>
+        <li><strong>Bandingkan berdasarkan aspek-aspek berikut:</strong>
+          <ul>
+            <li><strong>Isi/Informasi:</strong> Apa saja informasi yang disampaikan? Mana yang lebih lengkap?</li>
+            <li><strong>Struktur:</strong> Bagaimana urutan penyampaian? Apakah ada identifikasi, deskripsi bagian, simpulan?</li>
+            <li><strong>Kebahasaan:</strong> Kata sifat apa yang digunakan? Apakah ada majas? Bagaimana pilihan katanya?</li>
+            <li><strong>Penyampaian:</strong> Bagaimana intonasi, kecepatan, kejelasan suara pembicara?</li>
+            <li><strong>Kesan/Emosi:</strong> Apakah deskripsi bersifat objektif atau subjektif?</li>
+          </ul>
+        </li>
+        <li><strong>Temukan persamaan dan perbedaan</strong> — Buat tabel perbandingan untuk memudahkan.</li>
+        <li><strong>Simpulkan</strong> — Teks mana yang lebih lengkap? Lebih menarik? Lebih akurat? Mengapa?</li>
+      </ol>
+
+      <h2>3.6 Aspek-Aspek yang Dibandingkan</h2>
+      <p>Untuk memudahkan perbandingan, berikut aspek-aspek utama yang perlu diperhatikan saat membandingkan dua teks deskripsi lisan:</p>
+
+      <table>
+        <thead>
+          <tr><th>Aspek</th><th>Pertanyaan Pembanding</th><th>Contoh Indikator</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Objek yang Dideskripsikan</strong></td>
+            <td>Apakah objeknya sama? Apakah fokusnya sama?</td>
+            <td>Teks A fokus pada fisik bangunan, Teks B fokus pada suasana</td>
+          </tr>
+          <tr>
+            <td><strong>Kelengkapan Informasi</strong></td>
+            <td>Informasi apa saja yang disampaikan? Mana yang lebih detail?</td>
+            <td>Teks A menyebut 5 ciri, Teks B menyebut 8 ciri</td>
+          </tr>
+          <tr>
+            <td><strong>Keakuratan Informasi</strong></td>
+            <td>Apakah informasinya faktual? Ada data pendukung?</td>
+            <td>Teks A menyebut "sangat tinggi", Teks B menyebut "1.500 mdpl"</td>
+          </tr>
+          <tr>
+            <td><strong>Struktur Teks</strong></td>
+            <td>Apakah ada identifikasi, deskripsi bagian, simpulan?</td>
+            <td>Teks A terstruktur, Teks B acak</td>
+          </tr>
+          <tr>
+            <td><strong>Pilihan Kata (Diksi)</strong></td>
+            <td>Kata sifat apa yang digunakan? Apakah variatif?</td>
+            <td>Teks A menggunakan 10 adjektiva berbeda, Teks B hanya 3</td>
+          </tr>
+          <tr>
+            <td><strong>Penggunaan Panjaindra</strong></td>
+            <td>Berapa banyak indra yang dilibatkan?</td>
+            <td>Teks A melibatkan 4 indra, Teks B hanya 2 indra</td>
+          </tr>
+          <tr>
+            <td><strong>Gaya Penyampaian</strong></td>
+            <td>Bagaimana intonasi, kecepatan, ekspresi pembicara?</td>
+            <td>Teks A antusias, Teks B datar</td>
+          </tr>
+          <tr>
+            <td><strong>Sifat Deskripsi</strong></td>
+            <td>Objektif atau subjektif?</td>
+            <td>Teks A faktual, Teks B penuh kesan pribadi</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3.7 Contoh Perbandingan Dua Teks Deskripsi Lisan</h2>
+
+      <div class="example-box">
+        <h4>📝 Teks A: Deskripsi Lisan "Sekolahku" oleh Siswa 1</h4>
+        <div class="teks">
+          "Sekolahku... SMP IT ABI Center. Eee... sekolah ini terletak di daerah yang sejuk. Bangunannya... besar dan berwarna putih. Ada banyak pohon di halaman. Ruang kelasnya... nyaman, ada AC-nya. Guru-gurunya... baik semua. Aku... suka sekali sekolah di sini."
+        </div>
+      </div>
+
+      <div class="example-box">
+        <h4>📝 Teks B: Deskripsi Lisan "Sekolahku" oleh Siswa 2</h4>
+        <div class="teks">
+          "SMP IT ABI Center adalah sekolah Islam terpadu yang terletak di kawasan hijau dengan udara sejuk. Gedung utamanya berlantai dua, berwarna putih bersih dengan atap hijau. Halaman sekolah ditumbuhi pohon mangga dan jambu yang rindang. Setiap pagi, burung-burung berkicau di dahan, menciptakan suasana belajar yang tenang. Ruang kelas dilengkapi AC dan proyektor untuk pembelajaran modern. Para guru tidak hanya mengajar, tetapi juga mendidik dengan sabar dan penuh kasih sayang. Sekolah ini benar-benar tempat yang nyaman untuk tumbuh dan belajar."
+        </div>
+      </div>
+
+      <p><strong>Hasil Perbandingan:</strong></p>
+      <table>
+        <thead><tr><th>Aspek</th><th>Teks A</th><th>Teks B</th><th>Analisis</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Objek</strong></td><td>SMP IT ABI Center</td><td>SMP IT ABI Center</td><td>Sama — keduanya mendeskripsikan sekolah yang sama</td></tr>
+          <tr><td><strong>Kelengkapan Informasi</strong></td><td>Umum, sedikit detail</td><td>Lengkap, banyak detail</td><td>Teks B lebih lengkap dan detail</td></tr>
+          <tr><td><strong>Keakuratan</strong></td><td>Umum ("besar", "baik")</td><td>Spesifik ("berlantai dua", "atap hijau", "proyektor")</td><td>Teks B lebih akurat dan faktual</td></tr>
+          <tr><td><strong>Struktur</strong></td><td>Kurang terstruktur, ada jeda ("eee")</td><td>Terstruktur: identifikasi → deskripsi bagian → kesan</td><td>Teks B lebih terstruktur</td></tr>
+          <tr><td><strong>Pilihan Kata</strong></td><td>Sederhana, sedikit adjektiva</td><td>Variatif, banyak adjektiva (hijau, rindang, tenang, nyaman)</td><td>Teks B lebih kaya diksi</td></tr>
+          <tr><td><strong>Panjaindra</strong></td><td>Penglihatan saja</td><td>Penglihatan, pendengaran (burung berkicau), perasaan (nyaman)</td><td>Teks B melibatkan lebih banyak indra</td></tr>
+          <tr><td><strong>Gaya Penyampaian</strong></td><td>Tersendat, ragu-ragu</td><td>Lancar, percaya diri</td><td>Teks B lebih meyakinkan</td></tr>
+          <tr><td><strong>Sifat</strong></td><td>Campuran objektif-subjektif</td><td>Objektif dengan sentuhan subjektif di akhir</td><td>Teks B lebih seimbang</td></tr>
+        </tbody>
+      </table>
+
+      <div class="case-box">
+        <h4>💡 Kesimpulan Perbandingan</h4>
+        <div class="hasil">
+          <strong>Teks B lebih unggul</strong> dalam hal kelengkapan informasi, keakuratan, struktur, pilihan kata, dan penggunaan panjaindra. Teks A masih terlalu umum dan tersendat. Untuk meningkatkan kualitas deskripsi lisan, Siswa 1 perlu: (1) mempersiapkan catatan sebelum berbicara, (2) menggunakan lebih banyak kata sifat yang spesifik, (3) melibatkan lebih banyak indra, dan (4) berlatih berbicara dengan lancar.
+        </div>
+      </div>
+
+      <h2>3.8 Menilai Keakuratan Informasi Lisan</h2>
+      <p>Tidak semua informasi lisan yang kita dengar itu akurat. Siswa perlu mengembangkan <strong>berpikir kritis</strong> untuk menilai keakuratan informasi. Berikut pertanyaan yang dapat membantu:</p>
+      <ul>
+        <li><strong>Siapa pembicaranya?</strong> — Apakah dia ahli/berpengalaman tentang topik tersebut?</li>
+        <li><strong>Apakah informasinya spesifik atau umum?</strong> — Informasi spesifik (angka, nama, lokasi) lebih dapat dipercaya daripada pernyataan umum.</li>
+        <li><strong>Apakah ada data pendukung?</strong> — Pembicara yang menyebutkan fakta, angka, atau sumber lebih dapat dipercaya.</li>
+        <li><strong>Apakah informasinya konsisten?</strong> — Tidak ada kontradiksi dalam penyampaian.</li>
+        <li><strong>Apakah sesuai dengan pengetahuan umum?</strong> — Bandingkan dengan sumber lain yang terpercaya.</li>
+      </ul>
+
+      <div class="warn-box">
+        <h4>⚠️ Hati-hati terhadap Informasi yang Tidak Akurat!</h4>
+        <p>Di era digital, banyak informasi lisan yang beredar melalui video, podcast, atau cerita dari mulut ke mulut yang tidak diverifikasi. Selalu:</p>
+        <ul>
+          <li><strong>Verifikasi</strong> dengan sumber terpercaya (buku, situs resmi, guru)</li>
+          <li><strong>Jangan langsung percaya</strong> informasi yang terdengar "terlalu bagus untuk menjadi kenyataan"</li>
+          <li><strong>Tanyakan pada guru atau orang tua</strong> jika ragu</li>
+          <li><strong>Bandingkan dengan minimal 2 sumber</strong> sebelum menyimpulkan</li>
+        </ul>
+      </div>
+
+      <h2>3.9 Latihan Praktik Membandingkan Informasi Lisan</h2>
+      <p>Untuk mengasah keterampilan membandingkan informasi lisan, berikut latihan yang dapat dilakukan siswa:</p>
+
+      <table>
+        <thead>
+          <tr><th>Latihan</th><th>Cara Melakukan</th><th>Tujuan</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Latihan 1: Dua Pemandu Wisata</strong></td>
+            <td>Dengarkan 2 video YouTube tentang tempat yang sama (misal: Candi Borobudur). Catat informasi dari masing-masing, lalu bandingkan.</td>
+            <td>Melatih mencatat dan membandingkan informasi dari sumber berbeda</td>
+          </tr>
+          <tr>
+            <td><strong>Latihan 2: Deskripsi Teman Sebaya</strong></td>
+            <td>Minta 2 teman mendeskripsikan objek yang sama (misal: kantin sekolah) secara lisan. Bandingkan deskripsi mereka.</td>
+            <td>Melatih menyimak langsung dan membandingkan gaya penyampaian</td>
+          </tr>
+          <tr>
+            <td><strong>Latihan 3: Podcast vs. Buku</strong></td>
+            <td>Dengarkan podcast tentang suatu tempat, lalu baca artikel tentang tempat yang sama. Bandingkan informasi yang disampaikan.</td>
+            <td>Melatih membandingkan media lisan dan tulis</td>
+          </tr>
+          <tr>
+            <td><strong>Latihan 4: Berita TV vs. Berita Online</strong></td>
+            <td>Tonton berita TV tentang suatu peristiwa, lalu baca berita online tentang peristiwa yang sama. Bandingkan kelengkapan informasinya.</td>
+            <td>Melatih berpikir kritis terhadap sumber informasi</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="reflect-box">
+        <h4>💭 Refleksi untuk Siswa</h4>
+        <p>Pernahkah kamu mendengar dua orang teman mendeskripsikan film yang sama, tetapi ceritanya berbeda? Atau mendengar dua versi cerita tentang suatu peristiwa dari orang yang berbeda? Mengapa hal itu bisa terjadi? Apa yang dapat kamu lakukan untuk menemukan versi yang paling akurat? Tuliskan refleksimu di buku catatan!</p>
+      </div>
+
+      <h2>3.10 Perbandingan Informasi Lisan dalam Berbagai Konteks</h2>
+      <p>Kemampuan membandingkan informasi lisan tidak hanya berguna di kelas Bahasa Indonesia, tetapi juga dalam berbagai konteks kehidupan:</p>
+
+      <table>
+        <thead>
+          <tr><th>Konteks</th><th>Contoh Situasi</th><th>Manfaat Keterampilan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Di Sekolah</strong></td><td>Dua guru menjelaskan konsep yang sama dengan cara berbeda</td><td>Siswa dapat memilih penjelasan yang paling mudah dipahami</td></tr>
+          <tr><td><strong>Di Rumah</strong></td><td>Orang tua dan kakek-nenek menceritakan sejarah keluarga dengan versi berbeda</td><td>Siswa dapat menghargai berbagai perspektif</td></tr>
+          <tr><td><strong>Di Masyarakat</strong></td><td>Berita dari media berbeda tentang peristiwa yang sama</td><td>Siswa dapat berpikir kritis dan tidak mudah terhoaks</td></tr>
+          <tr><td><strong>Di Dunia Digital</strong></td><td>Review produk dari YouTuber berbeda</td><td>Siswa dapat membuat keputusan pembelian yang bijak</td></tr>
+          <tr><td><strong>Di Pekerjaan (masa depan)</strong></td><td>Rapat dengan berbagai presentasi dari tim berbeda</td><td>Karyawan dapat membuat keputusan berdasarkan informasi terlengkap</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Kesimpulan</h2>
+      <p>Membandingkan informasi lisan dalam teks deskripsi adalah keterampilan penting yang memerlukan kemampuan menyimak kritis, mencatat efektif, dan menganalisis secara sistematis. Teks deskripsi lisan berbeda dengan teks tulis dalam hal media, sifat, dan cara penyampaian. Untuk membandingkan dua teks deskripsi lisan, siswa perlu mendengarkan kedua teks secara utuh, mencatat informasi kunci, dan membandingkan berdasarkan aspek isi, struktur, kebahasaan, penyampaian, dan keakuratan.</p>
+      <p>Dengan menguasai keterampilan ini, siswa tidak hanya menjadi pendengar yang pasif, tetapi menjadi <strong>penyimak kritis</strong> yang mampu menilai kualitas informasi, menemukan persamaan dan perbedaan, serta membuat keputusan berdasarkan informasi yang paling lengkap dan akurat. Kemampuan ini akan terus berguna sepanjang hayat, baik di sekolah, di rumah, maupun di dunia kerja kelak.</p>
+
+      <div class="ref-list">
+        <h4>📚 Daftar Pustaka</h4>
+        <ol>
+          <li>Anderson, M. (1997). <em>Skills for Listening</em>. Cambridge: Cambridge University Press.</li>
+          <li>Keraf, Gorys. (2007). <em>Diksi dan Gaya Bahasa</em>. Jakarta: Gramedia Pustaka Utama.</li>
+          <li>Tarigan, Henry Guntur. (2008). <em>Menyimak sebagai Suatu Keterampilan Berbahasa</em>. Bandung: Angkasa.</li>
+          <li>Kemdikbud. (2017). <em>Buku Siswa Bahasa Indonesia SMP/MTs Kelas VII</em>. Jakarta: Pusat Kurikulum dan Perbukuan.</li>
+          <li>Rahmanto, B. (2014). <em>Metode Pengajaran Bahasa dan Sastra</em>. Yogyakarta: Kanisius.</li>
+          <li>Suparno & Yunus, M. (2008). <em>Keterampilan Dasar Menulis</em>. Jakarta: Universitas Terbuka.</li>
+        </ol>
+      </div>
+
+      <div class="nav-bab">
+        <a href="2.html" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">← Pertemuan 2</a>
+        <a href="index.html#toc" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary)">📑 Daftar Isi</a>
+        <a href="#ujian" class="btn btn-accent">✍️ Uji Formatif</a>
+        <a href="4.html" class="btn btn-primary">Pertemuan 4: Menyunting Teks Deskripsi →</a>
+      </div>
+
+    </div>
+
+    <!-- ============================================================
+         UJI FORMATIF PERTEMUAN 3
+         Membandingkan Informasi Lisan dalam Teks Deskripsi
+    ============================================================ -->
+    <div class="ujian" id="ujian">
+      <h2>📋 Uji Formatif Pertemuan 3</h2>
+      <p class="sub">Membandingkan Informasi Lisan dalam Teks Deskripsi • 10 Soal Pilihan Ganda + 5 Essay • Waktu: 60 menit</p>
+
+      <form id="formUjian" onsubmit="return kirimHasil(event)">
+
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px">📋 Data Peserta Ujian</h3>
+
+        <div class="form-grid">
+          <div>
+            <label>Nama Lengkap <span style="color:red">*</span></label>
+            <input type="text" name="Nama_Lengkap" id="nama" required>
+          </div>
+          <div>
+            <label>NIS (Nomor Induk Siswa) <span style="color:red">*</span></label>
+            <input type="text" name="NIS" id="nis" required>
+          </div>
+          <div>
+            <label>Kelas <span style="color:red">*</span></label>
+            <select name="Kelas" id="kelas" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option>VII-A</option><option>VII-B</option><option>VII-C</option>
+              <option>VII-D</option><option>VII-E</option><option>VII-F</option>
+            </select>
+          </div>
+          <div>
+            <label>Tanggal Ujian <span style="color:red">*</span></label>
+            <input type="date" name="Tanggal_Ujian" id="tanggal" required>
+          </div>
+          <div>
+            <label>Nama Sekolah</label>
+            <input type="text" name="Sekolah" value="SMP IT ABI Center">
+          </div>
+          <div>
+            <label>Nama Guru Pengampu</label>
+            <input type="text" name="Guru" value="Halimah Tussa'diyah, S.Pd., Gr.">
+          </div>
+          <div>
+            <label>Email (opsional)</label>
+            <input type="email" name="Email" placeholder="untuk menerima hasil">
+          </div>
+          <div>
+            <label>No. WhatsApp Orang Tua (opsional)</label>
+            <input type="text" name="WhatsApp" placeholder="08xxxxxxxxxx">
+          </div>
+        </div>
+
+        <!-- BAGIAN A: PILIHAN GANDA -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">📝 Bagian A — Pilihan Ganda (10 soal × 10 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Pilih satu jawaban yang paling tepat!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Teks deskripsi lisan adalah teks deskripsi yang...</div>
+          <label class="opsi"><input type="radio" name="PG1" value="A"> A. Ditulis di buku catatan</label>
+          <label class="opsi"><input type="radio" name="PG1" value="B"> B. Disampaikan secara lisan (diucapkan) oleh pembicara</label>
+          <label class="opsi"><input type="radio" name="PG1" value="C"> C. Dicetak di koran</label>
+          <label class="opsi"><input type="radio" name="PG1" value="D"> D. Dikirim melalui email</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Perbedaan utama teks deskripsi lisan dan tulis adalah...</div>
+          <label class="opsi"><input type="radio" name="PG2" value="A"> A. Teks lisan lebih panjang dari teks tulis</label>
+          <label class="opsi"><input type="radio" name="PG2" value="B"> B. Teks lisan disampaikan melalui suara, teks tulis melalui tulisan</label>
+          <label class="opsi"><input type="radio" name="PG2" value="C"> C. Teks tulis tidak memiliki struktur</label>
+          <label class="opsi"><input type="radio" name="PG2" value="D"> D. Tidak ada perbedaan</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Menyimak berbeda dengan mendengar karena menyimak memerlukan...</div>
+          <label class="opsi"><input type="radio" name="PG3" value="A"> A. Hanya telinga</label>
+          <label class="opsi"><input type="radio" name="PG3" value="B"> B. Perhatian penuh, pemahaman, dan pemrosesan informasi</label>
+          <label class="opsi"><input type="radio" name="PG3" value="C"> C. Menghafal semua kata</label>
+          <label class="opsi"><input type="radio" name="PG3" value="D"> D. Menulis ulang semua yang didengar</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Teknik mencatat yang membagi kertas menjadi 3 bagian (catatan utama, kata kunci, ringkasan) disebut...</div>
+          <label class="opsi"><input type="radio" name="PG4" value="A"> A. Mind Mapping</label>
+          <label class="opsi"><input type="radio" name="PG4" value="B"> B. Cornell Notes</label>
+          <label class="opsi"><input type="radio" name="PG4" value="C"> C. 5W + 1H</label>
+          <label class="opsi"><input type="radio" name="PG4" value="D"> D. Tabel Perbandingan</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Teknik 5W + 1H dalam mencatat informasi mencakup...</div>
+          <label class="opsi"><input type="radio" name="PG5" value="A"> A. What, Who, When, Where, Why, How</label>
+          <label class="opsi"><input type="radio" name="PG5" value="B"> B. Who, What, Why, Where, When, Which</label>
+          <label class="opsi"><input type="radio" name="PG5" value="C"> C. Where, When, Why, How, Who, Whom</label>
+          <label class="opsi"><input type="radio" name="PG5" value="D"> D. What, Why, How, Who, Where, Whose</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">6.</div>
+          <div class="pertanyaan">Langkah pertama dalam membandingkan dua teks deskripsi lisan adalah...</div>
+          <label class="opsi"><input type="radio" name="PG6" value="A"> A. Langsung membandingkan setelah mendengar teks pertama</label>
+          <label class="opsi"><input type="radio" name="PG6" value="B"> B. Mendengarkan kedua teks secara utuh</label>
+          <label class="opsi"><input type="radio" name="PG6" value="C"> C. Menulis simpulan</label>
+          <label class="opsi"><input type="radio" name="PG6" value="D"> D. Menghafal teks</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">7.</div>
+          <div class="pertanyaan">Informasi yang disampaikan secara langsung dan jelas oleh pembicara disebut informasi...</div>
+          <label class="opsi"><input type="radio" name="PG7" value="A"> A. Implisit</label>
+          <label class="opsi"><input type="radio" name="PG7" value="B"> B. Eksplisit</label>
+          <label class="opsi"><input type="radio" name="PG7" value="C"> C. Fiktif</label>
+          <label class="opsi"><input type="radio" name="PG7" value="D"> D. Rahasia</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">8.</div>
+          <div class="pertanyaan">Manakah yang merupakan ciri teks deskripsi lisan?</div>
+          <label class="opsi"><input type="radio" name="PG8" value="A"> A. Menggunakan tanda baca lengkap</label>
+          <label class="opsi"><input type="radio" name="PG8" value="B"> B. Ada intonasi, ekspresi, dan gestur pembicara</label>
+          <label class="opsi"><input type="radio" name="PG8" value="C"> C. Dapat dibaca berulang-ulang tanpa batas</label>
+          <label class="opsi"><input type="radio" name="PG8" value="D"> D. Menggunakan format paragraf baku</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">9.</div>
+          <div class="pertanyaan">Untuk menilai keakuratan informasi lisan, pertanyaan yang tepat adalah...</div>
+          <label class="opsi"><input type="radio" name="PG9" value="A"> A. Apakah pembicaranya terkenal?</label>
+          <label class="opsi"><input type="radio" name="PG9" value="B"> B. Apakah informasinya spesifik, ada data pendukung, dan konsisten?</label>
+          <label class="opsi"><input type="radio" name="PG9" value="C"> C. Apakah suaranya merdu?</label>
+          <label class="opsi"><input type="radio" name="PG9" value="D"> D. Apakah teksnya panjang?</label>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">10.</div>
+          <div class="pertanyaan">Manfaat utama kemampuan membandingkan informasi lisan dalam kehidupan sehari-hari adalah...</div>
+          <label class="opsi"><input type="radio" name="PG10" value="A"> A. Agar bisa menghafal lebih banyak informasi</label>
+          <label class="opsi"><input type="radio" name="PG10" value="B"> B. Agar menjadi penyimak kritis yang mampu menilai kualitas informasi</label>
+          <label class="opsi"><input type="radio" name="PG10" value="C"> C. Agar bisa berbicara lebih cepat</label>
+          <label class="opsi"><input type="radio" name="PG10" value="D"> D. Agar bisa menulis lebih banyak</label>
+        </div>
+
+        <!-- BAGIAN B: ESSAY -->
+        <h3 style="color:var(--primary-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin-top:30px">✍️ Bagian B — Essay (5 soal × 20 poin = 100)</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Jawab dengan kalimat lengkap dan jelas!</p>
+
+        <div class="soal">
+          <div class="nomor">1.</div>
+          <div class="pertanyaan">Jelaskan perbedaan <strong>teks deskripsi lisan</strong> dan <strong>teks deskripsi tulis</strong> minimal dalam 4 aspek! Berikan masing-masing satu contoh konkret!</div>
+          <textarea name="Essay_1" id="essay1" rows="4" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">2.</div>
+          <div class="pertanyaan">Sebutkan dan jelaskan <strong>3 teknik mencatat informasi</strong> saat menyimak teks deskripsi lisan! Kapan masing-masing teknik paling tepat digunakan?</div>
+          <textarea name="Essay_2" id="essay2" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">3.</div>
+          <div class="pertanyaan">Jelaskan <strong>langkah-langkah sistematis</strong> dalam membandingkan informasi dari dua teks deskripsi lisan! Mengapa langkah-langkah tersebut penting?</div>
+          <textarea name="Essay_3" id="essay3" rows="5" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">4.</div>
+          <div class="pertanyaan">Buatlah <strong>tabel perbandingan</strong> untuk membandingkan dua teks deskripsi lisan tentang objek yang sama (misal: kantin sekolah, perpustakaan, atau lapangan sekolah). Gunakan minimal 5 aspek perbandingan! (Kamu dapat mengarang kedua teks tersebut)</div>
+          <textarea name="Essay_4" id="essay4" rows="6" required></textarea>
+        </div>
+
+        <div class="soal">
+          <div class="nomor">5.</div>
+          <div class="pertanyaan">Mengapa kemampuan <strong>membandingkan informasi lisan</strong> penting di era digital saat ini? Berikan 3 contoh situasi nyata di mana keterampilan ini sangat berguna, dan jelaskan bagaimana kamu akan menerapkannya!</div>
+          <textarea name="Essay_5" id="essay5" rows="6" required></textarea>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="btn-group">
+          <button type="submit" class="btn btn-green">✉️ KIRIM HASIL & LIHAT SKOR</button>
+          <button type="button" class="btn btn-info" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-primary" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-danger" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <!-- HASIL -->
+        <div class="hasil-box" id="hasilBox">
+          <h3>📊 Hasil Uji Formatif</h3>
+          <div class="skor-display">
+            <div class="skor-item">
+              <div class="angka" id="skorPG">0</div>
+              <div class="label">Bagian A (Pilihan Ganda) / 100</div>
+            </div>
+            <div class="skor-item">
+              <div class="angka" id="skorEssay">0</div>
+              <div class="label">Bagian B (Essay) / 100</div>
+            </div>
+          </div>
+          <div class="skor-total">
+            <div class="angka" id="skorTotal">0</div>
+            <div class="label">SKOR RATA-RATA AKHIR</div>
+          </div>
+          <div class="feedback" id="feedback"></div>
+          <p style="margin-top:14px;font-size:.88rem;color:var(--muted)">📧 Hasil telah dikirim ke guru (diyahdydy30@gmail.com). Essay akan dinilai manual oleh guru.</p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Halimah Tussa'diyah, S.Pd., Gr. — SMP IT ABI Center</p>
+    <p>📧 <a href="mailto:diyahdydy30@gmail.com">diyahdydy30@gmail.com</a> | <a href="index.html">Kembali ke Beranda</a></p>
+    <p style="font-style:italic;color:#cbd5e1;margin-top:12px">"Menyimak adalah seni mendengar dengan hati dan pikiran — dengan menyimak kritis, kita menemukan kebenaran di balik kata-kata."</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   KUNCI JAWABAN PILIHAN GANDA
+============================================================ */
+const kunciPG = {
+  PG1:'B', PG2:'B', PG3:'B', PG4:'B', PG5:'A',
+  PG6:'B', PG7:'B', PG8:'B', PG9:'B', PG10:'B'
+};
+
+/* ============================================================
+   FUNGSI KIRIM HASIL
+============================================================ */
+function kirimHasil(e){
+  e.preventDefault();
+
+  const nama = document.getElementById('nama').value.trim();
+  const nis  = document.getElementById('nis').value.trim();
+  const kelas= document.getElementById('kelas').value;
+  const tanggal = document.getElementById('tanggal').value;
+  if(!nama || !nis || !kelas || !tanggal){
+    alert('⚠️ Mohon lengkapi data peserta (Nama, NIS, Kelas, Tanggal)!');
+    return false;
+  }
+
+  let benar = 0;
+  for(let i=1;i<=10;i++){
+    const jawaban = document.querySelector(`input[name="PG${i}"]:checked`);
+    if(jawaban && jawaban.value === kunciPG[`PG${i}`]) benar++;
+  }
+  const skorPG = benar * 10;
+
+  for(let i=1;i<=5;i++){
+    const essay = document.getElementById(`essay${i}`).value.trim();
+    if(essay.length < 20){
+      alert(`⚠️ Essay nomor ${i} terlalu singkat (minimal 20 karakter). Mohon jawab dengan lengkap!`);
+      document.getElementById(`essay${i}`).focus();
+      return false;
+    }
+  }
+
+  document.getElementById('skorPG').textContent = skorPG;
+  document.getElementById('skorEssay').textContent = '— (dinilai guru)';
+  document.getElementById('skorTotal').textContent = skorPG;
+
+  const fb = document.getElementById('feedback');
+  if(skorPG >= 80){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `🌟 <strong>Luar Biasa!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Keterampilan menyimak kritis dan membandingkan informasimu sangat baik!`;
+  } else if(skorPG >= 60){
+    fb.className = 'feedback lulus';
+    fb.innerHTML = `👍 <strong>Baik!</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Baca kembali materi bagian yang belum dikuasai.`;
+  } else {
+    fb.className = 'feedback belum';
+    fb.innerHTML = `📚 <strong>Perlu Belajar Lagi.</strong> Kamu menjawab ${benar}/10 soal PG dengan benar. Silakan baca ulang materi Pertemuan 3 dan coba lagi.`;
+  }
+  document.getElementById('hasilBox').style.display = 'block';
+  document.getElementById('hasilBox').scrollIntoView({behavior:'smooth'});
+
+  const formData = new FormData();
+  formData.append('_subject', `Uji Formatif Pertemuan 3 - ${nama} (${kelas}) - Skor PG: ${skorPG}/100`);
+  formData.append('_template', 'table');
+  formData.append('_captcha', 'false');
+  formData.append('Pertemuan', '3 - Membandingkan Informasi Lisan dalam Teks Deskripsi');
+  formData.append('Nama_Lengkap', nama);
+  formData.append('NIS', nis);
+  formData.append('Kelas', kelas);
+  formData.append('Tanggal_Ujian', tanggal);
+  formData.append('Sekolah', document.querySelector('[name="Sekolah"]').value);
+  formData.append('Guru', document.querySelector('[name="Guru"]').value);
+  formData.append('Email_Peserta', document.querySelector('[name="Email"]').value || '-');
+  formData.append('WhatsApp', document.querySelector('[name="WhatsApp"]').value || '-');
+  formData.append('Skor_PG', `${skorPG}/100 (${benar} benar dari 10)`);
+
+  for(let i=1;i<=10;i++){
+    const j = document.querySelector(`input[name="PG${i}"]:checked`);
+    formData.append(`PG_${i}_Jawaban`, j ? j.value : 'Tidak dijawab');
+    formData.append(`PG_${i}_Kunci`, kunciPG[`PG${i}`]);
+    formData.append(`PG_${i}_Status`, (j && j.value === kunciPG[`PG${i}`]) ? '✅ Benar' : '❌ Salah');
+  }
+
+  for(let i=1;i<=5;i++){
+    formData.append(`Essay_${i}`, document.getElementById(`essay${i}`).value);
+  }
+
+  fetch('https://formsubmit.co/ajax/diyahdydy30@gmail.com', {
+    method:'POST',
+    body: formData
+  })
+  .then(r => r.json())
+  .then(data => {
+    if(data.success){
+      alert('✅ Hasil ujian berhasil dikirim ke guru!\n\nSkor PG kamu: ' + skorPG + '/100\n\nEssay akan dinilai manual oleh Bu Halimah.');
+    } else {
+      alert('⚠️ Gagal mengirim otomatis. Hasil tetap tercatat di halaman ini. Screenshot dan kirim ke guru via WhatsApp.');
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    alert('⚠️ Koneksi bermasalah. Screenshot hasil di atas dan kirim ke guru.');
+  });
+
+  return false;
+}
+
+function unduhPDF(){
+  alert('📥 Tips: Tekan Ctrl+P (atau Cmd+P di Mac), lalu pilih "Save as PDF" untuk menyimpan halaman ini sebagai PDF lengkap.');
+  window.print();
+}
+
+function unduhSkor(){
+  const nama = document.getElementById('nama').value || 'Peserta';
+  const kelas= document.getElementById('kelas').value || '-';
+  const skor = document.getElementById('skorTotal').textContent;
+  const konten =
+`HASIL UJI FORMATIF - PERTEMUAN 3
+Bahasa Indonesia Kelas 7
+Membandingkan Informasi Lisan dalam Teks Deskripsi
+=====================================
+Nama    : ${nama}
+Kelas   : ${kelas}
+Tanggal : ${new Date().toLocaleDateString('id-ID')}
+-------------------------------------
+Skor Pilihan Ganda : ${document.getElementById('skorPG').textContent}/100
+Skor Essay         : dinilai guru
+SKOR AKHIR         : ${skor}/100
+=====================================
+Dikirim otomatis via formSubmit.co
+Guru: Halimah Tussa'diyah, S.Pd., Gr.`;
+
+  const blob = new Blob([konten], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Skor_Ujian_Pertemuan3_${nama.replace(/\s+/g,'_')}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function mulaiUlang(){
+  if(confirm('🔄 Yakin ingin memulai ulang ujian? Semua jawaban akan dihapus.')){
+    document.getElementById('formUjian').reset();
+    document.getElementById('hasilBox').style.display = 'none';
+    window.scrollTo({top: document.getElementById('ujian').offsetTop - 80, behavior:'smooth'});
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  const tgl = document.getElementById('tanggal');
+  if(tgl) tgl.value = new Date().toISOString().split('T')[0];
+});
+</script>
+
+</body>
+</html>
